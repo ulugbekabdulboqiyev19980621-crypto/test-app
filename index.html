@@ -88,13 +88,17 @@
     .info-box p { font-size: 14px; color: #1e2633; }
     .vip-box { background: #fcf3e3; border: 2px solid #e9cf9d; border-radius: 16px; padding: 16px; margin-top: 12px; }
     .card-num-row {
-      background: #ffffff; border: 1.5px dashed #c88a2e; border-radius: 12px; padding: 11px 12px;
-      display: flex; align-items: center; justify-content: space-between; margin: 9px 0; gap: 8px;
+      background: #ffffff; border: 1.5px dashed #c88a2e; border-radius: 12px; padding: 10px 11px;
+      display: flex; align-items: center; justify-content: space-between; margin: 10px 0; gap: 8px;
+      flex-wrap: nowrap;
     }
-    .card-digits { font-size: 15.5px; font-weight: 800; color: #182d49; letter-spacing: 0.4px; }
+    .card-digits {
+      font-size: 14px; font-weight: 800; color: #182d49; letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
     .copy-btn {
       background: #182d49; color: #ffffff; border: none; border-radius: 9px;
-      padding: 7px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .pay-send-btn {
       display: block; width: 100%; text-align: center; background: #166534; color: #ffffff;
@@ -371,7 +375,7 @@
         <div class="box-title" id="secBoxTitle">🔒 VIP bo'lim</div>
         <div class="info-box">
           <h4>🔒 Ushbu mavzu VIP obunachilar uchun yopiq</h4>
-          <p>Barcha faningizdagi Qo'llanmalar, Savol-javoblar, Milliy sertifikat hamda Attestatsiya testlarini to'liq ochish uchun VIP obunani faollashtiring.</p>
+          <p>Faningizdagi barcha Qo'llanmalar, Savol-javoblar, Milliy sertifikat hamda Attestatsiya testlarini to'liq ochish uchun VIP obunani faollashtiring.</p>
           <button class="banner-btn" style="margin-top:12px;" type="button" onclick="openPage('profile')">💎 VIP obunani faollashtirish</button>
         </div>
       </div>
@@ -422,7 +426,7 @@
       <section class="banner-card gold-theme">
         <h2 class="banner-title">Barcha imkoniyatlarni oching! 💎</h2>
         <p class="banner-desc">
-          VIP obuna orqali barcha faningizdagi, Qo'llanmalar, Savol-javoblar, Milliy sertifikat hamda Attestatsiya testlariga cheksiz kirish huquqini oling.
+          VIP obuna orqali faningizdagi barcha: Qo'llanmalar, Savol-javoblar, Milliy sertifikat hamda Attestatsiya testlariga cheksiz kirish huquqini oling.
         </p>
       </section>
 
@@ -436,15 +440,11 @@
           <h4 style="font-size:17px; font-weight:800; color:#182d49; margin-bottom:6px;">💳 VIP obunani faollashtirish</h4>
           <p style="font-size:14px; color:#452a05;">
             1 oylik to'liq kirish narxi: <b>50 000 so'm</b>.<br>
-            Quyidagi karta raqamlaridan biriga to'lov qiling va chekni adminga yuboring:
+            Quyidagi karta raqamiga to'lov qiling va chekni adminga yuboring:
           </p>
           <div class="card-num-row">
             <span class="card-digits">9860 1001 2643 5138</span>
             <button class="copy-btn" type="button" onclick="copyCardNumber('9860100126435138', '9860 1001 2643 5138')">📋 Nusxalash</button>
-          </div>
-          <div class="card-num-row">
-            <span class="card-digits">9860 0201 2516 3434</span>
-            <button class="copy-btn" type="button" onclick="copyCardNumber('9860020125163434', '9860 0201 2516 3434')">📋 Nusxalash</button>
           </div>
           <p style="font-size:13px; color:#576474;">
             To'lovdan so'ng chek rasmini va ID raqamingizni adminga yuboring — VIP tarif 5 daqiqada yoqib beriladi:
