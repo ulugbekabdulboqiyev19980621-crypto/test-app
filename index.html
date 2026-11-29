@@ -92,10 +92,7 @@
       display: flex; align-items: center; justify-content: space-between; margin: 10px 0; gap: 8px;
       flex-wrap: nowrap;
     }
-    .card-digits {
-      font-size: 14px; font-weight: 800; color: #182d49; letter-spacing: 0.3px;
-      white-space: nowrap;
-    }
+    .card-digits { font-size: 14px; font-weight: 800; color: #182d49; letter-spacing: 0.3px; white-space: nowrap; }
     .copy-btn {
       background: #182d49; color: #ffffff; border: none; border-radius: 9px;
       padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
@@ -110,7 +107,7 @@
     }
     .top-user.me { background: #fcf3e3; border-color: #c88a2e; border-width: 2px; }
 
-    /* Himoyalangan o'qish oynasi (Qo'llanma va Savol-javoblar) */
+    /* Himoyalangan o'qish oynasi */
     .protected-area {
       position: relative;
       user-select: none;
@@ -137,39 +134,6 @@
     .guide-block p, .guide-block li { font-size: 14.5px; color: #1e2633; margin-bottom: 5px; }
     .guide-block ul { padding-left: 18px; }
 
-    .qa-card {
-      position: relative; z-index: 1; background: #f8f5f0; border: 1px solid #e5dcd0;
-      border-radius: 14px; padding: 14px; margin-bottom: 10px;
-    }
-    .qa-q { font-size: 15px; font-weight: 800; color: #182d49; margin-bottom: 6px; }
-    .qa-a { font-size: 14.5px; color: #166534; font-weight: 600; background: #eefaf2; padding: 9px 11px; border-radius: 10px; }
-
-    .q-card { background: #f3eee6; border: 1px solid #e5dcd0; border-radius: 14px; padding: 15px; margin-bottom: 14px; }
-    .q-badge { font-size: 12px; font-weight: 800; color: #c88a2e; margin-bottom: 6px; }
-    .q-title { font-size: 15.5px; font-weight: 700; margin-bottom: 10px; line-height: 1.5; }
-    .opt-btn {
-      width: 100%; text-align: left; background: #ffffff; border: 1.5px solid #e5dcd0; border-radius: 11px;
-      padding: 10px 13px; font-size: 14.5px; font-weight: 600; color: #1e2633; cursor: pointer; margin-bottom: 7px;
-    }
-    .opt-btn.ok { background: #e7f7ed; color: #166534; border-color: #86efac; font-weight: 700; }
-    .opt-btn.bad { background: #fef2f2; color: #991b1b; border-color: #fca5a5; font-weight: 700; }
-    .exp-box {
-      display: none; margin-top: 8px; padding: 11px; border-radius: 10px;
-      background: #fcf3e3; border: 1px solid #e9cf9d; font-size: 14px; color: #452a05;
-    }
-    .result-modal-card {
-      background: #ffffff; border: 2px solid #e9cf9d; border-radius: 20px; padding: 20px 16px;
-      margin-top: 16px; text-align: center; display: none;
-    }
-    .res-circle-wrap {
-      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-      width: 96px; height: 96px; border-radius: 50%; background: #fcf3e3; border: 3px solid #c88a2e; margin: 12px 0;
-    }
-    .res-pct { font-size: 23px; font-weight: 900; color: #182d49; }
-    .res-btn-group { display: flex; gap: 10px; margin-top: 14px; }
-    .res-action-btn { flex: 1; padding: 11px; border-radius: 12px; font-size: 14px; font-weight: 700; border: none; cursor: pointer; }
-    .gold-btn { background: #c88a2e; color: #ffffff; }
-    .light-btn { background: #f3eee6; color: #182d49; border: 1px solid #e5dcd0; }
     .page, .subpage { display: none; }
     .page.active, .subpage.active { display: block; }
     .bottom-nav {
@@ -241,104 +205,75 @@
       <section class="banner-card green-theme">
         <h2 class="banner-title">Yo'nalishingizni tanlang 🎯</h2>
         <p class="banner-desc">
-          Har bir bo'limning 1-mavzusi bepul namuna sifatida ochiq. Sifatni ko'rib, ishonch hosil qilgach VIP obuna orqali barchasini oching!
+          Har bir sinf va bo'limning 1-mavzusi bepul namuna sifatida ochiq. Sifatni ko'rib, ishonch hosil qilgach VIP obuna orqali barchasini oching!
         </p>
       </section>
 
-      <!-- Fanlar ro'yxati -->
+      <!-- 2.1 Fanlar ro'yxati -->
       <div class="box subpage active" id="sub-subjects-list">
         <div class="box-title">Fanlar (18 ta yo'nalish)</div>
         <div class="list" id="subjectsContainer"></div>
       </div>
 
-      <!-- Tarix 7 ta bo'limi -->
+      <!-- 2.2 Tarix 7 ta bo'limi -->
       <div class="box subpage" id="sub-history-menu">
         <button class="back-btn" type="button" onclick="openSub('sub-subjects-list', 'Fanlar')">← Fanlarga qaytish</button>
         <div class="box-title">Tarix (7 ta bo'lim)</div>
         <div class="list">
-          <div class="row-card featured" onclick="openSectionItems('guides')">
+          <div class="row-card featured" onclick="openGuideGrades()">
             <div class="row-left">
               <div class="icon-sq">📘</div>
               <div>
                 <div class="row-title">1. Qoʻllanmalar</div>
-                <div class="row-sub">1-mavzu bepul namuna • Qolgani VIP</div>
+                <div class="row-sub">6-sinf (44 mavzu) tayyor • Sinflar bo'yicha</div>
               </div>
             </div>
-            <span class="pill pill-free">Namuna</span>
+            <span class="pill pill-free">Ochish</span>
           </div>
-          <div class="row-card" onclick="openSectionItems('qa')">
-            <div class="row-left">
-              <div class="icon-sq">💬</div>
-              <div>
-                <div class="row-title">2. Mavzulashtirilgan savol-javoblar</div>
-                <div class="row-sub">1-mavzu bepul namuna • Qolgani VIP</div>
-              </div>
-            </div>
-            <span class="pill pill-free">Namuna</span>
+          <div class="row-card" onclick="openComingSoon('2. Mavzulashtirilgan savol-javoblar')">
+            <div class="row-left"><div class="icon-sq">💬</div><div><div class="row-title">2. Mavzulashtirilgan savol-javoblar</div><div class="row-sub">Tez orada yuklanadi</div></div></div>
+            <span class="pill pill-muted">Tez kunda</span>
           </div>
-          <div class="row-card" onclick="openSectionItems('topic_tests')">
-            <div class="row-left">
-              <div class="icon-sq">📝</div>
-              <div>
-                <div class="row-title">3. Mavzulashtirilgan testlar</div>
-                <div class="row-sub">1-mavzu bepul namuna • Qolgani VIP</div>
-              </div>
-            </div>
-            <span class="pill pill-free">Namuna</span>
+          <div class="row-card" onclick="openComingSoon('3. Mavzulashtirilgan testlar')">
+            <div class="row-left"><div class="icon-sq">📝</div><div><div class="row-title">3. Mavzulashtirilgan testlar</div><div class="row-sub">Tez orada yuklanadi</div></div></div>
+            <span class="pill pill-muted">Tez kunda</span>
           </div>
-          <div class="row-card" onclick="openSectionItems('cert_tests')">
-            <div class="row-left">
-              <div class="icon-sq">✅</div>
-              <div>
-                <div class="row-title">4. Milliy sertifikat testlar</div>
-                <div class="row-sub">1-variant bepul namuna • Qolgani VIP</div>
-              </div>
-            </div>
-            <span class="pill pill-free">Namuna</span>
+          <div class="row-card" onclick="openComingSoon('4. Milliy sertifikat testlar')">
+            <div class="row-left"><div class="icon-sq">✅</div><div><div class="row-title">4. Milliy sertifikat testlar</div><div class="row-sub">Tez orada yuklanadi</div></div></div>
+            <span class="pill pill-muted">Tez kunda</span>
           </div>
-          <div class="row-card" onclick="openSectionItems('attest_tests')">
-            <div class="row-left">
-              <div class="icon-sq">🏅</div>
-              <div>
-                <div class="row-title">5. Attestatsiya testlar</div>
-                <div class="row-sub">1-variant bepul namuna • Qolgani VIP</div>
-              </div>
-            </div>
-            <span class="pill pill-free">Namuna</span>
+          <div class="row-card" onclick="openComingSoon('5. Attestatsiya testlar')">
+            <div class="row-left"><div class="icon-sq">🏅</div><div><div class="row-title">5. Attestatsiya testlar</div><div class="row-sub">Tez orada yuklanadi</div></div></div>
+            <span class="pill pill-muted">Tez kunda</span>
           </div>
-          <div class="row-card" onclick="openSectionItems('ped_tests')">
-            <div class="row-left">
-              <div class="icon-sq">🎓</div>
-              <div>
-                <div class="row-title">6. Attestatsiya boʻyicha pedagog mahorat testlar</div>
-                <div class="row-sub">1-variant bepul namuna • Qolgani VIP</div>
-              </div>
-            </div>
-            <span class="pill pill-free">Namuna</span>
+          <div class="row-card" onclick="openComingSoon('6. Attestatsiya boʻyicha pedagog mahorat testlar')">
+            <div class="row-left"><div class="icon-sq">🎓</div><div><div class="row-title">6. Attestatsiya boʻyicha pedagog mahorat testlar</div><div class="row-sub">Tez orada yuklanadi</div></div></div>
+            <span class="pill pill-muted">Tez kunda</span>
           </div>
-          <div class="row-card" onclick="openSectionItems('kasbiy_tests')">
-            <div class="row-left">
-              <div class="icon-sq">📋</div>
-              <div>
-                <div class="row-title">7. Attestatsiya boʻyicha kasbiy standard testlar</div>
-                <div class="row-sub">1-variant bepul namuna • Qolgani VIP</div>
-              </div>
-            </div>
-            <span class="pill pill-free">Namuna</span>
+          <div class="row-card" onclick="openComingSoon('7. Attestatsiya boʻyicha kasbiy standard testlar')">
+            <div class="row-left"><div class="icon-sq">📋</div><div><div class="row-title">7. Attestatsiya boʻyicha kasbiy standard testlar</div><div class="row-sub">Tez orada yuklanadi</div></div></div>
+            <span class="pill pill-muted">Tez kunda</span>
           </div>
         </div>
       </div>
 
-      <!-- Tanlangan bo'lim ichidagi mavzular / variantlar -->
-      <div class="box subpage" id="sub-section-items">
+      <!-- 2.3 Qo'llanmalar -> Sinflar papkalari (6-sinf, 7-sinf, ...) -->
+      <div class="box subpage" id="sub-guide-grades">
         <button class="back-btn" type="button" onclick="openSub('sub-history-menu', 'Tarix')">← Tarix bo'limlariga qaytish</button>
-        <div class="box-title" id="sectionItemsTitle">Bo'lim</div>
-        <div class="list" id="sectionItemsList"></div>
+        <div class="box-title">1. Qoʻllanmalar — Sinflar</div>
+        <div class="list" id="guideGradesList"></div>
       </div>
 
-      <!-- Himoyalangan o'qish oynasi (Qo'llanma va Savol-javoblar uchun) -->
+      <!-- 2.4 Tanlangan sinf (masalan 6-sinf) ichidagi 44 ta alohida mavzu -->
+      <div class="box subpage" id="sub-grade-topics">
+        <button class="back-btn" type="button" onclick="openSub('sub-guide-grades', '1. Qoʻllanmalar')">← Sinflarga qaytish</button>
+        <div class="box-title" id="gradeTopicsTitle">6-sinf. Qadimgi dunyo tarixi</div>
+        <div class="list" id="gradeTopicsList"></div>
+      </div>
+
+      <!-- 2.5 Himoyalangan o'qish oynasi (Alohida mavzu qo'llanmasi) -->
       <div class="box subpage" id="sub-reader">
-        <button class="back-btn" type="button" onclick="openSub('sub-section-items', currentSectionTitle)">← Mavzularga qaytish</button>
+        <button class="back-btn" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">← Mavzularga qaytish</button>
         <div class="box-title" id="readerTitle">Qo'llanma</div>
         <div class="protected-area" id="readerProtectedBox" oncontextmenu="return false;" oncopy="return false;">
           <div class="watermark-layer" id="readerWatermark"></div>
@@ -346,35 +281,9 @@
         </div>
       </div>
 
-      <!-- Test yechish oynasi -->
-      <div class="box subpage" id="sub-quiz-play">
-        <button class="back-btn" type="button" onclick="openSub('sub-section-items', currentSectionTitle)">← Mavzularga qaytish</button>
-        <div class="box-title" id="quizTopicTitle">Test</div>
-        <div id="quizContainer"></div>
-
-        <div class="result-modal-card" id="quizResultCard">
-          <div style="font-size:40px;" id="resTrophy">🏆</div>
-          <h3 style="font-size:20px; font-weight:800; color:#182d49;" id="resHeadline">A'lo natija!</h3>
-          <p style="font-size:14px; color:#576474;" id="resSubline">Namuna bo'yicha barcha savollarni yechib bo'ldingiz.</p>
-          <div class="res-circle-wrap">
-            <div class="res-pct" id="resPercent">100%</div>
-            <div style="font-size:11px; font-weight:700; color:#c88a2e;">Ko'rsatkich</div>
-          </div>
-          <div class="stat-grid">
-            <div class="stat-card"><div class="stat-label">Jami</div><div class="stat-val" id="resTotalQ">5</div></div>
-            <div class="stat-card"><div class="stat-label">To'g'ri</div><div class="stat-val" id="resCorrectQ" style="color:#166534;">5</div></div>
-            <div class="stat-card"><div class="stat-label">Xato</div><div class="stat-val" id="resWrongQ" style="color:#991b1b;">0</div></div>
-          </div>
-          <div class="res-btn-group">
-            <button class="res-action-btn gold-btn" type="button" onclick="retryCurrentTopic()">Qayta ishlash</button>
-            <button class="res-action-btn light-btn" type="button" onclick="openSub('sub-section-items', currentSectionTitle)">Mavzularga</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- VIP qulf oynasi -->
+      <!-- 2.6 VIP qulf oynasi -->
       <div class="box subpage" id="sub-section-box">
-        <button class="back-btn" type="button" onclick="openSub('sub-section-items', currentSectionTitle)">← Orqaga qaytish</button>
+        <button class="back-btn" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">← Mavzularga qaytish</button>
         <div class="box-title" id="secBoxTitle">🔒 VIP bo'lim</div>
         <div class="info-box">
           <h4>🔒 Ushbu mavzu VIP obunachilar uchun yopiq</h4>
@@ -479,11 +388,14 @@
     </button>
   </nav>
 
+  <!-- TARIX -> QO'LLANMALAR -> 6-SINF PAPKASI -->
+  <script src="tarix/qollanmalar/6_sinf.js"></script>
+
   <script>
     var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
 
-    var STORE_KEY = "mizon_talim_v8";
+    var STORE_KEY = "mizon_talim_v10";
     function getStore() {
       try {
         var raw = localStorage.getItem(STORE_KEY);
@@ -570,7 +482,7 @@
         updateHomeSubjectCard();
         openSub("sub-history-menu", found.shortName);
       } else {
-        alert("Ushbu fan bazasi tez orada yuklanadi! Barcha fanlarda ham 1-mavzu bepul namuna bo'lib ochiladi.");
+        alert("Ushbu fan bazasi tez orada yuklanadi!");
       }
     }
 
@@ -588,171 +500,53 @@
     });
     document.getElementById("subjectsContainer").innerHTML = subjHtml;
 
-    /* 7 TA BO'LIM MA'LUMOTLARI (1-si bepul namuna, qolgani VIP — Adminda hammasi ochiq) */
-    var sectionsConfig = {
-      guides: {
-        title: "1. Qoʻllanmalar",
-        items: [
-          { icon: "📘", title: "KIRISH. Qadimgi dunyo tarixiga kirish", sub: "6-sinf • 5–6-betlar • Bepul namuna", free: true, type: "guide", key: "guide_kirish" },
-          { icon: "📘", title: "1-§. Qadimgi tarix ildizlari", sub: "6-sinf • 7–10-betlar • VIP", free: false },
-          { icon: "📘", title: "2-§. Eng qadimgi odamlarning rivojlanishi", sub: "6-sinf • 11–16-betlar • VIP", free: false },
-          { icon: "📘", title: "3-§. Urug'chilik jamiyati (Paleolit–Neolit)", sub: "6-sinf • 17–20-betlar • VIP", free: false }
-        ]
-      },
-      qa: {
-        title: "2. Mavzulashtirilgan savol-javoblar",
-        items: [
-          { icon: "💬", title: "KIRISH va 1-§. Qadimgi tarix ildizlari", sub: "Tezkor savol-javoblar • Bepul namuna", free: true, type: "qa", key: "qa_kirish" },
-          { icon: "💬", title: "2-§. Eng qadimgi odamlar", sub: "Tezkor savol-javoblar • VIP", free: false },
-          { icon: "💬", title: "3-§. Urug'chilik jamiyati", sub: "Tezkor savol-javoblar • VIP", free: false }
-        ]
-      },
-      topic_tests: {
-        title: "3. Mavzulashtirilgan testlar",
-        items: [
-          { icon: "📝", title: "KIRISH. Qadimgi dunyo tarixiga kirish", sub: "5 ta savol • Bepul namuna", free: true, type: "quiz", key: "kirish" },
-          { icon: "📝", title: "1-§. Qadimgi tarix ildizlari", sub: "5 ta savol • VIP", free: false },
-          { icon: "📝", title: "2-§. Eng qadimgi odamlar", sub: "5 ta savol • VIP", free: false }
-        ]
-      },
-      cert_tests: {
-        title: "4. Milliy sertifikat testlar",
-        items: [
-          { icon: "✅", title: "1-variant. Milliy sertifikat (Namuna)", sub: "3 ta namunaviy savol • Bepul sinov", free: true, type: "quiz", key: "cert_1" },
-          { icon: "✅", title: "2-variant. Milliy sertifikat to'liq testi", sub: "45 ta savol • VIP", free: false },
-          { icon: "✅", title: "3-variant. Milliy sertifikat to'liq testi", sub: "45 ta savol • VIP", free: false }
-        ]
-      },
-      attest_tests: {
-        title: "5. Attestatsiya testlar",
-        items: [
-          { icon: "🏅", title: "1-variant. Tarix attestatsiya (Namuna)", sub: "3 ta namunaviy savol • Bepul sinov", free: true, type: "quiz", key: "attest_1" },
-          { icon: "🏅", title: "2-variant. Attestatsiya to'liq testi", sub: "35 ta savol • VIP", free: false },
-          { icon: "🏅", title: "3-variant. Attestatsiya to'liq testi", sub: "35 ta savol • VIP", free: false }
-        ]
-      },
-      ped_tests: {
-        title: "6. Attestatsiya boʻyicha pedagog mahorat testlar",
-        items: [
-          { icon: "🎓", title: "1-variant. Pedagogik mahorat (Namuna)", sub: "3 ta namunaviy savol • Bepul sinov", free: true, type: "quiz", key: "ped_1" },
-          { icon: "🎓", title: "2-variant. Pedagogik mahorat testi", sub: "15 ta savol • VIP", free: false },
-          { icon: "🎓", title: "3-variant. Pedagogik mahorat testi", sub: "15 ta savol • VIP", free: false }
-        ]
-      },
-      kasbiy_tests: {
-        title: "7. Attestatsiya boʻyicha kasbiy standard testlar",
-        items: [
-          { icon: "📋", title: "1-variant. Kasbiy standart (Namuna)", sub: "3 ta namunaviy savol • Bepul sinov", free: true, type: "quiz", key: "kasbiy_1" },
-          { icon: "📋", title: "2-variant. Kasbiy standart testi", sub: "15 ta savol • VIP", free: false },
-          { icon: "📋", title: "3-variant. Kasbiy standart testi", sub: "15 ta savol • VIP", free: false }
-        ]
+    /* QO'LLANMALAR -> SINFLAR PAPKALARI */
+    var QOLLANMALAR = window.TARIX_QOLLANMALAR || {};
+    var currentGradeKey = "6_sinf";
+    var currentGradeTitle = "6-sinf. Qadimgi dunyo tarixi";
+
+    var gradesConfig = [
+      { key: "6_sinf", icon: "📂", title: "6-sinf. Qadimgi dunyo tarixi", sub: "44 ta alohida mavzu • 1-mavzu bepul", active: true },
+      { key: "7_sinf", icon: "📁", title: "7-sinf. O'zbekiston va Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "8_sinf", icon: "📁", title: "8-sinf. O'zbekiston va Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "9_sinf", icon: "📁", title: "9-sinf. O'zbekiston va Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "10_sinf", icon: "📁", title: "10-sinf. O'zbekiston va Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "11_sinf", icon: "📁", title: "11-sinf. O'zbekiston va Jahon tarixi", sub: "Tez orada yuklanadi", active: false }
+    ];
+
+    function openGuideGrades() {
+      var html = "";
+      gradesConfig.forEach(function(g) {
+        if (g.active && QOLLANMALAR[g.key]) {
+          html += '<div class="row-card featured" onclick="openGradeTopics(\'' + g.key + '\')">' +
+            '<div class="row-left"><div class="icon-sq">' + g.icon + '</div><div><div class="row-title">' + g.title + '</div><div class="row-sub">' + g.sub + '</div></div></div>' +
+            '<span class="pill pill-main">Ochish</span></div>';
+        } else {
+          html += '<div class="row-card" onclick="alert(\'Ushbu sinf qo\\\'llanmasi tez orada joylanadi!\')">' +
+            '<div class="row-left"><div class="icon-sq">' + g.icon + '</div><div><div class="row-title">' + g.title + '</div><div class="row-sub">' + g.sub + '</div></div></div>' +
+            '<span class="pill pill-muted">Tez kunda</span></div>';
+        }
+      });
+      document.getElementById("guideGradesList").innerHTML = html;
+      openSub("sub-guide-grades", "1. Qoʻllanmalar");
+    }
+
+    function openGradeTopics(gradeKey) {
+      currentGradeKey = gradeKey;
+      var gradeObj = QOLLANMALAR[gradeKey];
+      if (!gradeObj) {
+        alert("Fayl topilmadi: tarix/qollanmalar/" + gradeKey + ".js");
+        return;
       }
-    };
-
-    var guidesData = {
-      guide_kirish: {
-        title: "KIRISH. Qadimgi dunyo tarixiga kirish",
-        html:
-          '<div class="guide-block"><h4>📖 Asosiy tahlil (5–6-betlar)</h4>' +
-          '<ul>' +
-          '<li><b>Qadimgi dunyo tarixi chegarasi:</b> Yer yuzida odam paydo boʻlganidan to <b>milodiy 476-yilda</b> Gʻarbiy Rim imperiyasi qulaguniga qadar kechgan davr.</li>' +
-          '<li><b>2 asosiy manba turi:</b> arxeologik (moddiy: qurollar, sopol, haykal) va yozma (bitiklar, solnomalar) manbalar.</li>' +
-          '<li><b>Rasm izohlari:</b> Xattot haykali va Qadimiy mixxat lavhalari.</li>' +
-          '</ul></div>' +
-          '<div class="guide-block yellow"><h4>💡 Eslab qolish uchun (Tarixi Mizon)</h4>' +
-          '<p>Tarixni sana va nomlarni yodlash uchun emas, balki ajdodlarning bebaho yaratuvchanlik tajribasi va oʻzaro murosa sabogʻini oʻrganish uchun oʻqiymiz.</p></div>' +
-          '<div class="guide-block green"><h4>➕ Darslikdan tashqari qoʻshimcha</h4>' +
-          '<p><b>«Sivilizatsiya»</b> lotincha <i>civilis</i> (fuqarolik, davlat, shahar) soʻzidan olingan boʻlib, shaharlar, yozuv va davlatlar shakllangan yuksak taraqqiyot bosqichini anglatadi.</p></div>' +
-          '<div class="guide-block red"><h4>⚠️ Sinflararo bogʻliqlik (Milliy sertifikat kaliti)</h4>' +
-          '<p>6-sinf darsligi <b>milodiy 476-yilda</b> tugaydi, 7-sinf «Jahon tarixi» esa aynan 476-yildan boshlanadi.</p></div>'
-      }
-    };
-
-    var qaData = {
-      qa_kirish: {
-        title: "KIRISH va 1-§. Savol-javoblar",
-        list: [
-          { q: "1. Qadimgi dunyo tarixi qaysi voqea bilan yakunlanadi?", a: "Milodiy 476-yilda G'arbiy Rim imperiyasining qulashi bilan." },
-          { q: "2. O'rta Osiyo tarixi bo'yicha eng qadimgi yozma manba qaysi?", a: "Zardushtiylarning muqaddas kitobi — «Avesto»." },
-          { q: "3. Gerodot, Strabon va Arrian qaysi asrlarda yashagan?", a: "Gerodot — mil. avv. V asr; Strabon — mil. avv. I asr oxiri; Arrian — milodiy II asr." },
-          { q: "4. Suyak qoldiqlaridan tashqi qiyofani tiklovchi olimlar kimlar?", a: "Antropologlar." },
-          { q: "5. Behistun qoyasi yozuvlari qaysi fors shohi buyrug'i bilan yozilgan?", a: "Ahamoniylar shohi Doro I buyrug'i bilan (3 tilda: fors, elam, bobil)." }
-        ]
-      }
-    };
-
-    var quizData = {
-      kirish: {
-        title: "KIRISH. Qadimgi dunyo tarixiga kirish",
-        questions: [
-          { q: "1. Tarix fanida qadimgi dunyo tarixi qaysi voqeaga qadar bo'lgan davrni o'z ichiga oladi?", opts: ["A) Milodiy 476-yilda G'arbiy Rim imperiyasi qulaguniga qadar", "B) Milodiy 395-yilda Rim imperiyasi ikkiga bo'linguniga qadar", "C) Milodiy 330-yilda Konstantinopol poytaxt bo'lguniga qadar", "D) Mil. avv. 330-yilda Ahamoniylar davlati tugaguniga qadar"], ans: 0, exp: "Milodiy 476-yilda G'arbiy Rim imperiyasi qulaguniga qadar kechgan davr qadimgi dunyo tarixi deyiladi." },
-          { q: "2. Qadimgi dunyo tarixi qaysi ikki asosiy turdagi manbalarda o'z aksini topgan?", opts: ["A) Geografik va biologik manbalarda", "B) Arxeologik va yozma manbalarda", "C) Og'zaki va kinematografik manbalarda", "D) Me'moriy va statistik manbalarda"], ans: 1, exp: "Qadimgi dunyo tarixi arxeologik va yozma manbalarda o'z aksini topgan." },
-          { q: "3. Darslikning 5-betida qaysi haykal tasviri berilgan?", opts: ["A) Fir'avn haykali", "B) Xattot haykali", "C) Gerodot haykali", "D) Gladiator haykali"], ans: 1, exp: "5-betda Xattot haykali tasviri berilgan." },
-          { q: "4. Darslikning Kirish qismida tarix matni bilan ishlashning nechta bosqichi tavsiya etilgan?", opts: ["A) 3 ta", "B) 4 ta", "C) 6 ta", "D) 10 ta"], ans: 2, exp: "Darslik bilan ishlashning 6 ta bosqichi tavsiya etilgan." },
-          { q: "5. Tarixiy davrlarning to'g'ri ketma-ketligini aniqlang.", opts: ["A) O'rta asrlar → Qadimgi dunyo → Yangi tarix", "B) Qadimgi dunyo → O'rta asrlar → Yangi tarix → Eng yangi tarix", "C) Qadimgi dunyo → Yangi tarix → O'rta asrlar", "D) Eng yangi tarix → Yangi tarix → O'rta asrlar"], ans: 1, exp: "Qadimgi dunyo → O'rta asrlar → Yangi tarix → Eng yangi tarix." }
-        ]
-      },
-      cert_1: {
-        title: "Milliy sertifikat — 1-variant (Namuna)",
-        questions: [
-          { q: "1. Mil. avv. 490-yilda bo'lib o'tgan Marafon jangida fors qo'shini markazida qaysi xalq jangchilari urishgan?", opts: ["A) Saklar", "B) Misrliklar", "C) Finikiyaliklar", "D) Xettlar"], ans: 0, exp: "Marafon jangida fors qo'shini safining markazida sak jangchilari urishgan." },
-          { q: "2. Qadimgi Xitoy kompasining (magnit qoshiq) dastasi doimo qaysi tomonni ko'rsatgan?", opts: ["A) Shimolni", "B) Janubni", "C) Sharqni", "D) G'arbni"], ans: 1, exp: "Xitoy kompasining dastasi hamma vaqt janubni ko'rsatgan." },
-          { q: "3. Londondagi Britaniya muzeyida saqlanayotgan ikki buyuk yodgorlik qaysi?", opts: ["A) Rozett bitiktoshi va Amudaryo xazinasi", "B) Xammurapi ustuni va Sfinks", "C) Behistun bitigi va Parfenon", "D) Avesto va Tutanxamon niqobi"], ans: 0, exp: "Rozett bitiktoshi ham, Amudaryo xazinasi ham Londondagi Britaniya muzeyida saqlanadi." }
-        ]
-      },
-      attest_1: {
-        title: "Attestatsiya — 1-variant (Namuna)",
-        questions: [
-          { q: "1. Tarixda birinchi bo'lib muntazam (doimiy) qo'shin tuzgan Akkad podshosi kim?", opts: ["A) Xammurapi", "B) Sargon I", "C) Navuxodonosor II", "D) Ashshurbanipal"], ans: 1, exp: "Sargon I 5400 jangchidan iborat ilk muntazam qo'shinni tuzgan." },
-          { q: "2. Temirdan birinchi bo'lib foydalangan xalq va hudud qaysi?", opts: ["A) Misrliklar, Afrika", "B) Xettlar, Kichik Osiyo", "C) Shumerlar, Mesopotamiya", "D) Xitoyliklar, Sharqiy Osiyo"], ans: 1, exp: "Kichik Osiyodagi xettlar mil. avv. XIV–XIII asrlarda ilk bor temirdan foydalangan." },
-          { q: "3. Shiroq rivoyatini yozib qoldirgan tarixchi Poliyen qaysi asrda yashagan?", opts: ["A) Mil. avv. II asr", "B) Milodiy II asr", "C) Mil. avv. V asr", "D) Milodiy I asr"], ans: 1, exp: "Poliyen milodiy II asrda yashagan (2022-yilgi darslikda bosma xato ketgan, qo'llanmada tuzatilgan)." }
-        ]
-      },
-      ped_1: {
-        title: "Pedagog mahorat — 1-variant (Namuna)",
-        questions: [
-          { q: "1. O'quvchining darsdagi faolligini oshirish va mustaqil fikrlashini rivojlantirishga qaratilgan metodlar qanday ataladi?", opts: ["A) Passiv metodlar", "B) Interfaol metodlar", "C) Nazorat metodlari", "D) Ma'muriy metodlar"], ans: 1, exp: "Interfaol (faol) metodlar o'quvchilarni dars jarayonining faol ishtirokchisiga aylantiradi." },
-          { q: "2. Blum taksonomiyasida eng yuqori tafakkur darajasi qaysi?", opts: ["A) Bilish", "B) Tushunish", "C) Qo'llash", "D) Yaratish"], ans: 3, exp: "Yangilangan Blum taksonomiyasida eng yuqori bosqich — Yaratish." },
-          { q: "3. Formativ (shakllantiruvchi) baholashning asosiy maqsadi nima?", opts: ["A) Chorak oxirida yakuniy baho qo'yish", "B) O'quv jarayonida o'quvchining bo'shliqlarini aniqlab, o'sishiga yordam berish", "C) Faqat reyting tuzish", "D) O'quvchilarni sinfdan sinfga ko'chirish"], ans: 1, exp: "Formativ baholash dars davomida o'quvchiga teskari aloqa berish va bilimni yaxshilash uchun xizmat qiladi." }
-        ]
-      },
-      kasbiy_1: {
-        title: "Kasbiy standart — 1-variant (Namuna)",
-        questions: [
-          { q: "1. O'qituvchining kasbiy standarti nimani belgilaydi?", opts: ["A) Faqat dars jadvalini", "B) Pedagogning kasbiy faoliyati uchun zarur bilim, ko'nikma va kompetensiyalar majmuini", "C) Faqat oylik maosh miqdorini", "D) Maktab ta'mirlash qoidalarini"], ans: 1, exp: "Kasbiy standart o'qituvchining kasbiy faoliyatini sifatli bajarishi uchun zarur talab va kompetensiyalarni belgilaydi." },
-          { q: "2. Inklyuziv ta'lim muhitini yaratishda o'qituvchining asosiy vazifasi qaysi?", opts: ["A) Faqat iqtidorli o'quvchilar bilan ishlash", "B) Har bir o'quvchining individual ehtiyojlarini hisobga olib teng imkoniyat yaratish", "C) Darsni tez tugatish", "D) Baholashni bekor qilish"], ans: 1, exp: "Kasbiy standartga ko'ra pedagog barcha o'quvchilar uchun xavfsiz, qo'llab-quvvatlovchi va teng ta'lim muhitini yaratishi lozim." },
-          { q: "3. O'qituvchining kasbiy rivojlanishi deganda nima tushuniladi?", opts: ["A) Faqat diplom olish", "B) O'z ustida doimiy ishlash, malaka oshirish va zamonaviy metodlarni o'zlashtirish", "C) Faqat eski konspektdan foydalanish", "D) Dars soatlarini kamaytirish"], ans: 1, exp: "Uzluksiz kasbiy rivojlanish o'qituvchi kasbiy standartining asosiy yo'nalishlaridan biridir." }
-        ]
-      }
-    };
-
-    var currentSectionKey = "guides";
-    var currentSectionTitle = "1. Qoʻllanmalar";
-    var currentTopicKey = "kirish";
-    var answeredCount = 0, sessionRight = 0, sessionWrong = 0;
-
-    function openSectionItems(secKey) {
-      currentSectionKey = secKey;
-      var cfg = sectionsConfig[secKey];
-      currentSectionTitle = cfg.title;
-      document.getElementById("sectionItemsTitle").textContent = cfg.title;
+      currentGradeTitle = gradeObj.gradeTitle;
+      document.getElementById("gradeTopicsTitle").textContent = gradeObj.gradeTitle;
 
       var html = "";
-      cfg.items.forEach(function(it) {
+      gradeObj.topics.forEach(function(it) {
         var safeTitle = it.title.replace(/'/g, "\\'");
         if (it.free || isAdmin) {
-          var clickFn = "";
-          if (it.type === "guide" && guidesData[it.key]) {
-            clickFn = "openGuide('" + it.key + "')";
-          } else if (it.type === "qa" && qaData[it.key]) {
-            clickFn = "openQA('" + it.key + "')";
-          } else if (it.type === "quiz" && quizData[it.key]) {
-            clickFn = "startTopic('" + it.key + "')";
-          } else {
-            clickFn = "openAdminPlaceholder('" + safeTitle + "')";
-          }
           var badgeText = it.free ? "Ochiq" : "👑 Admin";
-          html += '<div class="row-card featured" onclick="' + clickFn + '">' +
+          html += '<div class="row-card featured" onclick="openGuide(\'' + gradeKey + '\',\'' + it.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
             '<span class="pill pill-free">' + badgeText + '</span></div>';
         } else {
@@ -761,46 +555,29 @@
             '<span class="pill pill-vip">🔒 VIP</span></div>';
         }
       });
-      document.getElementById("sectionItemsList").innerHTML = html;
-      openSub("sub-section-items", cfg.title);
+      document.getElementById("gradeTopicsList").innerHTML = html;
+      openSub("sub-grade-topics", gradeObj.gradeTitle);
     }
 
-    function openAdminPlaceholder(title) {
-      document.getElementById("readerTitle").textContent = title;
-      document.getElementById("readerContent").innerHTML =
-        '<div class="guide-block yellow"><h4>👑 Admin rejimi</h4>' +
-        '<p>Sizda ushbu mavzu ochiq. Hozircha bu mavzuning toʻliq matni/testi bazaga yuklanmagan — maʼlumotlarni qoʻshganingizda shu yerda toʻliq koʻrinadi.</p></div>';
-      fillWatermark();
-      openSub("sub-reader", "Admin");
-    }
-
-    function fillWatermark() {
-      var wmText = userFirstName + " • ID: " + userTgId + " • MIZON TA'LIM";
-      var wmHtml = "";
-      for (var i = 0; i < 6; i++) {
-        wmHtml += '<div class="watermark-text">' + wmText + '</div>';
-      }
-      document.getElementById("readerWatermark").innerHTML = wmHtml;
-    }
-
-    function openGuide(key) {
-      var g = guidesData[key];
+    function openGuide(gradeKey, topicKey) {
+      var g = QOLLANMALAR[gradeKey].content[topicKey];
       document.getElementById("readerTitle").textContent = g.title;
       document.getElementById("readerContent").innerHTML = g.html;
       fillWatermark();
       openSub("sub-reader", "Qoʻllanma");
     }
 
-    function openQA(key) {
-      var data = qaData[key];
-      document.getElementById("readerTitle").textContent = data.title;
-      var html = "";
-      data.list.forEach(function(item) {
-        html += '<div class="qa-card"><div class="qa-q">' + item.q + '</div><div class="qa-a">✅ ' + item.a + '</div></div>';
-      });
-      document.getElementById("readerContent").innerHTML = html;
-      fillWatermark();
-      openSub("sub-reader", "Savol-javob");
+    function openComingSoon(title) {
+      alert("«" + title + "» bo'limi navbat bilan to'ldirib boriladi.");
+    }
+
+    function fillWatermark() {
+      var wmText = userFirstName + " • ID: " + userTgId + " • MIZON TA'LIM";
+      var wmHtml = "";
+      for (var i = 0; i < 8; i++) {
+        wmHtml += '<div class="watermark-text">' + wmText + '</div>';
+      }
+      document.getElementById("readerWatermark").innerHTML = wmHtml;
     }
 
     function openVipLock(title) {
@@ -884,70 +661,8 @@
       document.getElementById("allSolved").textContent = state.totalSolved;
       document.getElementById("allRight").textContent = state.totalRight;
       document.getElementById("allWrong").textContent = state.totalWrong;
-
-      var entries = Object.entries(state.topicMistakes || {}).filter(function(e) { return e[1] > 0; });
-      if (entries.length > 0) {
-        entries.sort(function(a, b) { return b[1] - a[1]; });
-        document.getElementById("mistakeTopicsText").textContent = entries.map(function(e) { return e[0] + " (" + e[1] + " ta xato)"; }).join(", ");
-        document.getElementById("learnNextText").textContent = "Birinchi navbatda «" + entries[0][0] + "» mavzusini qayta o'rganib, savollarini yana ishlang.";
-      }
     }
 
-    function startTopic(key) {
-      currentTopicKey = key;
-      var topic = quizData[key];
-      answeredCount = 0; sessionRight = 0; sessionWrong = 0;
-      document.getElementById("quizTopicTitle").textContent = topic.title;
-      document.getElementById("quizResultCard").style.display = "none";
-
-      var html = "";
-      topic.questions.forEach(function(item, qIdx) {
-        html += '<div class="q-card" id="qcard-' + qIdx + '"><div class="q-badge">' + (qIdx + 1) + '-savol</div>' +
-          '<div class="q-title">' + item.q + '</div>';
-        item.opts.forEach(function(opt, oIdx) {
-          html += '<button class="opt-btn" type="button" onclick="selectOpt(' + qIdx + ',' + oIdx + ',this)">' + opt + '</button>';
-        });
-        html += '<div class="exp-box" id="exp-' + qIdx + '">💡 ' + item.exp + '</div></div>';
-      });
-      document.getElementById("quizContainer").innerHTML = html;
-      openSub("sub-quiz-play", "Test");
-    }
-
-    function selectOpt(qIdx, oIdx, btn) {
-      var card = document.getElementById("qcard-" + qIdx);
-      if (card.dataset.done === "1") return;
-      card.dataset.done = "1";
-
-      var topic = quizData[currentTopicKey];
-      var item = topic.questions[qIdx];
-      var btns = card.querySelectorAll(".opt-btn");
-      answeredCount++;
-      state.totalSolved++;
-
-      if (oIdx === item.ans) {
-        btn.classList.add("ok");
-        sessionRight++; state.totalRight++;
-      } else {
-        btn.classList.add("bad");
-        btns[item.ans].classList.add("ok");
-        sessionWrong++; state.totalWrong++;
-        state.topicMistakes[topic.title] = (state.topicMistakes[topic.title] || 0) + 1;
-      }
-      document.getElementById("exp-" + qIdx).style.display = "block";
-      saveStore(state);
-      updateStatsUI();
-
-      if (answeredCount === topic.questions.length) {
-        var pct = Math.round((sessionRight / topic.questions.length) * 100);
-        document.getElementById("resPercent").textContent = pct + "%";
-        document.getElementById("resTotalQ").textContent = topic.questions.length;
-        document.getElementById("resCorrectQ").textContent = sessionRight;
-        document.getElementById("resWrongQ").textContent = sessionWrong;
-        document.getElementById("quizResultCard").style.display = "block";
-      }
-    }
-
-    function retryCurrentTopic() { startTopic(currentTopicKey); }
     updateStatsUI();
     updateHomeSubjectCard();
   </script>
