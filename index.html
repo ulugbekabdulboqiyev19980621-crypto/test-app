@@ -132,10 +132,22 @@
     .guide-block.red { background: #fef2f2; border-color: #fca5a5; }
     .guide-block.blue { background: #eff6ff; border-color: #93c5fd; }
     .guide-block.purple { background: #f5f3ff; border-color: #c4b5fd; }
-    .hl-date {
-      display: inline-block; background: #fee2e2; color: #991b1b; font-weight: 800;
-      padding: 1px 6px; border-radius: 6px; border: 1px solid #fecaca; font-size: 13.5px;
+    .hl-date { color: #b91c1c; font-weight: 800; }
+    .darslik-row {
+      background: #ffffff; border: 1px solid #e5dcd0; border-radius: 12px;
+      margin-bottom: 10px; overflow: hidden;
     }
+    .darslik-row:last-child { margin-bottom: 0; }
+    .darslik-topic {
+      background: #182d49; color: #ffffff; font-size: 14px; font-weight: 800;
+      padding: 8px 12px; line-height: 1.35;
+    }
+    .darslik-topic .hl-date,
+    .darslik-topic .hl-person,
+    .darslik-topic .hl-place,
+    .darslik-topic .hl-work,
+    .darslik-topic .hl-term { color: #fce8c5; }
+    .darslik-detail { padding: 10px 12px; }
     .hl-person { color: #5b21b6; font-weight: 800; }
     .hl-place { color: #0f766e; font-weight: 800; }
     .hl-work { color: #9a3412; font-weight: 800; font-style: italic; }
@@ -151,10 +163,6 @@
       padding: 8px 10px; border-top: 1px solid #e2e8f0; font-size: 14px; vertical-align: top;
     }
     .info-table td:first-child { width: 38%; white-space: normal; }
-    .color-legend {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; padding: 8px 10px;
-      background: #f8f5f0; border: 1px solid #e5dcd0; border-radius: 12px; font-size: 12px;
-    }
     .guide-block h4 { font-size: 15px; font-weight: 800; color: #182d49; margin-bottom: 6px; }
     .guide-block p, .guide-block li { font-size: 14.5px; color: #1e2633; margin-bottom: 5px; }
     .guide-block ul { padding-left: 18px; }
@@ -265,13 +273,6 @@
       <div class="box subpage" id="sub-reader">
         <button class="back-btn" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">← Mavzularga qaytish</button>
         <div class="box-title" id="readerTitle">Qo'llanma</div>
-        <div class="color-legend">
-          <span class="hl-date">Sanalar</span>
-          <span class="hl-person">Shaxslar</span>
-          <span class="hl-place">Davlat/Shahar</span>
-          <span class="hl-work">«Asarlar»</span>
-          <span class="hl-term">Atamalar</span>
-        </div>
         <div class="protected-area" id="readerProtectedBox" oncontextmenu="return false;" oncopy="return false;">
           <div class="watermark-layer" id="readerWatermark"></div>
           <div id="readerContent"></div>
@@ -532,10 +533,10 @@
         },
         {
           icon: "🎓",
-          title: "7. Attestatsiya boʻyicha pedagog mahorat testlar",
+          title: "7. Attestatsiya boʻyicha pedagogik mahorat testlar",
           sub: "Tez orada yuklanadi",
           ready: false,
-          action: "openComingSoon('" + found.shortName + " — 7. Pedagog mahorat testlar')"
+          action: "openComingSoon('" + found.shortName + " — 7. Pedagogik mahorat testlar')"
         }
       ];
 
