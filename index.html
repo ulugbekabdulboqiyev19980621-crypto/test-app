@@ -121,7 +121,7 @@
     .watermark-layer {
       position: absolute; inset: 0; pointer-events: none; z-index: 2;
       display: flex; flex-direction: column; justify-content: space-around; align-items: center;
-      opacity: 0.08; overflow: hidden;
+      opacity: 0.05; overflow: hidden;
     }
     .watermark-text {
       font-size: 16px; font-weight: 800; color: #182d49; transform: rotate(-24deg); white-space: nowrap;
@@ -217,8 +217,11 @@
           <div class="stat-card"><div class="stat-label">Aniqlik</div><div class="stat-val" id="homeAcc">0%</div></div>
         </div>
         <div class="list">
-          <div class="row-card featured" onclick="openPage('subjects')">
-            <div class="row-left"><div class="icon-sq">📜</div><div class="row-title">Tarix fanidan tayyorgarlikni boshlash</div></div>
+          <div class="row-card featured" id="homeDynamicSubjectCard" onclick="openUserActiveSubject()">
+            <div class="row-left">
+              <div class="icon-sq" id="homeSubjIcon">📚</div>
+              <div class="row-title" id="homeSubjTitle">O'z faningizni tanlang</div>
+            </div>
             <span class="pill pill-main">Boshlash</span>
           </div>
           <div class="row-card" onclick="openTelegramChannel('https://t.me/mizontalim')">
@@ -480,13 +483,13 @@
     var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
 
-    var STORE_KEY = "mizon_talim_v7";
+    var STORE_KEY = "mizon_talim_v8";
     function getStore() {
       try {
         var raw = localStorage.getItem(STORE_KEY);
         if (raw) return JSON.parse(raw);
       } catch (e) {}
-      return { totalSolved: 0, totalRight: 0, totalWrong: 0, topicMistakes: {} };
+      return { totalSolved: 0, totalRight: 0, totalWrong: 0, topicMistakes: {}, activeSubject: null };
     }
     function saveStore(st) {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
@@ -514,34 +517,71 @@
     }
 
     var subjectsList = [
-      { icon: "📜", name: "1. Tarix", active: true },
-      { icon: "🌿", name: "2. Biologiya", active: false },
-      { icon: "✏️", name: "3. Boshlang'ich ta'lim", active: false },
-      { icon: "⚖️", name: "4. Davlat va huquq asoslari", active: false },
-      { icon: "⚡", name: "5. Fizika", active: false },
-      { icon: "🌍", name: "6. Geografiya", active: false },
-      { icon: "💻", name: "7. Informatika va AT", active: false },
-      { icon: "🇬🇧", name: "8. Ingliz tili", active: false },
-      { icon: "📊", name: "9. Iqtisodiy bilim asoslari", active: false },
-      { icon: "⚽", name: "10. Jismoniy tarbiya", active: false },
-      { icon: "🧪", name: "11. Kimyo", active: false },
-      { icon: "📐", name: "12. Matematika", active: false },
-      { icon: "🎵", name: "13. Musiqa madaniyati", active: false },
-      { icon: "📖", name: "14. Ona tili va adabiyot", active: false },
-      { icon: "🇷🇺", name: "15. Rus tili", active: false },
-      { icon: "🤝", name: "16. Tarbiya", active: false },
-      { icon: "🎨", name: "17. Tasviriy san'at", active: false },
-      { icon: "🛠️", name: "18. Texnologiya", active: false }
+      { id: "tarix", icon: "📜", name: "1. Tarix", shortName: "Tarix", active: true },
+      { id: "biologiya", icon: "🌿", name: "2. Biologiya", shortName: "Biologiya", active: false },
+      { id: "boshlangich", icon: "✏️", name: "3. Boshlang'ich ta'lim", shortName: "Boshlang'ich ta'lim", active: false },
+      { id: "huquq", icon: "⚖️", name: "4. Davlat va huquq asoslari", shortName: "Davlat va huquq", active: false },
+      { id: "fizika", icon: "⚡", name: "5. Fizika", shortName: "Fizika", active: false },
+      { id: "geografiya", icon: "🌍", name: "6. Geografiya", shortName: "Geografiya", active: false },
+      { id: "informatika", icon: "💻", name: "7. Informatika va AT", shortName: "Informatika", active: false },
+      { id: "ingliz", icon: "🇬🇧", name: "8. Ingliz tili", shortName: "Ingliz tili", active: false },
+      { id: "iqtisod", icon: "📊", name: "9. Iqtisodiy bilim asoslari", shortName: "Iqtisodiyot", active: false },
+      { id: "jismoniy", icon: "⚽", name: "10. Jismoniy tarbiya", shortName: "Jismoniy tarbiya", active: false },
+      { id: "kimyo", icon: "🧪", name: "11. Kimyo", shortName: "Kimyo", active: false },
+      { id: "matematika", icon: "📐", name: "12. Matematika", shortName: "Matematika", active: false },
+      { id: "musiqa", icon: "🎵", name: "13. Musiqa madaniyati", shortName: "Musiqa", active: false },
+      { id: "onatili", icon: "📖", name: "14. Ona tili va adabiyot", shortName: "Ona tili va adabiyot", active: false },
+      { id: "rustili", icon: "🇷🇺", name: "15. Rus tili", shortName: "Rus tili", active: false },
+      { id: "tarbiya", icon: "🤝", name: "16. Tarbiya", shortName: "Tarbiya", active: false },
+      { id: "tasviriy", icon: "🎨", name: "17. Tasviriy san'at", shortName: "Tasviriy san'at", active: false },
+      { id: "texnologiya", icon: "🛠️", name: "18. Texnologiya", shortName: "Texnologiya", active: false }
     ];
+
+    function updateHomeSubjectCard() {
+      var iconEl = document.getElementById("homeSubjIcon");
+      var titleEl = document.getElementById("homeSubjTitle");
+      if (state.activeSubject) {
+        var found = subjectsList.find(function(s) { return s.id === state.activeSubject; });
+        if (found) {
+          iconEl.textContent = found.icon;
+          titleEl.textContent = found.shortName + " fanidan tayyorgarlikni davom ettirish";
+          return;
+        }
+      }
+      iconEl.textContent = "📚";
+      titleEl.textContent = "O'z faningizni tanlang va boshlang";
+    }
+
+    function openUserActiveSubject() {
+      openPage("subjects");
+      if (state.activeSubject === "tarix") {
+        openSub("sub-history-menu", "Tarix");
+      } else {
+        openSub("sub-subjects-list", "Fanlar");
+      }
+    }
+
+    function selectSubject(subjId) {
+      var found = subjectsList.find(function(s) { return s.id === subjId; });
+      if (!found) return;
+      if (found.active) {
+        state.activeSubject = subjId;
+        saveStore(state);
+        updateHomeSubjectCard();
+        openSub("sub-history-menu", found.shortName);
+      } else {
+        alert("Ushbu fan bazasi tez orada yuklanadi! Barcha fanlarda ham 1-mavzu bepul namuna bo'lib ochiladi.");
+      }
+    }
 
     var subjHtml = "";
     subjectsList.forEach(function(s) {
       if (s.active) {
-        subjHtml += '<div class="row-card featured" onclick="openSub(\'sub-history-menu\', \'Tarix\')">' +
+        subjHtml += '<div class="row-card featured" onclick="selectSubject(\'' + s.id + '\')">' +
           '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
           '<span class="pill pill-main">Ochish</span></div>';
       } else {
-        subjHtml += '<div class="row-card" onclick="alert(\'Ushbu fan bazasi tez orada yuklanadi! Barcha fanlarda ham 1-mavzu bepul namuna bo\\\'lib ochiladi.\')">' +
+        subjHtml += '<div class="row-card" onclick="selectSubject(\'' + s.id + '\')">' +
           '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
           '<span class="pill pill-muted">Tez kunda</span></div>';
       }
@@ -787,6 +827,7 @@
       var titles = { home: "Bosh", subjects: "Fanlar", rating: "Reyting", profile: "Profil" };
       document.getElementById("topBadge").textContent = titles[pageName] || "Bosh";
       updateStatsUI();
+      updateHomeSubjectCard();
       window.scrollTo(0, 0);
     }
 
@@ -908,6 +949,7 @@
 
     function retryCurrentTopic() { startTopic(currentTopicKey); }
     updateStatsUI();
+    updateHomeSubjectCard();
   </script>
 </body>
 </html>
