@@ -89,9 +89,9 @@
     .vip-box { background: #fcf3e3; border: 2px solid #e9cf9d; border-radius: 16px; padding: 16px; margin-top: 12px; }
     .card-num-row {
       background: #ffffff; border: 1.5px dashed #c88a2e; border-radius: 12px; padding: 11px 12px;
-      display: flex; align-items: center; justify-content: space-between; margin: 10px 0; gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; margin: 9px 0; gap: 8px;
     }
-    .card-digits { font-size: 16px; font-weight: 800; color: #182d49; letter-spacing: 0.5px; }
+    .card-digits { font-size: 15.5px; font-weight: 800; color: #182d49; letter-spacing: 0.4px; }
     .copy-btn {
       background: #182d49; color: #ffffff; border: none; border-radius: 9px;
       padding: 7px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
@@ -244,10 +244,10 @@
         <div class="list" id="subjectsContainer"></div>
       </div>
 
-      <!-- Tarix 6 ta bo'limi -->
+      <!-- Tarix 7 ta bo'limi -->
       <div class="box subpage" id="sub-history-menu">
         <button class="back-btn" type="button" onclick="openSub('sub-subjects-list', 'Fanlar')">← Fanlarga qaytish</button>
-        <div class="box-title">Tarix (6 ta bo'lim)</div>
+        <div class="box-title">Tarix (7 ta bo'lim)</div>
         <div class="list">
           <div class="row-card featured" onclick="openSectionItems('guides')">
             <div class="row-left">
@@ -303,7 +303,17 @@
             <div class="row-left">
               <div class="icon-sq">🎓</div>
               <div>
-                <div class="row-title">6. Attestatsiya boʻyicha pedagog va kasbiy mahorat testlar</div>
+                <div class="row-title">6. Attestatsiya boʻyicha pedagog mahorat testlar</div>
+                <div class="row-sub">1-variant bepul namuna • Qolgani VIP</div>
+              </div>
+            </div>
+            <span class="pill pill-free">Namuna</span>
+          </div>
+          <div class="row-card" onclick="openSectionItems('kasbiy_tests')">
+            <div class="row-left">
+              <div class="icon-sq">📋</div>
+              <div>
+                <div class="row-title">7. Attestatsiya boʻyicha kasbiy standard testlar</div>
                 <div class="row-sub">1-variant bepul namuna • Qolgani VIP</div>
               </div>
             </div>
@@ -361,7 +371,7 @@
         <div class="box-title" id="secBoxTitle">🔒 VIP bo'lim</div>
         <div class="info-box">
           <h4>🔒 Ushbu mavzu VIP obunachilar uchun yopiq</h4>
-          <p>Barcha sinf qo'llanmalari, mavzulashtirilgan savol-javoblar, testlar, Milliy sertifikat hamda Attestatsiya bazasini to'liq ochish uchun VIP obunani faollashtiring.</p>
+          <p>Barcha faningizdagi Qo'llanmalar, Savol-javoblar, Milliy sertifikat hamda Attestatsiya testlarini to'liq ochish uchun VIP obunani faollashtiring.</p>
           <button class="banner-btn" style="margin-top:12px;" type="button" onclick="openPage('profile')">💎 VIP obunani faollashtirish</button>
         </div>
       </div>
@@ -412,7 +422,7 @@
       <section class="banner-card gold-theme">
         <h2 class="banner-title">Barcha imkoniyatlarni oching! 💎</h2>
         <p class="banner-desc">
-          VIP obuna orqali barcha 18 ta fan, Qo'llanmalar, Savol-javoblar, Milliy sertifikat hamda Attestatsiya testlariga cheksiz kirish huquqini oling.
+          VIP obuna orqali barcha faningizdagi, Qo'llanmalar, Savol-javoblar, Milliy sertifikat hamda Attestatsiya testlariga cheksiz kirish huquqini oling.
         </p>
       </section>
 
@@ -420,17 +430,21 @@
         <div class="box-title">Shaxsiy kabinet</div>
         <div class="info-box"><h4>Foydalanuvchi</h4><p id="profName">Foydalanuvchi</p></div>
         <div class="info-box"><h4>Telegram ID raqamingiz</h4><p id="profOrderId">Aniqlanmoqda...</p></div>
-        <div class="info-box"><h4>Joriy tarif</h4><p style="color:#8c5b14; font-weight:700;">Bepul (Sinov tarifi)</p></div>
+        <div class="info-box"><h4>Joriy tarif</h4><p id="profTariff" style="color:#8c5b14; font-weight:700;">Bepul (Sinov tarifi)</p></div>
 
         <div class="vip-box">
           <h4 style="font-size:17px; font-weight:800; color:#182d49; margin-bottom:6px;">💳 VIP obunani faollashtirish</h4>
           <p style="font-size:14px; color:#452a05;">
             1 oylik to'liq kirish narxi: <b>50 000 so'm</b>.<br>
-            Quyidagi karta raqamiga to'lov qiling va chekni adminga yuboring:
+            Quyidagi karta raqamlaridan biriga to'lov qiling va chekni adminga yuboring:
           </p>
           <div class="card-num-row">
-            <span class="card-digits" id="cardNumberText">9860 1001 2643 5138</span>
-            <button class="copy-btn" type="button" onclick="copyCardNumber()">📋 Nusxalash</button>
+            <span class="card-digits">9860 1001 2643 5138</span>
+            <button class="copy-btn" type="button" onclick="copyCardNumber('9860100126435138', '9860 1001 2643 5138')">📋 Nusxalash</button>
+          </div>
+          <div class="card-num-row">
+            <span class="card-digits">9860 0201 2516 3434</span>
+            <button class="copy-btn" type="button" onclick="copyCardNumber('9860020125163434', '9860 0201 2516 3434')">📋 Nusxalash</button>
           </div>
           <p style="font-size:13px; color:#576474;">
             To'lovdan so'ng chek rasmini va ID raqamingizni adminga yuboring — VIP tarif 5 daqiqada yoqib beriladi:
@@ -466,7 +480,7 @@
     var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
 
-    var STORE_KEY = "mizon_talim_v6";
+    var STORE_KEY = "mizon_talim_v7";
     function getStore() {
       try {
         var raw = localStorage.getItem(STORE_KEY);
@@ -485,9 +499,19 @@
       userFirstName = tg.initDataUnsafe.user.first_name || "Foydalanuvchi";
       userTgId = tg.initDataUnsafe.user.id || "1";
     }
+
+    /* ADMIN TEKSHIRUVI */
+    var ADMIN_IDS = ["856553192"];
+    var isAdmin = ADMIN_IDS.indexOf(String(userTgId)) !== -1;
+
     document.getElementById("homeGreetTitle").textContent = "Xush kelibsiz, " + userFirstName + "!";
     document.getElementById("profName").textContent = userFirstName;
     document.getElementById("profOrderId").textContent = "ID: " + userTgId;
+    if (isAdmin) {
+      var tariffEl = document.getElementById("profTariff");
+      tariffEl.textContent = "👑 Admin (Barcha bo'limlar ochiq)";
+      tariffEl.style.color = "#166534";
+    }
 
     var subjectsList = [
       { icon: "📜", name: "1. Tarix", active: true },
@@ -524,55 +548,63 @@
     });
     document.getElementById("subjectsContainer").innerHTML = subjHtml;
 
-    /* 6 TA BO'LIM MA'LUMOTLARI (1-si bepul namuna, qolgani VIP) */
+    /* 7 TA BO'LIM MA'LUMOTLARI (1-si bepul namuna, qolgani VIP — Adminda hammasi ochiq) */
     var sectionsConfig = {
       guides: {
         title: "1. Qoʻllanmalar",
         items: [
           { icon: "📘", title: "KIRISH. Qadimgi dunyo tarixiga kirish", sub: "6-sinf • 5–6-betlar • Bepul namuna", free: true, type: "guide", key: "guide_kirish" },
-          { icon: "🔒", title: "1-§. Qadimgi tarix ildizlari", sub: "6-sinf • 7–10-betlar • VIP", free: false },
-          { icon: "🔒", title: "2-§. Eng qadimgi odamlarning rivojlanishi", sub: "6-sinf • 11–16-betlar • VIP", free: false },
-          { icon: "🔒", title: "3-§. Urug'chilik jamiyati (Paleolit–Neolit)", sub: "6-sinf • 17–20-betlar • VIP", free: false }
+          { icon: "📘", title: "1-§. Qadimgi tarix ildizlari", sub: "6-sinf • 7–10-betlar • VIP", free: false },
+          { icon: "📘", title: "2-§. Eng qadimgi odamlarning rivojlanishi", sub: "6-sinf • 11–16-betlar • VIP", free: false },
+          { icon: "📘", title: "3-§. Urug'chilik jamiyati (Paleolit–Neolit)", sub: "6-sinf • 17–20-betlar • VIP", free: false }
         ]
       },
       qa: {
         title: "2. Mavzulashtirilgan savol-javoblar",
         items: [
           { icon: "💬", title: "KIRISH va 1-§. Qadimgi tarix ildizlari", sub: "Tezkor savol-javoblar • Bepul namuna", free: true, type: "qa", key: "qa_kirish" },
-          { icon: "🔒", title: "2-§. Eng qadimgi odamlar", sub: "Tezkor savol-javoblar • VIP", free: false },
-          { icon: "🔒", title: "3-§. Urug'chilik jamiyati", sub: "Tezkor savol-javoblar • VIP", free: false }
+          { icon: "💬", title: "2-§. Eng qadimgi odamlar", sub: "Tezkor savol-javoblar • VIP", free: false },
+          { icon: "💬", title: "3-§. Urug'chilik jamiyati", sub: "Tezkor savol-javoblar • VIP", free: false }
         ]
       },
       topic_tests: {
         title: "3. Mavzulashtirilgan testlar",
         items: [
           { icon: "📝", title: "KIRISH. Qadimgi dunyo tarixiga kirish", sub: "5 ta savol • Bepul namuna", free: true, type: "quiz", key: "kirish" },
-          { icon: "🔒", title: "1-§. Qadimgi tarix ildizlari", sub: "5 ta savol • VIP", free: false },
-          { icon: "🔒", title: "2-§. Eng qadimgi odamlar", sub: "5 ta savol • VIP", free: false }
+          { icon: "📝", title: "1-§. Qadimgi tarix ildizlari", sub: "5 ta savol • VIP", free: false },
+          { icon: "📝", title: "2-§. Eng qadimgi odamlar", sub: "5 ta savol • VIP", free: false }
         ]
       },
       cert_tests: {
         title: "4. Milliy sertifikat testlar",
         items: [
           { icon: "✅", title: "1-variant. Milliy sertifikat (Namuna)", sub: "3 ta namunaviy savol • Bepul sinov", free: true, type: "quiz", key: "cert_1" },
-          { icon: "🔒", title: "2-variant. Milliy sertifikat to'liq testi", sub: "45 ta savol • VIP", free: false },
-          { icon: "🔒", title: "3-variant. Milliy sertifikat to'liq testi", sub: "45 ta savol • VIP", free: false }
+          { icon: "✅", title: "2-variant. Milliy sertifikat to'liq testi", sub: "45 ta savol • VIP", free: false },
+          { icon: "✅", title: "3-variant. Milliy sertifikat to'liq testi", sub: "45 ta savol • VIP", free: false }
         ]
       },
       attest_tests: {
         title: "5. Attestatsiya testlar",
         items: [
           { icon: "🏅", title: "1-variant. Tarix attestatsiya (Namuna)", sub: "3 ta namunaviy savol • Bepul sinov", free: true, type: "quiz", key: "attest_1" },
-          { icon: "🔒", title: "2-variant. Attestatsiya to'liq testi", sub: "35 ta savol • VIP", free: false },
-          { icon: "🔒", title: "3-variant. Attestatsiya to'liq testi", sub: "35 ta savol • VIP", free: false }
+          { icon: "🏅", title: "2-variant. Attestatsiya to'liq testi", sub: "35 ta savol • VIP", free: false },
+          { icon: "🏅", title: "3-variant. Attestatsiya to'liq testi", sub: "35 ta savol • VIP", free: false }
         ]
       },
       ped_tests: {
-        title: "6. Pedagog va kasbiy mahorat testlar",
+        title: "6. Attestatsiya boʻyicha pedagog mahorat testlar",
         items: [
           { icon: "🎓", title: "1-variant. Pedagogik mahorat (Namuna)", sub: "3 ta namunaviy savol • Bepul sinov", free: true, type: "quiz", key: "ped_1" },
-          { icon: "🔒", title: "2-variant. Pedagog va kasbiy mahorat", sub: "15 ta savol • VIP", free: false },
-          { icon: "🔒", title: "3-variant. Pedagog va kasbiy mahorat", sub: "15 ta savol • VIP", free: false }
+          { icon: "🎓", title: "2-variant. Pedagogik mahorat testi", sub: "15 ta savol • VIP", free: false },
+          { icon: "🎓", title: "3-variant. Pedagogik mahorat testi", sub: "15 ta savol • VIP", free: false }
+        ]
+      },
+      kasbiy_tests: {
+        title: "7. Attestatsiya boʻyicha kasbiy standard testlar",
+        items: [
+          { icon: "📋", title: "1-variant. Kasbiy standart (Namuna)", sub: "3 ta namunaviy savol • Bepul sinov", free: true, type: "quiz", key: "kasbiy_1" },
+          { icon: "📋", title: "2-variant. Kasbiy standart testi", sub: "15 ta savol • VIP", free: false },
+          { icon: "📋", title: "3-variant. Kasbiy standart testi", sub: "15 ta savol • VIP", free: false }
         ]
       }
     };
@@ -637,11 +669,19 @@
         ]
       },
       ped_1: {
-        title: "Pedagog va kasbiy mahorat — 1-variant (Namuna)",
+        title: "Pedagog mahorat — 1-variant (Namuna)",
         questions: [
           { q: "1. O'quvchining darsdagi faolligini oshirish va mustaqil fikrlashini rivojlantirishga qaratilgan metodlar qanday ataladi?", opts: ["A) Passiv metodlar", "B) Interfaol metodlar", "C) Nazorat metodlari", "D) Ma'muriy metodlar"], ans: 1, exp: "Interfaol (faol) metodlar o'quvchilarni dars jarayonining faol ishtirokchisiga aylantiradi." },
-          { q: "2. Blum taksonomiyasida eng yuqori tafakkur darajasi qaysi?", opts: ["A) Bilish", "B) Tushunish", "C) Qo'llash", "D) Yaratish (Baholash/Yaratish)"], ans: 3, exp: "Yangilangan Blum taksonomiyasida eng yuqori bosqich — Yaratish." },
+          { q: "2. Blum taksonomiyasida eng yuqori tafakkur darajasi qaysi?", opts: ["A) Bilish", "B) Tushunish", "C) Qo'llash", "D) Yaratish"], ans: 3, exp: "Yangilangan Blum taksonomiyasida eng yuqori bosqich — Yaratish." },
           { q: "3. Formativ (shakllantiruvchi) baholashning asosiy maqsadi nima?", opts: ["A) Chorak oxirida yakuniy baho qo'yish", "B) O'quv jarayonida o'quvchining bo'shliqlarini aniqlab, o'sishiga yordam berish", "C) Faqat reyting tuzish", "D) O'quvchilarni sinfdan sinfga ko'chirish"], ans: 1, exp: "Formativ baholash dars davomida o'quvchiga teskari aloqa berish va bilimni yaxshilash uchun xizmat qiladi." }
+        ]
+      },
+      kasbiy_1: {
+        title: "Kasbiy standart — 1-variant (Namuna)",
+        questions: [
+          { q: "1. O'qituvchining kasbiy standarti nimani belgilaydi?", opts: ["A) Faqat dars jadvalini", "B) Pedagogning kasbiy faoliyati uchun zarur bilim, ko'nikma va kompetensiyalar majmuini", "C) Faqat oylik maosh miqdorini", "D) Maktab ta'mirlash qoidalarini"], ans: 1, exp: "Kasbiy standart o'qituvchining kasbiy faoliyatini sifatli bajarishi uchun zarur talab va kompetensiyalarni belgilaydi." },
+          { q: "2. Inklyuziv ta'lim muhitini yaratishda o'qituvchining asosiy vazifasi qaysi?", opts: ["A) Faqat iqtidorli o'quvchilar bilan ishlash", "B) Har bir o'quvchining individual ehtiyojlarini hisobga olib teng imkoniyat yaratish", "C) Darsni tez tugatish", "D) Baholashni bekor qilish"], ans: 1, exp: "Kasbiy standartga ko'ra pedagog barcha o'quvchilar uchun xavfsiz, qo'llab-quvvatlovchi va teng ta'lim muhitini yaratishi lozim." },
+          { q: "3. O'qituvchining kasbiy rivojlanishi deganda nima tushuniladi?", opts: ["A) Faqat diplom olish", "B) O'z ustida doimiy ishlash, malaka oshirish va zamonaviy metodlarni o'zlashtirish", "C) Faqat eski konspektdan foydalanish", "D) Dars soatlarini kamaytirish"], ans: 1, exp: "Uzluksiz kasbiy rivojlanish o'qituvchi kasbiy standartining asosiy yo'nalishlaridan biridir." }
         ]
       }
     };
@@ -659,23 +699,39 @@
 
       var html = "";
       cfg.items.forEach(function(it) {
-        if (it.free) {
-          var clickFn = it.type === "guide"
-            ? "openGuide('" + it.key + "')"
-            : it.type === "qa"
-              ? "openQA('" + it.key + "')"
-              : "startTopic('" + it.key + "')";
+        var safeTitle = it.title.replace(/'/g, "\\'");
+        if (it.free || isAdmin) {
+          var clickFn = "";
+          if (it.type === "guide" && guidesData[it.key]) {
+            clickFn = "openGuide('" + it.key + "')";
+          } else if (it.type === "qa" && qaData[it.key]) {
+            clickFn = "openQA('" + it.key + "')";
+          } else if (it.type === "quiz" && quizData[it.key]) {
+            clickFn = "startTopic('" + it.key + "')";
+          } else {
+            clickFn = "openAdminPlaceholder('" + safeTitle + "')";
+          }
+          var badgeText = it.free ? "Ochiq" : "👑 Admin";
           html += '<div class="row-card featured" onclick="' + clickFn + '">' +
             '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
-            '<span class="pill pill-free">Ochiq</span></div>';
+            '<span class="pill pill-free">' + badgeText + '</span></div>';
         } else {
-          html += '<div class="row-card locked" onclick="openVipLock(\'' + it.title.replace(/'/g, "\\'") + '\')">' +
-            '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
+          html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\')">' +
+            '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
             '<span class="pill pill-vip">🔒 VIP</span></div>';
         }
       });
       document.getElementById("sectionItemsList").innerHTML = html;
       openSub("sub-section-items", cfg.title);
+    }
+
+    function openAdminPlaceholder(title) {
+      document.getElementById("readerTitle").textContent = title;
+      document.getElementById("readerContent").innerHTML =
+        '<div class="guide-block yellow"><h4>👑 Admin rejimi</h4>' +
+        '<p>Sizda ushbu mavzu ochiq. Hozircha bu mavzuning toʻliq matni/testi bazaga yuklanmagan — maʼlumotlarni qoʻshganingizda shu yerda toʻliq koʻrinadi.</p></div>';
+      fillWatermark();
+      openSub("sub-reader", "Admin");
     }
 
     function fillWatermark() {
@@ -712,10 +768,9 @@
       openSub("sub-section-box", "🔒 VIP");
     }
 
-    function copyCardNumber() {
-      var cardNum = "9860100126435138";
-      if (navigator.clipboard) { navigator.clipboard.writeText(cardNum); }
-      alert("✅ Karta raqami nusxalandi: 9860 1001 2643 5138");
+    function copyCardNumber(rawNum, formattedNum) {
+      if (navigator.clipboard) { navigator.clipboard.writeText(rawNum); }
+      alert("✅ Karta raqami nusxalandi: " + formattedNum);
     }
 
     function openTelegramChannel(url) {
