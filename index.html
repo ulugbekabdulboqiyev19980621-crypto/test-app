@@ -209,69 +209,34 @@
         </p>
       </section>
 
-      <!-- 2.1 Fanlar ro'yxati -->
+      <!-- 2.1 Fanlar ro'yxati (18 ta fan) -->
       <div class="box subpage active" id="sub-subjects-list">
         <div class="box-title">Fanlar (18 ta yo'nalish)</div>
         <div class="list" id="subjectsContainer"></div>
       </div>
 
-      <!-- 2.2 Tarix 7 ta bo'limi -->
-      <div class="box subpage" id="sub-history-menu">
+      <!-- 2.2 Tanlangan fanning 7 ta bo'limi (Hamma 18 ta fan uchun umumiy) -->
+      <div class="box subpage" id="sub-subject-menu">
         <button class="back-btn" type="button" onclick="openSub('sub-subjects-list', 'Fanlar')">← Fanlarga qaytish</button>
-        <div class="box-title">Tarix (7 ta bo'lim)</div>
-        <div class="list">
-          <div class="row-card featured" onclick="openGuideGrades()">
-            <div class="row-left">
-              <div class="icon-sq">📘</div>
-              <div>
-                <div class="row-title">1. Qoʻllanmalar</div>
-                <div class="row-sub">6-sinf (44 mavzu) tayyor • Sinflar bo'yicha</div>
-              </div>
-            </div>
-            <span class="pill pill-free">Ochish</span>
-          </div>
-          <div class="row-card" onclick="openComingSoon('2. Mavzulashtirilgan savol-javoblar')">
-            <div class="row-left"><div class="icon-sq">💬</div><div><div class="row-title">2. Mavzulashtirilgan savol-javoblar</div><div class="row-sub">Tez orada yuklanadi</div></div></div>
-            <span class="pill pill-muted">Tez kunda</span>
-          </div>
-          <div class="row-card" onclick="openComingSoon('3. Mavzulashtirilgan testlar')">
-            <div class="row-left"><div class="icon-sq">📝</div><div><div class="row-title">3. Mavzulashtirilgan testlar</div><div class="row-sub">Tez orada yuklanadi</div></div></div>
-            <span class="pill pill-muted">Tez kunda</span>
-          </div>
-          <div class="row-card" onclick="openComingSoon('4. Milliy sertifikat testlar')">
-            <div class="row-left"><div class="icon-sq">✅</div><div><div class="row-title">4. Milliy sertifikat testlar</div><div class="row-sub">Tez orada yuklanadi</div></div></div>
-            <span class="pill pill-muted">Tez kunda</span>
-          </div>
-          <div class="row-card" onclick="openComingSoon('5. Attestatsiya testlar')">
-            <div class="row-left"><div class="icon-sq">🏅</div><div><div class="row-title">5. Attestatsiya testlar</div><div class="row-sub">Tez orada yuklanadi</div></div></div>
-            <span class="pill pill-muted">Tez kunda</span>
-          </div>
-          <div class="row-card" onclick="openComingSoon('6. Attestatsiya boʻyicha pedagog mahorat testlar')">
-            <div class="row-left"><div class="icon-sq">🎓</div><div><div class="row-title">6. Attestatsiya boʻyicha pedagog mahorat testlar</div><div class="row-sub">Tez orada yuklanadi</div></div></div>
-            <span class="pill pill-muted">Tez kunda</span>
-          </div>
-          <div class="row-card" onclick="openComingSoon('7. Attestatsiya boʻyicha kasbiy standard testlar')">
-            <div class="row-left"><div class="icon-sq">📋</div><div><div class="row-title">7. Attestatsiya boʻyicha kasbiy standard testlar</div><div class="row-sub">Tez orada yuklanadi</div></div></div>
-            <span class="pill pill-muted">Tez kunda</span>
-          </div>
-        </div>
+        <div class="box-title" id="subjectMenuTitle">Fan (7 ta bo'lim)</div>
+        <div class="list" id="subjectMenuList"></div>
       </div>
 
-      <!-- 2.3 Qo'llanmalar -> Sinflar papkalari (6-sinf, 7-sinf, ...) -->
+      <!-- 2.3 Qo'llanmalar -> Sinflar papkalari -->
       <div class="box subpage" id="sub-guide-grades">
-        <button class="back-btn" type="button" onclick="openSub('sub-history-menu', 'Tarix')">← Tarix bo'limlariga qaytish</button>
-        <div class="box-title">1. Qoʻllanmalar — Sinflar</div>
+        <button class="back-btn" type="button" onclick="openSub('sub-subject-menu', currentSubjectShort)">← Bo'limlarga qaytish</button>
+        <div class="box-title" id="guideGradesTitle">1. Qoʻllanmalar — Sinflar</div>
         <div class="list" id="guideGradesList"></div>
       </div>
 
-      <!-- 2.4 Tanlangan sinf (masalan 6-sinf) ichidagi 44 ta alohida mavzu -->
+      <!-- 2.4 Tanlangan sinf (masalan 6-sinf) ichidagi alohida mavzular -->
       <div class="box subpage" id="sub-grade-topics">
         <button class="back-btn" type="button" onclick="openSub('sub-guide-grades', '1. Qoʻllanmalar')">← Sinflarga qaytish</button>
         <div class="box-title" id="gradeTopicsTitle">6-sinf. Qadimgi dunyo tarixi</div>
         <div class="list" id="gradeTopicsList"></div>
       </div>
 
-      <!-- 2.5 Himoyalangan o'qish oynasi (Alohida mavzu qo'llanmasi) -->
+      <!-- 2.5 Himoyalangan o'qish oynasi -->
       <div class="box subpage" id="sub-reader">
         <button class="back-btn" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">← Mavzularga qaytish</button>
         <div class="box-title" id="readerTitle">Qo'llanma</div>
@@ -395,7 +360,7 @@
     var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
 
-    var STORE_KEY = "mizon_talim_v10";
+    var STORE_KEY = "mizon_talim_v11";
     function getStore() {
       try {
         var raw = localStorage.getItem(STORE_KEY);
@@ -429,25 +394,28 @@
     }
 
     var subjectsList = [
-      { id: "tarix", icon: "📜", name: "1. Tarix", shortName: "Tarix", active: true },
-      { id: "biologiya", icon: "🌿", name: "2. Biologiya", shortName: "Biologiya", active: false },
-      { id: "boshlangich", icon: "✏️", name: "3. Boshlang'ich ta'lim", shortName: "Boshlang'ich ta'lim", active: false },
-      { id: "huquq", icon: "⚖️", name: "4. Davlat va huquq asoslari", shortName: "Davlat va huquq", active: false },
-      { id: "fizika", icon: "⚡", name: "5. Fizika", shortName: "Fizika", active: false },
-      { id: "geografiya", icon: "🌍", name: "6. Geografiya", shortName: "Geografiya", active: false },
-      { id: "informatika", icon: "💻", name: "7. Informatika va AT", shortName: "Informatika", active: false },
-      { id: "ingliz", icon: "🇬🇧", name: "8. Ingliz tili", shortName: "Ingliz tili", active: false },
-      { id: "iqtisod", icon: "📊", name: "9. Iqtisodiy bilim asoslari", shortName: "Iqtisodiyot", active: false },
-      { id: "jismoniy", icon: "⚽", name: "10. Jismoniy tarbiya", shortName: "Jismoniy tarbiya", active: false },
-      { id: "kimyo", icon: "🧪", name: "11. Kimyo", shortName: "Kimyo", active: false },
-      { id: "matematika", icon: "📐", name: "12. Matematika", shortName: "Matematika", active: false },
-      { id: "musiqa", icon: "🎵", name: "13. Musiqa madaniyati", shortName: "Musiqa", active: false },
-      { id: "onatili", icon: "📖", name: "14. Ona tili va adabiyot", shortName: "Ona tili va adabiyot", active: false },
-      { id: "rustili", icon: "🇷🇺", name: "15. Rus tili", shortName: "Rus tili", active: false },
-      { id: "tarbiya", icon: "🤝", name: "16. Tarbiya", shortName: "Tarbiya", active: false },
-      { id: "tasviriy", icon: "🎨", name: "17. Tasviriy san'at", shortName: "Tasviriy san'at", active: false },
-      { id: "texnologiya", icon: "🛠️", name: "18. Texnologiya", shortName: "Texnologiya", active: false }
+      { id: "tarix", icon: "📜", name: "1. Tarix", shortName: "Tarix", hasContent: true },
+      { id: "biologiya", icon: "🌿", name: "2. Biologiya", shortName: "Biologiya", hasContent: false },
+      { id: "boshlangich", icon: "✏️", name: "3. Boshlang'ich ta'lim", shortName: "Boshlang'ich ta'lim", hasContent: false },
+      { id: "huquq", icon: "⚖️", name: "4. Davlat va huquq asoslari", shortName: "Davlat va huquq", hasContent: false },
+      { id: "fizika", icon: "⚡", name: "5. Fizika", shortName: "Fizika", hasContent: false },
+      { id: "geografiya", icon: "🌍", name: "6. Geografiya", shortName: "Geografiya", hasContent: false },
+      { id: "informatika", icon: "💻", name: "7. Informatika va AT", shortName: "Informatika", hasContent: false },
+      { id: "ingliz", icon: "🇬🇧", name: "8. Ingliz tili", shortName: "Ingliz tili", hasContent: false },
+      { id: "iqtisod", icon: "📊", name: "9. Iqtisodiy bilim asoslari", shortName: "Iqtisodiyot", hasContent: false },
+      { id: "jismoniy", icon: "⚽", name: "10. Jismoniy tarbiya", shortName: "Jismoniy tarbiya", hasContent: false },
+      { id: "kimyo", icon: "🧪", name: "11. Kimyo", shortName: "Kimyo", hasContent: false },
+      { id: "matematika", icon: "📐", name: "12. Matematika", shortName: "Matematika", hasContent: false },
+      { id: "musiqa", icon: "🎵", name: "13. Musiqa madaniyati", shortName: "Musiqa", hasContent: false },
+      { id: "onatili", icon: "📖", name: "14. Ona tili va adabiyot", shortName: "Ona tili va adabiyot", hasContent: false },
+      { id: "rustili", icon: "🇷🇺", name: "15. Rus tili", shortName: "Rus tili", hasContent: false },
+      { id: "tarbiya", icon: "🤝", name: "16. Tarbiya", shortName: "Tarbiya", hasContent: false },
+      { id: "tasviriy", icon: "🎨", name: "17. Tasviriy san'at", shortName: "Tasviriy san'at", hasContent: false },
+      { id: "texnologiya", icon: "🛠️", name: "18. Texnologiya", shortName: "Texnologiya", hasContent: false }
     ];
+
+    var currentSubjectId = "tarix";
+    var currentSubjectShort = "Tarix";
 
     function updateHomeSubjectCard() {
       var iconEl = document.getElementById("homeSubjIcon");
@@ -466,37 +434,100 @@
 
     function openUserActiveSubject() {
       openPage("subjects");
-      if (state.activeSubject === "tarix") {
-        openSub("sub-history-menu", "Tarix");
+      if (state.activeSubject) {
+        selectSubject(state.activeSubject);
       } else {
         openSub("sub-subjects-list", "Fanlar");
       }
     }
 
+    /* HAMMA 18 TA FAN UCHUN UMUMIY 7 TA BO'LIM (6 VA 7 ALMASHTIRILGAN) */
     function selectSubject(subjId) {
       var found = subjectsList.find(function(s) { return s.id === subjId; });
       if (!found) return;
-      if (found.active) {
-        state.activeSubject = subjId;
-        saveStore(state);
-        updateHomeSubjectCard();
-        openSub("sub-history-menu", found.shortName);
-      } else {
-        alert("Ushbu fan bazasi tez orada yuklanadi!");
-      }
+
+      currentSubjectId = found.id;
+      currentSubjectShort = found.shortName;
+      state.activeSubject = subjId;
+      saveStore(state);
+      updateHomeSubjectCard();
+
+      document.getElementById("subjectMenuTitle").textContent = found.shortName + " (7 ta bo'lim)";
+
+      var isTarix = (subjId === "tarix");
+      var sections = [
+        {
+          icon: "📘",
+          title: "1. Qoʻllanmalar",
+          sub: isTarix ? "6-sinf (44 mavzu) tayyor • Sinflar bo'yicha" : "Sinflar bo'yicha • Tez orada yuklanadi",
+          ready: isTarix,
+          action: isTarix ? "openGuideGrades()" : "openComingSoon('" + found.shortName + " — 1. Qoʻllanmalar')"
+        },
+        {
+          icon: "💬",
+          title: "2. Mavzulashtirilgan savol-javoblar",
+          sub: "Tez orada yuklanadi",
+          ready: false,
+          action: "openComingSoon('" + found.shortName + " — 2. Mavzulashtirilgan savol-javoblar')"
+        },
+        {
+          icon: "📝",
+          title: "3. Mavzulashtirilgan testlar",
+          sub: "Tez orada yuklanadi",
+          ready: false,
+          action: "openComingSoon('" + found.shortName + " — 3. Mavzulashtirilgan testlar')"
+        },
+        {
+          icon: "✅",
+          title: "4. Milliy sertifikat testlar",
+          sub: "Tez orada yuklanadi",
+          ready: false,
+          action: "openComingSoon('" + found.shortName + " — 4. Milliy sertifikat testlar')"
+        },
+        {
+          icon: "🏅",
+          title: "5. Attestatsiya testlar",
+          sub: "Tez orada yuklanadi",
+          ready: false,
+          action: "openComingSoon('" + found.shortName + " — 5. Attestatsiya testlar')"
+        },
+        {
+          icon: "📋",
+          title: "6. Attestatsiya boʻyicha kasbiy standard testlar",
+          sub: "Tez orada yuklanadi",
+          ready: false,
+          action: "openComingSoon('" + found.shortName + " — 6. Kasbiy standard testlar')"
+        },
+        {
+          icon: "🎓",
+          title: "7. Attestatsiya boʻyicha pedagog mahorat testlar",
+          sub: "Tez orada yuklanadi",
+          ready: false,
+          action: "openComingSoon('" + found.shortName + " — 7. Pedagog mahorat testlar')"
+        }
+      ];
+
+      var menuHtml = "";
+      sections.forEach(function(sec) {
+        var cardClass = sec.ready ? "row-card featured" : "row-card";
+        var pillClass = sec.ready ? "pill pill-free" : "pill pill-muted";
+        var pillText = sec.ready ? "Ochish" : "Tez kunda";
+        menuHtml += '<div class="' + cardClass + '" onclick="' + sec.action + '">' +
+          '<div class="row-left"><div class="icon-sq">' + sec.icon + '</div><div><div class="row-title">' + sec.title + '</div><div class="row-sub">' + sec.sub + '</div></div></div>' +
+          '<span class="' + pillClass + '">' + pillText + '</span></div>';
+      });
+      document.getElementById("subjectMenuList").innerHTML = menuHtml;
+      openSub("sub-subject-menu", found.shortName);
     }
 
     var subjHtml = "";
     subjectsList.forEach(function(s) {
-      if (s.active) {
-        subjHtml += '<div class="row-card featured" onclick="selectSubject(\'' + s.id + '\')">' +
-          '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
-          '<span class="pill pill-main">Ochish</span></div>';
-      } else {
-        subjHtml += '<div class="row-card" onclick="selectSubject(\'' + s.id + '\')">' +
-          '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
-          '<span class="pill pill-muted">Tez kunda</span></div>';
-      }
+      var cardClass = s.hasContent ? "row-card featured" : "row-card";
+      var pillClass = s.hasContent ? "pill pill-main" : "pill pill-muted";
+      var pillText = s.hasContent ? "Ochish" : "7 bo'lim";
+      subjHtml += '<div class="' + cardClass + '" onclick="selectSubject(\'' + s.id + '\')">' +
+        '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
+        '<span class="' + pillClass + '">' + pillText + '</span></div>';
     });
     document.getElementById("subjectsContainer").innerHTML = subjHtml;
 
@@ -515,6 +546,7 @@
     ];
 
     function openGuideGrades() {
+      document.getElementById("guideGradesTitle").textContent = currentSubjectShort + " — 1. Qoʻllanmalar";
       var html = "";
       gradesConfig.forEach(function(g) {
         if (g.active && QOLLANMALAR[g.key]) {
