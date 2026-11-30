@@ -70,8 +70,17 @@
     .pill-vip { background: #fcf3e3; color: #8c5b14; border: 1px solid #e9cf9d; }
     .pill-muted { background: #f3eee6; color: #576474; border: 1px solid #e5dcd0; }
     .back-btn {
-      background: #f3eee6; color: #182d49; border: 1px solid #e5dcd0; border-radius: 10px;
-      padding: 8px 13px; font-size: 13.5px; font-weight: 700; cursor: pointer; margin-bottom: 14px; display: inline-block;
+      background: #f3eee6; color: #182d49; border: 1.5px solid #d6c8b6; border-radius: 12px;
+      padding: 10px 16px; font-size: 15px; font-weight: 800; cursor: pointer; margin-bottom: 14px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .back-btn.bottom-back { margin-top: 16px; margin-bottom: 0; width: 100%; justify-content: center; }
+    .quiz-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .quiz-top-bar .back-btn { margin-bottom: 0; }
+    .finish-btn {
+      background: #991b1b; color: #ffffff; border: none; border-radius: 12px;
+      padding: 10px 14px; font-size: 14px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .tab-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .tab-btn {
@@ -237,6 +246,16 @@
           <div class="stat-card"><div class="stat-label">Aniqlik</div><div class="stat-val" id="homeAcc">0%</div></div>
         </div>
         <div class="list">
+          <div class="row-card featured" id="homeResumeCard" style="display:none; background:#e7f7ed; border-color:#86efac;" onclick="resumeSavedQuiz()">
+            <div class="row-left">
+              <div class="icon-sq">▶️</div>
+              <div>
+                <div class="row-title" id="homeResumeTitle">Kelgan joydan davom ettirish</div>
+                <div class="row-sub" id="homeResumeSub"></div>
+              </div>
+            </div>
+            <span class="pill pill-free">Davom etish</span>
+          </div>
           <div class="row-card featured" id="homeDynamicSubjectCard" onclick="openUserActiveSubject()">
             <div class="row-left">
               <div class="icon-sq" id="homeSubjIcon">📚</div>
@@ -273,52 +292,58 @@
 
       <!-- 2.2 Tanlangan fanning 7 ta bo'limi (Hamma 18 ta fan uchun umumiy) -->
       <div class="box subpage" id="sub-subject-menu">
-        <button class="back-btn" type="button" onclick="openSub('sub-subjects-list', 'Fanlar')">← Fanlarga qaytish</button>
+        <button class="back-btn" type="button" onclick="openSub('sub-subjects-list', 'Fanlar')">⬅️ Fanlarga qaytish</button>
         <div class="box-title" id="subjectMenuTitle">Fan (7 ta bo'lim)</div>
         <div class="list" id="subjectMenuList"></div>
       </div>
 
       <!-- 2.3 Qo'llanmalar -> Sinflar papkalari -->
       <div class="box subpage" id="sub-guide-grades">
-        <button class="back-btn" type="button" onclick="openSub('sub-subject-menu', currentSubjectShort)">← Bo'limlarga qaytish</button>
+        <button class="back-btn" type="button" onclick="openSub('sub-subject-menu', currentSubjectShort)">⬅️ Bo'limlarga qaytish</button>
         <div class="box-title" id="guideGradesTitle">1. Qoʻllanmalar — Sinflar</div>
         <div class="list" id="guideGradesList"></div>
       </div>
 
       <!-- 2.4 Tanlangan sinf (masalan 6-sinf) ichidagi alohida mavzular -->
       <div class="box subpage" id="sub-grade-topics">
-        <button class="back-btn" type="button" onclick="openSub('sub-guide-grades', '1. Qoʻllanmalar')">← Sinflarga qaytish</button>
+        <button class="back-btn" type="button" onclick="openSub('sub-guide-grades', '1. Qoʻllanmalar')">⬅️ Sinflarga qaytish</button>
         <div class="box-title" id="gradeTopicsTitle">6-sinf. Qadimgi dunyo tarixi</div>
         <div class="list" id="gradeTopicsList"></div>
+        <button class="back-btn bottom-back" type="button" onclick="openSub('sub-guide-grades', '1. Qoʻllanmalar')">⬅️ Sinflarga qaytish</button>
       </div>
 
       <!-- 2.5 Himoyalangan o'qish oynasi -->
       <div class="box subpage" id="sub-reader">
-        <button class="back-btn" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">← Mavzularga qaytish</button>
+        <button class="back-btn" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">⬅️ Mavzularga qaytish</button>
         <div class="box-title" id="readerTitle">Qo'llanma</div>
         <div class="protected-area" id="readerProtectedBox" oncontextmenu="return false;" oncopy="return false;">
           <div class="watermark-layer" id="readerWatermark"></div>
           <div id="readerContent"></div>
         </div>
+        <button class="back-btn bottom-back" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">⬅️ Mavzularga qaytish</button>
       </div>
 
       <!-- 2.5a Testlar -> Sinflar papkalari -->
       <div class="box subpage" id="sub-test-grades">
-        <button class="back-btn" type="button" onclick="openSub('sub-subject-menu', currentSubjectShort)">← Bo'limlarga qaytish</button>
+        <button class="back-btn" type="button" onclick="openSub('sub-subject-menu', currentSubjectShort)">⬅️ Bo'limlarga qaytish</button>
         <div class="box-title" id="testGradesTitle">3. Mavzulashtirilgan testlar — Sinflar</div>
         <div class="list" id="testGradesList"></div>
       </div>
 
       <!-- 2.5b Testlar -> Tanlangan sinf mavzulari -->
       <div class="box subpage" id="sub-test-topics">
-        <button class="back-btn" type="button" onclick="openSub('sub-test-grades', '3. Testlar')">← Sinflarga qaytish</button>
+        <button class="back-btn" type="button" onclick="openSub('sub-test-grades', '3. Testlar')">⬅️ Sinflarga qaytish</button>
         <div class="box-title" id="testTopicsTitle">6-sinf. Qadimgi dunyo tarixi</div>
         <div class="list" id="testTopicsList"></div>
+        <button class="back-btn bottom-back" type="button" onclick="openSub('sub-test-grades', '3. Testlar')">⬅️ Sinflarga qaytish</button>
       </div>
 
       <!-- 2.5c Interaktiv test yechish oynasi -->
       <div class="box subpage" id="sub-quiz">
-        <button class="back-btn" type="button" onclick="openSub('sub-test-topics', currentTestGradeTitle)">← Mavzularga qaytish</button>
+        <div class="quiz-top-bar">
+          <button class="back-btn" type="button" onclick="openSub('sub-test-topics', currentTestGradeTitle)">⬅️ Mavzularga qaytish</button>
+          <button class="finish-btn" id="quizFinishBtn" type="button" onclick="finishQuizEarly()">🏁 Yakunlash</button>
+        </div>
         <div class="box-title" id="quizTopicTitle">Test</div>
         <div id="quizBody">
           <div class="quiz-meta">
@@ -336,7 +361,7 @@
 
       <!-- 2.6 VIP qulf oynasi -->
       <div class="box subpage" id="sub-section-box">
-        <button class="back-btn" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">← Mavzularga qaytish</button>
+        <button class="back-btn" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">⬅️ Mavzularga qaytish</button>
         <div class="box-title" id="secBoxTitle">🔒 VIP bo'lim</div>
         <div class="info-box">
           <h4>🔒 Ushbu mavzu VIP obunachilar uchun yopiq</h4>
@@ -761,22 +786,87 @@
       openSub("sub-test-topics", gradeObj.gradeTitle);
     }
 
-    function startQuiz(gradeKey, topicKey) {
+    function startQuiz(gradeKey, topicKey, resumeState) {
       var tObj = TESTLAR[gradeKey].tests[topicKey];
       activeQuiz = {
         gradeKey: gradeKey,
         topicKey: topicKey,
         topicTitle: tObj.title,
         questions: tObj.questions,
-        idx: 0,
-        right: 0,
-        wrong: 0
+        idx: resumeState ? resumeState.idx : 0,
+        right: resumeState ? resumeState.right : 0,
+        wrong: resumeState ? resumeState.wrong : 0
       };
       document.getElementById("quizTopicTitle").textContent = tObj.title;
       document.getElementById("quizBody").style.display = "block";
       document.getElementById("quizResult").style.display = "none";
+      document.getElementById("quizFinishBtn").style.display = "inline-flex";
+      saveResumeQuiz();
       renderQuizQuestion();
       openSub("sub-quiz", "Test");
+    }
+
+    function saveResumeQuiz() {
+      state.savedQuiz = {
+        gradeKey: activeQuiz.gradeKey,
+        topicKey: activeQuiz.topicKey,
+        topicTitle: activeQuiz.topicTitle,
+        idx: activeQuiz.idx,
+        total: activeQuiz.questions.length,
+        right: activeQuiz.right,
+        wrong: activeQuiz.wrong
+      };
+      saveStore(state);
+      updateResumeCard();
+    }
+
+    function updateResumeCard() {
+      var card = document.getElementById("homeResumeCard");
+      if (state.savedQuiz && TESTLAR[state.savedQuiz.gradeKey] && TESTLAR[state.savedQuiz.gradeKey].tests[state.savedQuiz.topicKey]) {
+        card.style.display = "flex";
+        document.getElementById("homeResumeTitle").textContent = "Kelgan joydan davom ettirish";
+        document.getElementById("homeResumeSub").textContent = state.savedQuiz.topicTitle + " • " + (state.savedQuiz.idx + 1) + "/" + state.savedQuiz.total + "-savol";
+      } else {
+        card.style.display = "none";
+      }
+    }
+
+    function resumeSavedQuiz() {
+      if (!state.savedQuiz) return;
+      openPage("subjects");
+      startQuiz(state.savedQuiz.gradeKey, state.savedQuiz.topicKey, state.savedQuiz);
+    }
+
+    function showQuizResult(early) {
+      var answered = activeQuiz.right + activeQuiz.wrong;
+      var total = activeQuiz.questions.length;
+      var pct = answered > 0 ? Math.round((activeQuiz.right / answered) * 100) : 0;
+      document.getElementById("quizBody").style.display = "none";
+      document.getElementById("quizFinishBtn").style.display = "none";
+      if (!early) {
+        state.savedQuiz = null;
+        saveStore(state);
+        updateResumeCard();
+      }
+      var resEl = document.getElementById("quizResult");
+      resEl.innerHTML = '<div class="info-box"><h4>' + (early ? '🏁 Test muddatidan oldin yakunlandi' : '🏁 Test yakunlandi!') + '</h4>' +
+        '<p style="margin-top:6px;">Ishlangan savollar: <b>' + answered + ' / ' + total + ' ta</b><br>' +
+        'To\'g\'ri javoblar: <b style="color:#166534;">' + activeQuiz.right + ' ta</b><br>' +
+        'Xato javoblar: <b style="color:#991b1b;">' + activeQuiz.wrong + ' ta</b><br>' +
+        'Aniqlik natijasi: <b>' + pct + '%</b></p>' +
+        (early && activeQuiz.idx < total ? '<button class="banner-btn" style="margin-top:10px; background:#166534;" type="button" onclick="resumeSavedQuiz()">▶️ Kelgan joydan davom ettirish</button>' : '') +
+        '<button class="banner-btn" style="margin-top:10px;" type="button" onclick="startQuiz(\'' + activeQuiz.gradeKey + '\',\'' + activeQuiz.topicKey + '\')">🔄 Qaytadan boshlash</button></div>';
+      resEl.style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function finishQuizEarly() {
+      var answered = activeQuiz.right + activeQuiz.wrong;
+      if (answered === 0) {
+        alert("Hali birorta ham savolga javob belgilamadingiz.");
+        return;
+      }
+      showQuizResult(true);
     }
 
     function renderQuizQuestion() {
@@ -816,7 +906,7 @@
         state.topicMistakes = state.topicMistakes || {};
         state.topicMistakes[activeQuiz.topicTitle] = (state.topicMistakes[activeQuiz.topicTitle] || 0) + 1;
       }
-      saveStore(state);
+      saveResumeQuiz();
       updateStatsUI();
 
       document.getElementById("quizLiveScore").textContent = "To'g'ri: " + activeQuiz.right;
@@ -833,21 +923,11 @@
     function nextQuizQuestion() {
       if (activeQuiz.idx + 1 < activeQuiz.questions.length) {
         activeQuiz.idx += 1;
+        saveResumeQuiz();
         renderQuizQuestion();
         window.scrollTo(0, 0);
       } else {
-        var total = activeQuiz.questions.length;
-        var pct = Math.round((activeQuiz.right / total) * 100);
-        document.getElementById("quizBody").style.display = "none";
-        var resEl = document.getElementById("quizResult");
-        resEl.innerHTML = '<div class="info-box"><h4>🏁 Test yakunlandi!</h4>' +
-          '<p style="margin-top:6px;">Jami savollar: <b>' + total + ' ta</b><br>' +
-          'To\'g\'ri javoblar: <b style="color:#166534;">' + activeQuiz.right + ' ta</b><br>' +
-          'Xato javoblar: <b style="color:#991b1b;">' + activeQuiz.wrong + ' ta</b><br>' +
-          'Natija: <b>' + pct + '%</b></p>' +
-          '<button class="banner-btn" style="margin-top:12px;" type="button" onclick="startQuiz(\'' + activeQuiz.gradeKey + '\',\'' + activeQuiz.topicKey + '\')">🔄 Qayta ishlash</button></div>';
-        resEl.style.display = "block";
-        window.scrollTo(0, 0);
+        showQuizResult(false);
       }
     }
 
@@ -923,7 +1003,7 @@
         { name: "Nilufar Tursunova", score: 415 },
         { name: "Jasurbek Qodirov", score: 390 }
       ];
-      sampleUsers.push({ name: userFirstName + " (Siz)", score: state.totalRight * 10, isMe: true });
+      sampleUsers.push({ name: userFirstName + " (Siz)", score: state.totalRight, isMe: true });
       sampleUsers.sort(function(a, b) { return b.score - a.score; });
 
       var html = "";
@@ -945,6 +1025,25 @@
       document.getElementById("allSolved").textContent = state.totalSolved;
       document.getElementById("allRight").textContent = state.totalRight;
       document.getElementById("allWrong").textContent = state.totalWrong;
+
+      var mistakes = state.topicMistakes || {};
+      var entries = Object.keys(mistakes).map(function(k) { return { title: k, count: mistakes[k] }; });
+      entries.sort(function(a, b) { return b.count - a.count; });
+
+      var misEl = document.getElementById("mistakeTopicsText");
+      var recEl = document.getElementById("learnNextText");
+      if (entries.length > 0) {
+        var misHtml = entries.slice(0, 5).map(function(it) {
+          return "• <b>" + it.title + "</b> — <span style='color:#991b1b;'>" + it.count + " ta xato</span>";
+        }).join("<br>");
+        misEl.innerHTML = misHtml;
+        var topWeak = entries[0];
+        recEl.innerHTML = "Eng ko'p xato chiqqan mavzu: <b>" + topWeak.title + "</b> (" + topWeak.count + " ta xato).<br>Avval shu mavzuning <b>Qo'llanmasini</b> qayta o'qib chiqib, so'ng testini yana bir bor ishlang!";
+      } else {
+        misEl.textContent = "Hali xato qayd etilmadi.";
+        recEl.textContent = "Test ishlaganingizda xato chiqqan mavzu shu yerda tavsiya qilinadi.";
+      }
+      updateResumeCard();
     }
 
     updateStatsUI();
