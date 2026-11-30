@@ -172,6 +172,9 @@
       padding: 9px 11px; border-top: 1px solid #cbd5e1; font-size: 14px; font-weight: 500; color: #111827; vertical-align: top; line-height: 1.5;
     }
     .info-table th:first-child { border-right: 1.5px solid #334155; }
+        .info-table.multi-col td:first-child { width: auto; min-width: 24%; }
+    .info-table.multi-col th, .info-table.multi-col td { padding: 7px 8px; font-size: 13px; border-right: 1px solid #cbd5e1; }
+    .info-table.multi-col th:last-child, .info-table.multi-col td:last-child { border-right: none; }
     .info-table td:first-child { width: 34%; white-space: normal; border-right: 1.5px solid #cbd5e1; background: #f8fafc; font-weight: 700; }
     .guide-block h4 { font-size: 15px; font-weight: 800; color: #182d49; margin-bottom: 6px; }
     .guide-block p, .guide-block li { font-size: 14.5px; font-weight: 500; color: #111827; margin-bottom: 5px; }
@@ -526,6 +529,8 @@
   <script src="tarix/qollanmalar/7_jahon.js"></script>
   <script src="tarix/qollanmalar/8_uzb.js"></script>
   <script src="tarix/qollanmalar/8_jahon.js"></script>
+  <script src="tarix/qollanmalar/9_uzb.js"></script>
+  <script src="tarix/qollanmalar/9_jahon.js"></script>
   <!-- TARIX -> SAVOL-JAVOBLAR -> 6-SINF PAPKASI -->
   <script src="tarix/savol_javoblar/6_sinf.js"></script>
   <!-- TARIX -> TESTLAR -> 6-SINF PAPKASI -->
@@ -717,8 +722,8 @@
       { key: "7_jahon", icon: "📂", title: "7-sinf. Jahon tarixi", sub: "Kirish va 1–23-mavzular (19 ta blok) • 1-mavzu bepul", active: true },
       { key: "8_uzb", icon: "📂", title: "8-sinf. Oʻzbekiston tarixi", sub: "Soʻzboshi + 26 ta mavzu (27 ta blok) • 1-mavzu bepul", active: true },
       { key: "8_jahon", icon: "📂", title: "8-sinf. Jahon tarixi", sub: "Kirish + 25 ta mavzu (26 ta blok) • 1-mavzu bepul", active: true },
-      { key: "9_uzb", icon: "📁", title: "9-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
-      { key: "9_jahon", icon: "📁", title: "9-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "9_uzb", icon: "📂", title: "9-sinf. Oʻzbekiston tarixi", sub: "Soʻzboshi + 35 ta mavzu (36 ta blok) • 1-mavzu bepul", active: true },
+      { key: "9_jahon", icon: "📂", title: "9-sinf. Jahon tarixi", sub: "Kirish + 31 ta mavzu (32 ta blok) • 1-mavzu bepul", active: true },
       { key: "10_uzb", icon: "📁", title: "10-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
       { key: "10_jahon", icon: "📁", title: "10-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
       { key: "11_uzb", icon: "📁", title: "11-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
