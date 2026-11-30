@@ -54,6 +54,35 @@
       padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
       gap: 10px; cursor: pointer;
     }
+
+    .role-panel {
+      background: #ffffff; border: 1px solid #e5dcd0; border-radius: 16px;
+      padding: 14px; margin-bottom: 14px;
+    }
+    .role-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .role-choice-btn {
+      padding: 10px 12px; border-radius: 12px; border: 1.5px solid #d6c8b6;
+      background: #fbf9f5; color: #182d49; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; text-align: center; transition: all .15s;
+    }
+    .role-choice-btn.active {
+      background: #182d49; color: #fce8c5; border-color: #182d49;
+    }
+    .subj-picker-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;
+    }
+    .subj-pick-chip {
+      display: flex; align-items: center; gap: 8px; padding: 9px 11px;
+      border-radius: 12px; border: 1.5px solid #e5dcd0; background: #ffffff;
+      color: #1e2633; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left;
+    }
+    .subj-pick-chip.selected {
+      background: #e7f7ed; border-color: #16a34a; color: #14532d; font-weight: 700;
+    }
+    .row-card.locked-choice {
+      opacity: 0.62; background: #f3f1ed; border-style: dashed;
+    }
+
     .row-card.featured { background: #fcf3e3; border-color: #e9cf9d; border-width: 2px; }
     .row-card.locked { background: #faf8f5; opacity: 0.92; }
     .row-left { display: flex; align-items: center; gap: 11px; }
@@ -312,8 +341,15 @@
         </p>
       </section>
 
+
       <!-- 2.1 Fanlar ro'yxati (18 ta fan) -->
       <div class="box subpage active" id="sub-subjects-list">
+        <div class="info-box" style="margin-bottom:12px;">
+          <h4 id="activeRoleSummaryTitle">Rejim: Abituriyent (5 tagacha fan)</h4>
+          <p id="activeRoleSummaryDesc">Tanlangan fanlaringiz ochiq, qolgan fanlar ro‘yxatda yopiq ko‘rinadi. O‘zgartirish uchun Profilga kiring.</p>
+          <button type="button" class="copy-btn" style="margin-top:8px;" onclick="openPage('profile')">⚙️ Rol va fanlarni sozlash</button>
+        </div>
+
         <div class="box-title">Fanlar (18 ta yo'nalish)</div>
         <div class="list" id="subjectsContainer"></div>
       </div>
@@ -479,6 +515,21 @@
 
       <div class="box">
         <div class="box-title">Shaxsiy kabinet</div>
+
+        <div class="role-panel" id="roleSubjectPanel">
+          <div style="font-size:15px; font-weight:800; color:#182d49;">🎓 Rol va fan tanlash tartibi</div>
+          <div style="font-size:13px; color:#576474; margin-top:2px;">
+            O‘qituvchi — <b>1 ta fan</b>, Abituriyent — <b>5 tagacha fan</b> tanlaydi. Boshqa fanlar ro‘yxatda yopiq holda ko‘rinib turadi.
+          </div>
+          <div class="role-pills">
+            <button type="button" class="role-choice-btn" id="btnRoleTeacher" onclick="setUserRole('teacher')">👨‍🏫 O‘qituvchi (1 fan)</button>
+            <button type="button" class="role-choice-btn" id="btnRoleAbitur" onclick="setUserRole('abiturient')">🎯 Abituriyent (5 fan)</button>
+          </div>
+          <div id="roleQuotaHint" style="font-size:12.5px; color:#8c5b14; font-weight:700; margin-top:8px;"></div>
+          <div class="subj-picker-grid" id="roleSubjectPicker"></div>
+          <button type="button" class="banner-btn" style="margin-top:10px; padding:9px 14px; font-size:13.5px;" onclick="saveRoleAndSubjects()">✅ Tanlovni saqlash va fanlarga o‘tish</button>
+        </div>
+
         <div class="info-box"><h4>Foydalanuvchi</h4><p id="profName">Foydalanuvchi</p></div>
         <div class="info-box"><h4>Telegram ID raqamingiz</h4><p id="profOrderId">Aniqlanmoqda...</p></div>
         <div class="info-box"><h4>Joriy tarif</h4><p id="profTariff" style="color:#8c5b14; font-weight:700;">Bepul (Sinov tarifi)</p></div>
@@ -1211,6 +1262,139 @@
       }
       updateResumeCard();
     }
+
+
+    /* ROL VA FAN TANLASH TIZIMI: O'QITUVCHI (1 FAN) / ABITURIYENT (5 FAN) */
+    if (!state.userRole) state.userRole = "abiturient";
+    if (!Array.isArray(state.allowedSubjects)) state.allowedSubjects = ["tarix"];
+
+    function getMaxAllowedCount(role) {
+      return role === "teacher" ? 1 : 5;
+    }
+
+    function setUserRole(newRole) {
+      state.userRole = newRole;
+      var maxCnt = getMaxAllowedCount(newRole);
+      if (state.allowedSubjects.length > maxCnt) {
+        state.allowedSubjects = state.allowedSubjects.slice(0, maxCnt);
+      }
+      saveStore(state);
+      renderRoleSubjectUI();
+    }
+
+    function toggleSubjectSelection(subjId) {
+      var idx = state.allowedSubjects.indexOf(subjId);
+      var maxCnt = getMaxAllowedCount(state.userRole);
+      if (idx !== -1) {
+        state.allowedSubjects.splice(idx, 1);
+      } else {
+        if (maxCnt === 1) {
+          state.allowedSubjects = [subjId];
+        } else {
+          if (state.allowedSubjects.length >= maxCnt) {
+            alert("Abituriyent uchun eng ko‘pi bilan 5 ta fan tanlash mumkin. Avval birortasini olib tashlang.");
+            return;
+          }
+          state.allowedSubjects.push(subjId);
+        }
+      }
+      saveStore(state);
+      renderRoleSubjectUI();
+    }
+
+    function saveRoleAndSubjects() {
+      if (!state.allowedSubjects.length) {
+        alert("Kamida 1 ta fanni tanlang.");
+        return;
+      }
+      state.activeSubject = state.allowedSubjects[0];
+      saveStore(state);
+      renderSubjectsCatalog();
+      updateHomeSubjectCard();
+      openPage("subjects");
+      openSub("sub-subjects-list", "Fanlar");
+    }
+
+    function renderRoleSubjectUI() {
+      var isTeach = state.userRole === "teacher";
+      var maxCnt = getMaxAllowedCount(state.userRole);
+      var bTeach = document.getElementById("btnRoleTeacher");
+      var bAbit = document.getElementById("btnRoleAbitur");
+      var hint = document.getElementById("roleQuotaHint");
+      var picker = document.getElementById("roleSubjectPicker");
+      if (!bTeach || !bAbit || !picker) return;
+
+      bTeach.className = "role-choice-btn" + (isTeach ? " active" : "");
+      bAbit.className = "role-choice-btn" + (!isTeach ? " active" : "");
+      if (hint) {
+        hint.textContent = (isTeach ? "O‘qituvchi rejimi: " : "Abituriyent rejimi: ") +
+          state.allowedSubjects.length + " / " + maxCnt + " ta fan tanlangan";
+      }
+
+      var htmlPicker = "";
+      subjectsList.forEach(function(s) {
+        var sel = state.allowedSubjects.indexOf(s.id) !== -1;
+        htmlPicker += '<button type="button" class="subj-pick-chip' + (sel ? " selected" : "") +
+          '" onclick="toggleSubjectSelection('' + s.id + '')">' +
+          '<span>' + s.icon + '</span><span>' + s.shortName + '</span><span>' + (sel ? "✓" : "+") + '</span></button>';
+      });
+      picker.innerHTML = htmlPicker;
+
+      var sumTitle = document.getElementById("activeRoleSummaryTitle");
+      var sumDesc = document.getElementById("activeRoleSummaryDesc");
+      if (sumTitle) {
+        sumTitle.textContent = isTeach
+          ? "👨‍🏫 Rejim: O‘qituvchi (1 ta fan)"
+          : "🎯 Rejim: Abituriyent (5 tagacha fan)";
+      }
+      if (sumDesc) {
+        var names = state.allowedSubjects.map(function(id) {
+          var f = subjectsList.find(function(x){ return x.id === id; });
+          return f ? f.shortName : id;
+        });
+        sumDesc.textContent = "Ochiq fanlar (" + state.allowedSubjects.length + "/" + maxCnt + "): " +
+          (names.length ? names.join(", ") : "hali tanlanmagan") +
+          ". Qolgan fanlar yopiq ko‘rinadi.";
+      }
+    }
+
+    function renderSubjectsCatalog() {
+      var cont = document.getElementById("subjectsContainer");
+      if (!cont) return;
+      var maxCnt = getMaxAllowedCount(state.userRole);
+      var out = "";
+      subjectsList.forEach(function(s) {
+        var isAllowed = isAdmin || (state.allowedSubjects.indexOf(s.id) !== -1);
+        if (isAllowed) {
+          var cardClass = s.hasContent ? "row-card featured" : "row-card";
+          var pillClass = s.hasContent ? "pill pill-main" : "pill pill-muted";
+          var pillText = s.hasContent ? "Ochish" : "7 bo'lim";
+          out += '<div class="' + cardClass + '" onclick="selectSubject('' + s.id + '')">' +
+            '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
+            '<span class="' + pillClass + '">' + pillText + '</span></div>';
+        } else {
+          out += '<div class="row-card locked-choice" onclick="alert('Bu fan hozir sizning tanlovingizda yopiq (limit: ' + maxCnt + ' ta fan). Profil bo‘limidan o‘zgartirishingiz mumkin.')">' +
+            '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
+            '<span class="pill pill-muted">🔒 Yopiq</span></div>';
+        }
+      });
+      cont.innerHTML = out;
+    }
+
+    // Wrap selectSubject to block non-selected subjects cleanly
+    var _origSelectSubject = selectSubject;
+    selectSubject = function(subjId) {
+      var allowed = isAdmin || (state.allowedSubjects.indexOf(subjId) !== -1);
+      if (!allowed) {
+        var maxCnt = getMaxAllowedCount(state.userRole);
+        alert("Sizning rejimingizda (" + (state.userRole === "teacher" ? "O‘qituvchi — 1 fan" : "Abituriyent — " + maxCnt + " fan") + ") bu fan yopiq. Profil bo‘limidan tanlovni yangilashingiz mumkin.");
+        return;
+      }
+      _origSelectSubject(subjId);
+    };
+
+    renderRoleSubjectUI();
+    renderSubjectsCatalog();
 
     updateStatsUI();
     updateHomeSubjectCard();
