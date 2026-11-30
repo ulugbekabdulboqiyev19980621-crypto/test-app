@@ -303,15 +303,15 @@
           <div class="stat-card"><div class="stat-label">Aniqlik</div><div class="stat-val" id="homeAcc">0%</div></div>
         </div>
         <div class="list">
-          <div class="row-card featured" id="homeResumeCard" style="display:none; background:#e7f7ed; border-color:#86efac;" onclick="resumeSavedQuiz()">
+          <div class="row-card featured" id="homeResumeCard" style="display:flex; background:#e7f7ed; border-color:#86efac;" onclick="resumeSavedQuiz()">
             <div class="row-left">
-              <div class="icon-sq">▶️</div>
+              <div class="icon-sq" id="homeResumeIcon">📝</div>
               <div>
-                <div class="row-title" id="homeResumeTitle">Kelgan joydan davom ettirish</div>
-                <div class="row-sub" id="homeResumeSub"></div>
+                <div class="row-title" id="homeResumeTitle">Testlar holati</div>
+                <div class="row-sub" id="homeResumeSub">Siz testni boshlashingiz mumkin</div>
               </div>
             </div>
-            <span class="pill pill-free">Davom etish</span>
+            <span class="pill pill-free" id="homeResumePill">Boshlash</span>
           </div>
           <div class="row-card featured" id="homeDynamicSubjectCard" onclick="openUserActiveSubject()">
             <div class="row-left">
@@ -519,13 +519,13 @@
         <div class="role-panel" id="roleSubjectPanel">
           <div style="font-size:15px; font-weight:800; color:#182d49;">🎓 Rol va fan tanlash tartibi</div>
           <div style="font-size:13px; color:#576474; margin-top:2px;">
-            O‘qituvchi — <b>1 ta fan</b>, Abituriyent — <b>5 tagacha fan</b> tanlaydi. Boshqa fanlar ro‘yxatda yopiq holda ko‘rinib turadi.
+            O‘qituvchi — <b>1 ta fan</b>, Abituriyent — <b>beshtagacha fan tanlashingiz mumkin</b>. Admin uchun barcha fanlar va bo‘limlar doim ochiq.
           </div>
           <div class="role-pills">
             <button type="button" class="role-choice-btn" id="btnRoleTeacher" onclick="setUserRole('teacher')">👨‍🏫 O‘qituvchi (1 fan)</button>
             <button type="button" class="role-choice-btn" id="btnRoleAbitur" onclick="setUserRole('abiturient')">🎯 Abituriyent (5 fan)</button>
           </div>
-          <div id="roleQuotaHint" style="font-size:12.5px; color:#8c5b14; font-weight:700; margin-top:8px;"></div>
+          <div id="roleQuotaHint" style="font-size:12.5px; color:#8c5b14; font-weight:700; margin-top:8px;">Beshtagacha fan tanlashingiz mumkin</div>
           <div class="subj-picker-grid" id="roleSubjectPicker"></div>
           <button type="button" class="banner-btn" style="margin-top:10px; padding:9px 14px; font-size:13.5px;" onclick="saveRoleAndSubjects()">✅ Tanlovni saqlash va fanlarga o‘tish</button>
         </div>
@@ -1181,19 +1181,42 @@
 
     function updateResumeCard() {
       var card = document.getElementById("homeResumeCard");
+      if (!card) return;
+      var iconEl = document.getElementById("homeResumeIcon");
+      var titleEl = document.getElementById("homeResumeTitle");
+      var subEl = document.getElementById("homeResumeSub");
+      var pillEl = document.getElementById("homeResumePill");
+      card.style.display = "flex";
+
       if (state.savedQuiz && TESTLAR[state.savedQuiz.gradeKey] && TESTLAR[state.savedQuiz.gradeKey].tests[state.savedQuiz.topicKey]) {
-        card.style.display = "flex";
-        document.getElementById("homeResumeTitle").textContent = "Kelgan joydan davom ettirish";
-        document.getElementById("homeResumeSub").textContent = state.savedQuiz.topicTitle + " • " + (state.savedQuiz.idx + 1) + "/" + state.savedQuiz.total + "-savol";
+        card.style.background = "#e7f7ed";
+        card.style.borderColor = "#86efac";
+        if (iconEl) iconEl.textContent = "▶️";
+        if (titleEl) titleEl.textContent = "Kelgan joydan davom ettirish";
+        if (subEl) subEl.textContent = state.savedQuiz.topicTitle + " • " + (state.savedQuiz.idx + 1) + "/" + state.savedQuiz.total + "-savol";
+        if (pillEl) pillEl.textContent = "Davom etish";
       } else {
-        card.style.display = "none";
+        card.style.background = "#eef6ff";
+        card.style.borderColor = "#93c5fd";
+        if (iconEl) iconEl.textContent = "📝";
+        if (titleEl) titleEl.textContent = "Testlar holati";
+        if (subEl) subEl.textContent = "Siz testni boshlashingiz mumkin";
+        if (pillEl) pillEl.textContent = "Boshlash";
       }
     }
 
     function resumeSavedQuiz() {
-      if (!state.savedQuiz) return;
-      openPage("subjects");
-      startQuiz(state.savedQuiz.gradeKey, state.savedQuiz.topicKey, state.savedQuiz);
+      if (state.savedQuiz && TESTLAR[state.savedQuiz.gradeKey] && TESTLAR[state.savedQuiz.gradeKey].tests[state.savedQuiz.topicKey]) {
+        openPage("subjects");
+        startQuiz(state.savedQuiz.gradeKey, state.savedQuiz.topicKey, state.savedQuiz);
+      } else {
+        var targetSubj = state.activeSubject || "tarix";
+        openPage("subjects");
+        selectSubject(targetSubj);
+        if (targetSubj === "tarix") {
+          openTestGrades();
+        }
+      }
     }
 
     function showQuizResult(early) {
@@ -1406,9 +1429,11 @@
     }
 
 
-    /* ROL VA FAN TANLASH TIZIMI: O'QITUVCHI (1 FAN) / ABITURIYENT (5 FAN) */
+    /* ROL VA FAN TANLASH TIZIMI: ADMIN ERKIN KIRADI, FOYDALANUVCHI 1 YOKI 5 FAN TANLAYDI */
     if (!state.userRole) state.userRole = "abiturient";
-    if (!Array.isArray(state.allowedSubjects)) state.allowedSubjects = ["tarix"];
+    if (!Array.isArray(state.allowedSubjects) || state.allowedSubjects.length === 0) {
+      state.allowedSubjects = ["tarix"];
+    }
 
     function getMaxAllowedCount(role) {
       return role === "teacher" ? 1 : 5;
@@ -1417,37 +1442,41 @@
     function setUserRole(newRole) {
       state.userRole = newRole;
       var maxCnt = getMaxAllowedCount(newRole);
-      if (state.allowedSubjects.length > maxCnt) {
+      if (!isAdmin && state.allowedSubjects.length > maxCnt) {
         state.allowedSubjects = state.allowedSubjects.slice(0, maxCnt);
       }
       saveStore(state);
       renderRoleSubjectUI();
+      renderSubjectsCatalog();
     }
 
     function toggleSubjectSelection(subjId) {
       var idx = state.allowedSubjects.indexOf(subjId);
       var maxCnt = getMaxAllowedCount(state.userRole);
       if (idx !== -1) {
-        state.allowedSubjects.splice(idx, 1);
-      } else {
-        if (maxCnt === 1) {
-          state.allowedSubjects = [subjId];
+        if (state.allowedSubjects.length > 1) {
+          state.allowedSubjects.splice(idx, 1);
         } else {
-          if (state.allowedSubjects.length >= maxCnt) {
-            alert("Abituriyent uchun eng ko‘pi bilan 5 ta fan tanlash mumkin. Avval birortasini olib tashlang.");
-            return;
-          }
+          alert("Kamida 1 ta fan tanlangan holda qolishi kerak.");
+        }
+      } else {
+        if (!isAdmin && maxCnt === 1) {
+          state.allowedSubjects = [subjId];
+        } else if (!isAdmin && state.allowedSubjects.length >= maxCnt) {
+          alert("Beshtagacha fan tanlashingiz mumkin! Avval boshqa bir fanni olib tashlang.");
+          return;
+        } else {
           state.allowedSubjects.push(subjId);
         }
       }
       saveStore(state);
       renderRoleSubjectUI();
+      renderSubjectsCatalog();
     }
 
     function saveRoleAndSubjects() {
       if (!state.allowedSubjects.length) {
-        alert("Kamida 1 ta fanni tanlang.");
-        return;
+        state.allowedSubjects = ["tarix"];
       }
       state.activeSubject = state.allowedSubjects[0];
       saveStore(state);
@@ -1468,35 +1497,48 @@
 
       bTeach.className = "role-choice-btn" + (isTeach ? " active" : "");
       bAbit.className = "role-choice-btn" + (!isTeach ? " active" : "");
+
       if (hint) {
-        hint.textContent = (isTeach ? "O‘qituvchi rejimi: " : "Abituriyent rejimi: ") +
-          state.allowedSubjects.length + " / " + maxCnt + " ta fan tanlangan";
+        if (isAdmin) {
+          hint.textContent = "👑 Admin rejimi: Barcha 18 fan ochiq • Beshtagacha fan tanlashingiz mumkin (" + state.allowedSubjects.length + " ta belgilangan)";
+        } else {
+          hint.textContent = (isTeach ? "O‘qituvchi (1 ta fan): " : "Abituriyent — beshtagacha fan tanlashingiz mumkin: ") +
+            state.allowedSubjects.length + " / " + maxCnt + " ta tanlangan";
+        }
       }
 
-      var htmlPicker = "";
+      picker.innerHTML = "";
       subjectsList.forEach(function(s) {
         var sel = state.allowedSubjects.indexOf(s.id) !== -1;
-        htmlPicker += '<button type="button" class="subj-pick-chip' + (sel ? " selected" : "") +
-          '" onclick="toggleSubjectSelection(\'\' + s.id + \'\')">' +
-          '<span>' + s.icon + '</span><span>' + s.shortName + '</span><span>' + (sel ? "✓" : "+") + '</span></button>';
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "subj-pick-chip" + (sel ? " selected" : "");
+        btn.innerHTML = "<span>" + s.icon + "</span><span>" + s.shortName + "</span><span>" + (sel ? "✓" : "+") + "</span>";
+        btn.addEventListener("click", (function(sid) {
+          return function() { toggleSubjectSelection(sid); };
+        })(s.id));
+        picker.appendChild(btn);
       });
-      picker.innerHTML = htmlPicker;
 
       var sumTitle = document.getElementById("activeRoleSummaryTitle");
       var sumDesc = document.getElementById("activeRoleSummaryDesc");
       if (sumTitle) {
-        sumTitle.textContent = isTeach
-          ? "👨‍🏫 Rejim: O‘qituvchi (1 ta fan)"
-          : "🎯 Rejim: Abituriyent (5 tagacha fan)";
+        if (isAdmin) {
+          sumTitle.textContent = "👑 Admin (Ulug‘bek) — Barcha fanlar ochiq";
+        } else {
+          sumTitle.textContent = isTeach
+            ? "👨‍🏫 Rejim: O‘qituvchi (1 ta fan)"
+            : "🎯 Rejim: Abituriyent (Beshtagacha fan tanlashingiz mumkin)";
+        }
       }
       if (sumDesc) {
         var names = state.allowedSubjects.map(function(id) {
           var f = subjectsList.find(function(x){ return x.id === id; });
           return f ? f.shortName : id;
         });
-        sumDesc.textContent = "Ochiq fanlar (" + state.allowedSubjects.length + "/" + maxCnt + "): " +
-          (names.length ? names.join(", ") : "hali tanlanmagan") +
-          ". Qolgan fanlar yopiq ko‘rinadi.";
+        sumDesc.textContent = isAdmin
+          ? "Xohlagan faningizga kirib chiqishingiz mumkin. Tanlangan fanlar: " + names.join(", ")
+          : "Tanlangan fanlar (" + state.allowedSubjects.length + "/" + maxCnt + "): " + names.join(", ") + ". Beshtagacha fan tanlashingiz mumkin; qolganlari yopiq ko‘rinadi.";
       }
     }
 
@@ -1504,36 +1546,34 @@
       var cont = document.getElementById("subjectsContainer");
       if (!cont) return;
       var maxCnt = getMaxAllowedCount(state.userRole);
-      var out = "";
+      cont.innerHTML = "";
+
       subjectsList.forEach(function(s) {
         var isAllowed = isAdmin || (state.allowedSubjects.indexOf(s.id) !== -1);
+        var card = document.createElement("div");
         if (isAllowed) {
           var cardClass = s.hasContent ? "row-card featured" : "row-card";
           var pillClass = s.hasContent ? "pill pill-main" : "pill pill-muted";
           var pillText = s.hasContent ? "Ochish" : "7 bo'lim";
-          out += '<div class="' + cardClass + '" onclick="selectSubject(\'\' + s.id + \'\')">' +
-            '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
-            '<span class="' + pillClass + '">' + pillText + '</span></div>';
+          card.className = cardClass;
+          card.innerHTML = '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
+            '<span class="' + pillClass + '">' + pillText + '</span>';
+          card.addEventListener("click", (function(sid) {
+            return function() { selectSubject(sid); };
+          })(s.id));
         } else {
-          out += '<div class="row-card locked-choice" onclick="alert(\'Bu fan hozir sizning tanlovingizda yopiq (limit: ' + maxCnt + ' ta fan). Profil bo‘limidan o‘zgartirishingiz mumkin.\')">' +
-            '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
-            '<span class="pill pill-muted">🔒 Yopiq</span></div>';
+          card.className = "row-card locked-choice";
+          card.innerHTML = '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
+            '<span class="pill pill-muted">🔒 Yopiq</span>';
+          card.addEventListener("click", (function(maxLimit) {
+            return function() {
+              alert("Bu fan hozir yopiq (beshtagacha fan tanlashingiz mumkin, limit: " + maxLimit + "). Profil bo‘limidan o‘zgartirishingiz mumkin.");
+            };
+          })(maxCnt));
         }
+        cont.appendChild(card);
       });
-      cont.innerHTML = out;
     }
-
-    // Wrap selectSubject to block non-selected subjects cleanly
-    var _origSelectSubject = selectSubject;
-    selectSubject = function(subjId) {
-      var allowed = isAdmin || (state.allowedSubjects.indexOf(subjId) !== -1);
-      if (!allowed) {
-        var maxCnt = getMaxAllowedCount(state.userRole);
-        alert("Sizning rejimingizda (" + (state.userRole === "teacher" ? "O‘qituvchi — 1 fan" : "Abituriyent — " + maxCnt + " fan") + ") bu fan yopiq. Profil bo‘limidan tanlovni yangilashingiz mumkin.");
-        return;
-      }
-      _origSelectSubject(subjId);
-    };
 
     renderRoleSubjectUI();
     renderSubjectsCatalog();
