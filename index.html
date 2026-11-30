@@ -285,6 +285,17 @@
     }
     .admin-vip-btn.on { background: #166534; color: #ffffff; }
     .admin-vip-btn.off { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .admin-vip-controls {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0;
+    }
+    .admin-subj-select {
+      border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px 7px;
+      font-size: 12px; font-weight: 700; background: #f8fafc; color: #182d49; max-width: 155px;
+    }
+    .admin-subj-badges {
+      font-size: 11.5px; color: #166534; font-weight: 700; margin-top: 3px;
+    }
+
 
     .page, .subpage { display: none; }
     .page.active, .subpage.active { display: block; }
@@ -742,7 +753,52 @@
       };
     }
 
-    var isVipActive = isAdmin || Boolean(registry.users[userTgId] && registry.users[userTgId].vip);
+    var userVipSubjects = (registry.users[userTgId] && Array.isArray(registry.users[userTgId].vipSubjects))
+      ? registry.users[userTgId].vipSubjects.slice()
+      : [];
+    var isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(registry.users[userTgId] && registry.users[userTgId].vip);
+
+    function hasSubjectVip(subjId) {
+      if (isAdmin) return true;
+      var sid = String(subjId || currentSubjectId || "tarix");
+      if (userVipSubjects.indexOf(sid) !== -1) return true;
+      var uObj = registry.users[userTgId];
+      if (uObj && Array.isArray(uObj.vipSubjects) && uObj.vipSubjects.indexOf(sid) !== -1) return true;
+      if (uObj && uObj.vip && (!uObj.vipSubjects || uObj.vipSubjects.length === 0)) return true;
+      return false;
+    }
+
+    function getSubjectLabelById(sid) {
+      var mapNames = {
+        tarix: "Tarix", biologiya: "Biologiya", boshlangich: "Boshlang'ich ta'lim",
+        huquq: "Davlat va huquq", fizika: "Fizika", geografiya: "Geografiya",
+        informatika: "Informatika", ingliz: "Ingliz tili", iqtisod: "Iqtisodiyot",
+        jismoniy: "Jismoniy tarbiya", kimyo: "Kimyo", matematika: "Matematika",
+        musiqa: "Musiqa", onatili: "Ona tili va adabiyot", rustili: "Rus tili",
+        tarbiya: "Tarbiya", tasviriy: "Tasviriy san'at", texnologiya: "Texnologiya"
+      };
+      return mapNames[sid] || sid;
+    }
+
+    function parseVipSubjectsFromRow(row) {
+      if (!row) return [];
+      var list = [];
+      if (Array.isArray(row.vip_subjects)) {
+        list = row.vip_subjects.map(function(x) { return String(x); });
+      } else if (typeof row.vip_subjects === "string" && row.vip_subjects.trim()) {
+        try {
+          var p = JSON.parse(row.vip_subjects);
+          if (Array.isArray(p)) list = p.map(function(x) { return String(x); });
+        } catch (e) {
+          list = row.vip_subjects.split(",").map(function(x) { return x.trim(); }).filter(Boolean);
+        }
+      }
+      if (list.length === 0 && row.is_vip) {
+        var defSubjs = Array.isArray(row.allowed_subjects) && row.allowed_subjects.length ? row.allowed_subjects : ["tarix"];
+        list = defSubjs.map(function(x) { return String(x); });
+      }
+      return list;
+    }
 
     function sbHeaders() {
       return {
@@ -755,11 +811,12 @@
 
     function syncUserPrefToSupabase() {
       if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      var chosenSubjs = Array.isArray(state.allowedSubjects) && state.allowedSubjects.length ? state.allowedSubjects : ["tarix"];
       var payload = {
         tg_id: String(userTgId),
         first_name: String(userFirstName),
         role: String(state.userRole || "abiturient"),
-        allowed_subjects: Array.isArray(state.allowedSubjects) && state.allowedSubjects.length ? state.allowedSubjects : ["tarix"]
+        allowed_subjects: chosenSubjs
       };
       fetch(SUPABASE_URL + "/rest/v1/mizon_users?on_conflict=tg_id", {
         method: "POST",
@@ -770,12 +827,14 @@
           if (rows && rows[0]) {
             var row = rows[0];
             userSeqNumber = row.seq_id || userSeqNumber;
-            isVipActive = isAdmin || Boolean(row.is_vip);
+            userVipSubjects = parseVipSubjectsFromRow(row);
+            isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(row.is_vip);
             registry.users[userTgId] = {
               seq: userSeqNumber,
               tg_id: String(row.tg_id),
               name: row.first_name || userFirstName,
-              vip: Boolean(row.is_vip),
+              vip: Boolean(row.is_vip) || userVipSubjects.length > 0,
+              vipSubjects: userVipSubjects,
               vipUntil: row.vip_until || "",
               role: row.role || payload.role,
               subjects: row.allowed_subjects || payload.allowed_subjects
@@ -795,12 +854,20 @@
           if (Array.isArray(found) && found.length > 0) {
             var me = found[0];
             userSeqNumber = me.seq_id || userSeqNumber;
-            isVipActive = isAdmin || Boolean(me.is_vip);
+            userVipSubjects = parseVipSubjectsFromRow(me);
+            isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(me.is_vip);
+            if (!isAdmin && Array.isArray(me.allowed_subjects) && me.allowed_subjects.length > 0) {
+              state.allowedSubjects = me.allowed_subjects.slice();
+              if (me.role) state.userRole = me.role;
+              saveStore(state);
+              if (typeof renderRoleSubjectUI === "function") renderRoleSubjectUI();
+            }
             registry.users[userTgId] = {
               seq: userSeqNumber,
               tg_id: String(me.tg_id),
               name: (userFirstName && userFirstName !== "Foydalanuvchi") ? userFirstName : (me.first_name || "Foydalanuvchi"),
-              vip: Boolean(me.is_vip),
+              vip: Boolean(me.is_vip) || userVipSubjects.length > 0,
+              vipSubjects: userVipSubjects,
               vipUntil: me.vip_until || "",
               role: me.role || "abiturient",
               subjects: me.allowed_subjects || ["tarix"]
@@ -827,12 +894,14 @@
                 if (created && created[0]) {
                   var c = created[0];
                   userSeqNumber = c.seq_id || userSeqNumber;
-                  isVipActive = isAdmin || Boolean(c.is_vip);
+                  userVipSubjects = parseVipSubjectsFromRow(c);
+                  isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(c.is_vip);
                   registry.users[userTgId] = {
                     seq: userSeqNumber,
                     tg_id: String(c.tg_id),
                     name: c.first_name || userFirstName,
-                    vip: Boolean(c.is_vip),
+                    vip: Boolean(c.is_vip) || userVipSubjects.length > 0,
+                    vipSubjects: userVipSubjects,
                     vipUntil: c.vip_until || "",
                     role: c.role || "abiturient",
                     subjects: c.allowed_subjects || ["tarix"]
@@ -868,11 +937,13 @@
           rows.forEach(function(row) {
             var sid = Number(row.seq_id) || 1;
             if (sid > maxSeq) maxSeq = sid;
+            var vSubjs = parseVipSubjectsFromRow(row);
             newUsers[String(row.tg_id)] = {
               seq: sid,
               tg_id: String(row.tg_id),
               name: row.first_name || "Foydalanuvchi",
-              vip: Boolean(row.is_vip),
+              vip: Boolean(row.is_vip) || vSubjs.length > 0,
+              vipSubjects: vSubjs,
               vipUntil: row.vip_until || "",
               role: row.role || "abiturient",
               subjects: row.allowed_subjects || ["tarix"]
@@ -888,30 +959,95 @@
         });
     }
 
-    function toggleMemberVip(targetTgId, currentVip) {
+    function grantSubjectVipToMember(targetTgId, chosenSubjId) {
       if (!isAdmin) return;
       var tid = String(targetTgId);
       if (ADMIN_IDS.indexOf(tid) !== -1) return;
-      var nextVip = !currentVip;
-      var nextUntil = nextVip ? "30 kun" : "";
+      var sid = String(chosenSubjId || "geografiya");
+      var uObj = registry.users[tid] || { subjects: [sid], vipSubjects: [] };
+      var curVipSubjs = Array.isArray(uObj.vipSubjects) ? uObj.vipSubjects.slice() : [];
+      if (curVipSubjs.indexOf(sid) === -1) {
+        curVipSubjs.push(sid);
+      }
+      var curAllowed = Array.isArray(uObj.subjects) ? uObj.subjects.slice() : [];
+      if (curAllowed.indexOf(sid) === -1) {
+        curAllowed.push(sid);
+      }
+      var nextUntil = "30 kun";
       var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
+
+      var patchBody = {
+        is_vip: true,
+        vip_until: nextUntil,
+        allowed_subjects: curAllowed,
+        vip_subjects: curVipSubjs
+      };
+
       fetch(url, {
         method: "PATCH",
         headers: sbHeaders(),
-        body: JSON.stringify({ is_vip: nextVip, vip_until: nextUntil })
+        body: JSON.stringify(patchBody)
+      }).then(function(r) {
+        if (!r.ok) {
+          // Fallback if vip_subjects column wasn't added yet in SQL
+          return fetch(url, {
+            method: "PATCH",
+            headers: sbHeaders(),
+            body: JSON.stringify({ is_vip: true, vip_until: nextUntil, allowed_subjects: curAllowed })
+          });
+        }
+        return r;
       }).then(function(r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       }).then(function() {
         if (registry.users[tid]) {
-          registry.users[tid].vip = nextVip;
+          registry.users[tid].vip = true;
+          registry.users[tid].vipSubjects = curVipSubjs;
+          registry.users[tid].subjects = curAllowed;
           registry.users[tid].vipUntil = nextUntil;
           saveRegistry(registry);
         }
         renderAdminMembersList();
-        alert(nextVip ? ("✅ #" + (registry.users[tid] ? registry.users[tid].seq : "") + " foydalanuvchiga VIP yoqildi!") : ("❌ VIP o‘chirildi."));
+        alert("✅ #" + (uObj.seq || "") + " (" + (uObj.name || "Foydalanuvchi") + ") uchun "" + getSubjectLabelById(sid) + "" faniga VIP (30 kun) ochildi! Qolgan fanlar yopiq turadi.");
       }).catch(function(err) {
-        alert("⚠️ VIP holatini saqlashda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
+        alert("⚠️ VIP ochishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
+      });
+    }
+
+    function revokeAllMemberVip(targetTgId) {
+      if (!isAdmin) return;
+      var tid = String(targetTgId);
+      if (ADMIN_IDS.indexOf(tid) !== -1) return;
+      var uObj = registry.users[tid] || {};
+      var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
+      fetch(url, {
+        method: "PATCH",
+        headers: sbHeaders(),
+        body: JSON.stringify({ is_vip: false, vip_until: "", vip_subjects: [] })
+      }).then(function(r) {
+        if (!r.ok) {
+          return fetch(url, {
+            method: "PATCH",
+            headers: sbHeaders(),
+            body: JSON.stringify({ is_vip: false, vip_until: "" })
+          });
+        }
+        return r;
+      }).then(function(r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function() {
+        if (registry.users[tid]) {
+          registry.users[tid].vip = false;
+          registry.users[tid].vipSubjects = [];
+          registry.users[tid].vipUntil = "";
+          saveRegistry(registry);
+        }
+        renderAdminMembersList();
+        alert("❌ #" + (uObj.seq || "") + " foydalanuvchining VIP obunasi o‘chirildi.");
+      }).catch(function(err) {
+        alert("⚠️ VIP o‘chirishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
       });
     }
 
@@ -928,7 +1064,9 @@
       list.sort(function(a, b) { return (Number(a.seq) || 0) - (Number(b.seq) || 0); });
 
       var totalCnt = list.length;
-      var vipCnt = list.filter(function(u) { return ADMIN_IDS.indexOf(String(u.tg_id)) !== -1 || Boolean(u.vip); }).length;
+      var vipCnt = list.filter(function(u) {
+        return ADMIN_IDS.indexOf(String(u.tg_id)) !== -1 || Boolean(u.vip) || (Array.isArray(u.vipSubjects) && u.vipSubjects.length > 0);
+      }).length;
 
       var totEl = document.getElementById("admTotalCount");
       var vipEl = document.getElementById("admVipCount");
@@ -956,27 +1094,65 @@
       cont.innerHTML = "";
       filtered.forEach(function(u) {
         var isAdmRow = ADMIN_IDS.indexOf(String(u.tg_id)) !== -1;
-        var isVipRow = isAdmRow || Boolean(u.vip);
+        var vSubjs = Array.isArray(u.vipSubjects) ? u.vipSubjects : [];
+        var isVipRow = isAdmRow || Boolean(u.vip) || vSubjs.length > 0;
+
+        var selSubjNames = (Array.isArray(u.subjects) && u.subjects.length)
+          ? u.subjects.map(getSubjectLabelById).join(", ")
+          : "Tarix";
+        var vipSubjNames = isAdmRow
+          ? "Barcha fanlar (Cheksiz)"
+          : (vSubjs.length ? vSubjs.map(getSubjectLabelById).join(", ") : (isVipRow ? selSubjNames : "Yo‘q"));
+
         var row = document.createElement("div");
         row.className = "admin-user-row";
 
         var left = document.createElement("div");
         left.innerHTML = '<div style="font-size:14px; font-weight:800; color:#182d49;">#' + u.seq + ' • ' + (u.name || "Foydalanuvchi") +
           (isAdmRow ? ' <span style="color:#8c5b14;">(Admin)</span>' : '') + '</div>' +
-          '<div class="admin-user-meta">ID: ' + u.tg_id + ' • ' + (u.role === "teacher" ? "O‘qituvchi" : "Abituriyent") +
-          ' • ' + (isVipRow ? ('💎 VIP' + (u.vipUntil ? ' (' + u.vipUntil + ')' : '')) : 'Bepul') + '</div>';
+          '<div class="admin-user-meta">ID: ' + u.tg_id + ' • Tanlagan: ' + selSubjNames + '</div>' +
+          '<div class="admin-subj-badges">' + (isVipRow ? ('💎 VIP ochiq: ' + vipSubjNames + (u.vipUntil ? ' (' + u.vipUntil + ')' : '')) : 'Bepul tarif') + '</div>';
 
         row.appendChild(left);
 
         if (!isAdmRow) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "admin-vip-btn " + (isVipRow ? "off" : "on");
-          btn.textContent = isVipRow ? "VIP o‘chirish" : "✅ VIP yoqish";
-          btn.addEventListener("click", (function(tid, curVip) {
-            return function() { toggleMemberVip(tid, curVip); };
-          })(u.tg_id, Boolean(u.vip)));
-          row.appendChild(btn);
+          var rightBox = document.createElement("div");
+          rightBox.className = "admin-vip-controls";
+
+          var sel = document.createElement("select");
+          sel.className = "admin-subj-select";
+          var defaultPick = (Array.isArray(u.subjects) && u.subjects.length > 0) ? u.subjects[0] : "geografiya";
+          subjectsList.forEach(function(s) {
+            var opt = document.createElement("option");
+            opt.value = s.id;
+            opt.textContent = s.shortName;
+            if (s.id === defaultPick) opt.selected = true;
+            sel.appendChild(opt);
+          });
+
+          var addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "admin-vip-btn on";
+          addBtn.textContent = "✅ Shu fanni VIP ochish";
+          addBtn.addEventListener("click", (function(tid, selectEl) {
+            return function() { grantSubjectVipToMember(tid, selectEl.value); };
+          })(u.tg_id, sel));
+
+          rightBox.appendChild(sel);
+          rightBox.appendChild(addBtn);
+
+          if (isVipRow) {
+            var revBtn = document.createElement("button");
+            revBtn.type = "button";
+            revBtn.className = "admin-vip-btn off";
+            revBtn.textContent = "VIP o‘chirish";
+            revBtn.addEventListener("click", (function(tid) {
+              return function() { revokeAllMemberVip(tid); };
+            })(u.tg_id));
+            rightBox.appendChild(revBtn);
+          }
+
+          row.appendChild(rightBox);
         }
 
         cont.appendChild(row);
@@ -1198,7 +1374,7 @@
       var html = "";
       gradeObj.topics.forEach(function(it) {
         var safeTitle = it.title.replace(/'/g, "\\'");
-        if (it.free || isVipActive) {
+        if (it.free || hasSubjectVip(currentSubjectId)) {
           var badgeText = it.free ? "Ochiq" : (isAdmin ? "👑 Admin" : "💎 VIP");
           html += '<div class="row-card featured" onclick="openGuide(\'' + gradeKey + '\',\'' + it.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
@@ -1274,7 +1450,7 @@
       var html = "";
       gradeObj.topics.forEach(function(it) {
         var safeTitle = it.title.replace(/'/g, "\\'");
-        if (it.free || isVipActive) {
+        if (it.free || hasSubjectVip(currentSubjectId)) {
           var badgeText = it.free ? "Ochiq" : (isAdmin ? "👑 Admin" : "💎 VIP");
           html += '<div class="row-card featured" onclick="openQaReader(\'' + gradeKey + '\',\'' + it.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
@@ -1374,7 +1550,7 @@
       var html = "";
       gradeObj.topics.forEach(function(it) {
         var safeTitle = it.title.replace(/'/g, "\\'");
-        if (it.free || isVipActive) {
+        if (it.free || hasSubjectVip(currentSubjectId)) {
           var badgeText = it.free ? "Ochiq" : (isAdmin ? "👑 Admin" : "💎 VIP");
           html += '<div class="row-card featured" onclick="startQuiz(\'' + gradeKey + '\',\'' + it.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
