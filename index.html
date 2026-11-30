@@ -256,6 +256,36 @@
       border: none; border-radius: 12px; padding: 12px; font-size: 14.5px; font-weight: 700; cursor: pointer;
     }
 
+    .admin-panel-box {
+      background: #f8fafc; border: 2px solid #182d49; border-radius: 16px;
+      padding: 14px; margin-top: 14px;
+    }
+    .admin-stats-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0;
+    }
+    .admin-stat-chip {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 9px 10px; text-align: center;
+    }
+    .admin-stat-num { font-size: 18px; font-weight: 800; color: #182d49; }
+    .admin-stat-lbl { font-size: 12px; color: #576474; font-weight: 700; }
+    .admin-search-input {
+      width: 100%; padding: 9px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1;
+      font-size: 14px; margin-bottom: 10px; background: #ffffff; color: #111827;
+    }
+    .admin-user-row {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 10px 11px; margin-bottom: 8px; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .admin-user-meta { font-size: 12px; color: #576474; margin-top: 2px; }
+    .admin-vip-btn {
+      border: none; border-radius: 9px; padding: 7px 10px; font-size: 12px;
+      font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .admin-vip-btn.on { background: #166534; color: #ffffff; }
+    .admin-vip-btn.off { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
     .page, .subpage { display: none; }
     .page.active, .subpage.active { display: block; }
     .bottom-nav {
@@ -551,6 +581,24 @@
             📤 To'lov chekini adminga yuborish (@ulugbekabdulboqiyev)
           </a>
         </div>
+        <div class="admin-panel-box" id="adminMembersPanel" style="display:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="font-size:16px; font-weight:800; color:#182d49;">👑 A’zolar va VIP boshqaruvi</div>
+            <button type="button" class="copy-btn" onclick="syncWithSupabase(true)">🔄 Yangilash</button>
+          </div>
+          <div class="admin-stats-row">
+            <div class="admin-stat-chip">
+              <div class="admin-stat-num" id="admTotalCount">1</div>
+              <div class="admin-stat-lbl">Jami ulanganlar</div>
+            </div>
+            <div class="admin-stat-chip">
+              <div class="admin-stat-num" id="admVipCount" style="color:#166534;">1</div>
+              <div class="admin-stat-lbl">VIP a’zolar</div>
+            </div>
+          </div>
+          <input type="text" class="admin-search-input" id="adminUserSearch" placeholder="🔍 Tartib ID (#2...) yoki ism/TG ID bo‘yicha qidirish..." oninput="renderAdminMembersList()" />
+          <div id="adminMembersList" style="max-height:360px; overflow-y:auto;"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -604,9 +652,11 @@
     }
     var state = getStore();
 
-    /* FOYDALANUVCHI MA'LUMOTLARI, KETMA-KET TARTIB RAQAMI (#1, #2, #10, #20...) VA VIP HOLATI */
+    /* FOYDALANUVCHI MA'LUMOTLARI, KETMA-KET TARTIB RAQAMI (#1, #2, #10, #20...) VA SUPABASE BAZA */
+    var SUPABASE_URL = "https://thgbhvaolnbuncpcgakn.supabase.co";
+    var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRoZ2JodmFvbG5idW5jcGNnYWtuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMzMwMzIsImV4cCI6MjExMTYwOTAzMn0.bBl8BvOf66X_Ax6vd88RG0uuuSVQj0UVFgZ93_6MM9E";
     var ADMIN_IDS = ["856553192"];
-    var REGISTRY_KEY = "mizon_talim_user_registry_v1";
+    var REGISTRY_KEY = "mizon_talim_user_registry_v2";
 
     function getParamsMap() {
       var map = {};
@@ -636,10 +686,20 @@
     var urlParams = getParamsMap();
 
     var userFirstName = "Foydalanuvchi";
-    var userTgId = "guest";
-    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+    var userTgId = "guest_" + (function() {
+      try {
+        var did = localStorage.getItem("mizon_guest_device_id");
+        if (!did) {
+          did = String(Math.floor(10000000 + Math.random() * 89999999));
+          localStorage.setItem("mizon_guest_device_id", did);
+        }
+        return did;
+      } catch (e) { return "90000001"; }
+    })();
+
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) {
       userFirstName = tg.initDataUnsafe.user.first_name || "Foydalanuvchi";
-      userTgId = String(tg.initDataUnsafe.user.id || "856553192");
+      userTgId = String(tg.initDataUnsafe.user.id);
     } else if (urlParams.uid || urlParams.tg_id) {
       userTgId = String(urlParams.uid || urlParams.tg_id);
       userFirstName = urlParams.name ? String(urlParams.name) : (ADMIN_IDS.indexOf(userTgId) !== -1 ? "Ulug‘bek" : "Foydalanuvchi");
@@ -655,8 +715,7 @@
           if (parsed && typeof parsed === "object" && parsed.users) return parsed;
         }
       } catch (e) {}
-      // 1-foydalanuvchi va admin: Ulug'bek (#1)
-      return { lastSeq: 1, users: { "856553192": { seq: 1, name: "Ulug‘bek", vip: true, vipUntil: "" } } };
+      return { lastSeq: 1, users: { "856553192": { seq: 1, tg_id: "856553192", name: "Ulug‘bek", vip: true, vipUntil: "Cheksiz", role: "abiturient", subjects: ["tarix"] } } };
     }
 
     function saveRegistry(reg) {
@@ -665,81 +724,257 @@
 
     var registry = loadRegistry();
     if (!registry.users["856553192"]) {
-      registry.users["856553192"] = { seq: 1, name: "Ulug‘bek", vip: true, vipUntil: "" };
+      registry.users["856553192"] = { seq: 1, tg_id: "856553192", name: "Ulug‘bek", vip: true, vipUntil: "Cheksiz", role: "abiturient", subjects: ["tarix"] };
       if (registry.lastSeq < 1) registry.lastSeq = 1;
     }
 
-    var userSeqNumber = 1;
-    if (urlParams.seq && !isNaN(parseInt(urlParams.seq, 10))) {
-      var forcedSeq = parseInt(urlParams.seq, 10);
-      if (!registry.users[userTgId]) {
-        registry.users[userTgId] = { seq: forcedSeq, name: userFirstName, vip: false, vipUntil: "" };
-      } else {
-        registry.users[userTgId].seq = forcedSeq;
-      }
-      if (forcedSeq > registry.lastSeq) registry.lastSeq = forcedSeq;
-      userSeqNumber = forcedSeq;
-    } else if (registry.users[userTgId]) {
-      userSeqNumber = registry.users[userTgId].seq;
-      if (userFirstName && userFirstName !== "Foydalanuvchi") {
-        registry.users[userTgId].name = userFirstName;
-      }
-    } else {
-      registry.lastSeq = (registry.lastSeq || 1) + 1;
-      userSeqNumber = registry.lastSeq;
-      registry.users[userTgId] = { seq: userSeqNumber, name: userFirstName, vip: false, vipUntil: "" };
+    var userSeqNumber = registry.users[userTgId] ? registry.users[userTgId].seq : ((registry.lastSeq || 1) + 1);
+    if (!registry.users[userTgId]) {
+      registry.lastSeq = Math.max(registry.lastSeq || 1, userSeqNumber);
+      registry.users[userTgId] = {
+        seq: userSeqNumber,
+        tg_id: userTgId,
+        name: userFirstName,
+        vip: isAdmin,
+        vipUntil: isAdmin ? "Cheksiz" : "",
+        role: state.userRole || "abiturient",
+        subjects: state.allowedSubjects || ["tarix"]
+      };
     }
 
-    // VIP holatini URL parametri (masalan ?vip=1 yoki botdan yuborilgan kalit) yoki ro'yxat orqali tekshirish
     var isVipActive = isAdmin || Boolean(registry.users[userTgId] && registry.users[userTgId].vip);
-    if (urlParams.vip === "1" || urlParams.vip === "true") {
-      isVipActive = true;
-      registry.users[userTgId].vip = true;
-      if (urlParams.until) registry.users[userTgId].vipUntil = String(urlParams.until);
-    } else if (urlParams.vip === "0" || urlParams.vip === "false") {
-      if (!isAdmin) {
-        isVipActive = false;
-        registry.users[userTgId].vip = false;
-      }
+
+    function sbHeaders() {
+      return {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+      };
     }
 
-    // Xavfsizlik/bot kaliti orqali VIP holatini almashtirish funksiyasi (bot/admin boshqaruvi uchun)
-    window.MizonVipBridge = {
-      activateUser: function(targetTgId, days) {
-        var tid = String(targetTgId).trim();
-        if (!tid) return false;
-        if (!registry.users[tid]) {
-          registry.lastSeq = (registry.lastSeq || 1) + 1;
-          registry.users[tid] = { seq: registry.lastSeq, name: "A’zo #" + registry.lastSeq, vip: true, vipUntil: days ? (days + " kun") : "Faol" };
-        } else {
-          registry.users[tid].vip = true;
-          registry.users[tid].vipUntil = days ? (days + " kun") : "Faol";
-        }
-        saveRegistry(registry);
-        if (tid === String(userTgId)) {
-          isVipActive = true;
-          refreshUserUiState();
-        }
-        return true;
-      },
-      deactivateUser: function(targetTgId) {
-        var tid = String(targetTgId).trim();
-        if (!tid || ADMIN_IDS.indexOf(tid) !== -1) return false;
-        if (registry.users[tid]) {
-          registry.users[tid].vip = false;
-          registry.users[tid].vipUntil = "";
-          saveRegistry(registry);
-        }
-        if (tid === String(userTgId)) {
-          isVipActive = false;
-          refreshUserUiState();
-        }
-        return true;
-      },
-      getRegistry: function() { return registry; }
-    };
+    function syncUserPrefToSupabase() {
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      var payload = {
+        tg_id: String(userTgId),
+        first_name: String(userFirstName),
+        role: String(state.userRole || "abiturient"),
+        allowed_subjects: Array.isArray(state.allowedSubjects) && state.allowedSubjects.length ? state.allowedSubjects : ["tarix"]
+      };
+      fetch(SUPABASE_URL + "/rest/v1/mizon_users?on_conflict=tg_id", {
+        method: "POST",
+        headers: Object.assign({}, sbHeaders(), { "Prefer": "resolution=merge-duplicates,return=representation" }),
+        body: JSON.stringify(payload)
+      }).then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(rows) {
+          if (rows && rows[0]) {
+            var row = rows[0];
+            userSeqNumber = row.seq_id || userSeqNumber;
+            isVipActive = isAdmin || Boolean(row.is_vip);
+            registry.users[userTgId] = {
+              seq: userSeqNumber,
+              tg_id: String(row.tg_id),
+              name: row.first_name || userFirstName,
+              vip: Boolean(row.is_vip),
+              vipUntil: row.vip_until || "",
+              role: row.role || payload.role,
+              subjects: row.allowed_subjects || payload.allowed_subjects
+            };
+            saveRegistry(registry);
+            refreshUserUiState();
+          }
+        }).catch(function() {});
+    }
 
-    saveRegistry(registry);
+    function syncWithSupabase(showToast) {
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      // 1. Ensure current user exists or fetch current user record
+      var checkUrl = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(String(userTgId)) + "&select=*";
+      fetch(checkUrl, { headers: sbHeaders() })
+        .then(function(r) { return r.ok ? r.json() : []; })
+        .then(function(found) {
+          if (Array.isArray(found) && found.length > 0) {
+            var me = found[0];
+            userSeqNumber = me.seq_id || userSeqNumber;
+            isVipActive = isAdmin || Boolean(me.is_vip);
+            registry.users[userTgId] = {
+              seq: userSeqNumber,
+              tg_id: String(me.tg_id),
+              name: (userFirstName && userFirstName !== "Foydalanuvchi") ? userFirstName : (me.first_name || "Foydalanuvchi"),
+              vip: Boolean(me.is_vip),
+              vipUntil: me.vip_until || "",
+              role: me.role || "abiturient",
+              subjects: me.allowed_subjects || ["tarix"]
+            };
+            saveRegistry(registry);
+            refreshUserUiState();
+            if (typeof renderSubjectsCatalog === "function") renderSubjectsCatalog();
+            return Promise.resolve();
+          } else {
+            // Insert new member -> gets automatic sequential seq_id (#2, #3...)
+            var insPayload = {
+              tg_id: String(userTgId),
+              first_name: String(userFirstName),
+              role: String(state.userRole || "abiturient"),
+              allowed_subjects: Array.isArray(state.allowedSubjects) && state.allowedSubjects.length ? state.allowedSubjects : ["tarix"],
+              is_vip: isAdmin,
+              vip_until: isAdmin ? "Cheksiz" : ""
+            };
+            return fetch(SUPABASE_URL + "/rest/v1/mizon_users", {
+              method: "POST",
+              headers: sbHeaders(),
+              body: JSON.stringify(insPayload)
+            }).then(function(r) { return r.ok ? r.json() : []; })
+              .then(function(created) {
+                if (created && created[0]) {
+                  var c = created[0];
+                  userSeqNumber = c.seq_id || userSeqNumber;
+                  isVipActive = isAdmin || Boolean(c.is_vip);
+                  registry.users[userTgId] = {
+                    seq: userSeqNumber,
+                    tg_id: String(c.tg_id),
+                    name: c.first_name || userFirstName,
+                    vip: Boolean(c.is_vip),
+                    vipUntil: c.vip_until || "",
+                    role: c.role || "abiturient",
+                    subjects: c.allowed_subjects || ["tarix"]
+                  };
+                  saveRegistry(registry);
+                  refreshUserUiState();
+                  if (typeof renderSubjectsCatalog === "function") renderSubjectsCatalog();
+                }
+              });
+          }
+        })
+        .then(function() {
+          if (isAdmin) {
+            return loadAllMembersForAdmin(showToast);
+          }
+        }).catch(function() {});
+    }
+
+    function loadAllMembersForAdmin(showToast) {
+      if (!isAdmin) return Promise.resolve();
+      var url = SUPABASE_URL + "/rest/v1/mizon_users?select=*&order=seq_id.asc";
+      return fetch(url, { headers: sbHeaders() })
+        .then(function(r) { return r.ok ? r.json() : []; })
+        .then(function(rows) {
+          if (!Array.isArray(rows)) return;
+          var newUsers = {};
+          var maxSeq = 1;
+          rows.forEach(function(row) {
+            var sid = Number(row.seq_id) || 1;
+            if (sid > maxSeq) maxSeq = sid;
+            newUsers[String(row.tg_id)] = {
+              seq: sid,
+              tg_id: String(row.tg_id),
+              name: row.first_name || "Foydalanuvchi",
+              vip: Boolean(row.is_vip),
+              vipUntil: row.vip_until || "",
+              role: row.role || "abiturient",
+              subjects: row.allowed_subjects || ["tarix"]
+            };
+          });
+          registry.lastSeq = maxSeq;
+          registry.users = Object.assign({}, registry.users, newUsers);
+          saveRegistry(registry);
+          renderAdminMembersList();
+          if (showToast) alert("✅ Bazadagi a’zolar ro‘yxati yangilandi (" + rows.length + " ta).");
+        }).catch(function() {});
+    }
+
+    function toggleMemberVip(targetTgId, currentVip) {
+      if (!isAdmin) return;
+      var tid = String(targetTgId);
+      if (ADMIN_IDS.indexOf(tid) !== -1) return;
+      var nextVip = !currentVip;
+      var nextUntil = nextVip ? "30 kun" : "";
+      var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
+      fetch(url, {
+        method: "PATCH",
+        headers: sbHeaders(),
+        body: JSON.stringify({ is_vip: nextVip, vip_until: nextUntil })
+      }).then(function(r) { return r.ok ? r.json() : null; })
+        .then(function() {
+          if (registry.users[tid]) {
+            registry.users[tid].vip = nextVip;
+            registry.users[tid].vipUntil = nextUntil;
+            saveRegistry(registry);
+          }
+          renderAdminMembersList();
+          alert(nextVip ? ("✅ #" + (registry.users[tid] ? registry.users[tid].seq : "") + " foydalanuvchiga VIP yoqildi!") : ("❌ VIP o‘chirildi."));
+        }).catch(function() {
+          alert("⚠️ Internet yoki baza bilan bog‘lanishda xatolik bo‘ldi.");
+        });
+    }
+
+    function renderAdminMembersList() {
+      var panel = document.getElementById("adminMembersPanel");
+      if (!panel) return;
+      if (!isAdmin) {
+        panel.style.display = "none";
+        return;
+      }
+      panel.style.display = "block";
+
+      var list = Object.keys(registry.users).map(function(k) { return registry.users[k]; });
+      list.sort(function(a, b) { return (Number(a.seq) || 0) - (Number(b.seq) || 0); });
+
+      var totalCnt = list.length;
+      var vipCnt = list.filter(function(u) { return ADMIN_IDS.indexOf(String(u.tg_id)) !== -1 || Boolean(u.vip); }).length;
+
+      var totEl = document.getElementById("admTotalCount");
+      var vipEl = document.getElementById("admVipCount");
+      if (totEl) totEl.textContent = String(totalCnt);
+      if (vipEl) vipEl.textContent = String(vipCnt);
+
+      var qInput = document.getElementById("adminUserSearch");
+      var q = qInput ? qInput.value.trim().toLowerCase() : "";
+
+      var filtered = list.filter(function(u) {
+        if (!q) return true;
+        var cleanQ = q.replace(/^#/, "");
+        return String(u.seq) === cleanQ ||
+          String(u.tg_id).toLowerCase().indexOf(cleanQ) !== -1 ||
+          String(u.name || "").toLowerCase().indexOf(q) !== -1;
+      });
+
+      var cont = document.getElementById("adminMembersList");
+      if (!cont) return;
+      if (filtered.length === 0) {
+        cont.innerHTML = '<div style="font-size:13px; color:#576474; padding:8px 0;">Mos foydalanuvchi topilmadi.</div>';
+        return;
+      }
+
+      cont.innerHTML = "";
+      filtered.forEach(function(u) {
+        var isAdmRow = ADMIN_IDS.indexOf(String(u.tg_id)) !== -1;
+        var isVipRow = isAdmRow || Boolean(u.vip);
+        var row = document.createElement("div");
+        row.className = "admin-user-row";
+
+        var left = document.createElement("div");
+        left.innerHTML = '<div style="font-size:14px; font-weight:800; color:#182d49;">#' + u.seq + ' • ' + (u.name || "Foydalanuvchi") +
+          (isAdmRow ? ' <span style="color:#8c5b14;">(Admin)</span>' : '') + '</div>' +
+          '<div class="admin-user-meta">ID: ' + u.tg_id + ' • ' + (u.role === "teacher" ? "O‘qituvchi" : "Abituriyent") +
+          ' • ' + (isVipRow ? ('💎 VIP' + (u.vipUntil ? ' (' + u.vipUntil + ')' : '')) : 'Bepul') + '</div>';
+
+        row.appendChild(left);
+
+        if (!isAdmRow) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "admin-vip-btn " + (isVipRow ? "off" : "on");
+          btn.textContent = isVipRow ? "VIP o‘chirish" : "✅ VIP yoqish";
+          btn.addEventListener("click", (function(tid, curVip) {
+            return function() { toggleMemberVip(tid, curVip); };
+          })(u.tg_id, Boolean(u.vip)));
+          row.appendChild(btn);
+        }
+
+        cont.appendChild(row);
+      });
+    }
 
     function refreshUserUiState() {
       var greetEl = document.getElementById("homeGreetTitle");
@@ -747,11 +982,11 @@
       var nameEl = document.getElementById("profName");
       if (nameEl) nameEl.textContent = userFirstName;
       var idEl = document.getElementById("profOrderId");
-      if (idEl) idEl.textContent = "Tartib raqami: #" + userSeqNumber + " • Telegram ID: " + userTgId;
+      if (idEl) idEl.textContent = "ID raqamingiz: #" + userSeqNumber + " • Telegram ID: " + userTgId;
       var tariffEl = document.getElementById("profTariff");
       if (tariffEl) {
         if (isAdmin) {
-          tariffEl.textContent = "👑 Admin (#1 • Barcha bo'limlar ochiq)";
+          tariffEl.textContent = "👑 #" + userSeqNumber + " • VIP / Doim ochiq";
           tariffEl.style.color = "#166534";
         } else if (isVipActive) {
           var uInfo = registry.users[userTgId] || {};
@@ -762,9 +997,11 @@
           tariffEl.style.color = "#8c5b14";
         }
       }
+      renderAdminMembersList();
     }
 
     refreshUserUiState();
+    syncWithSupabase(false);
 
     var subjectsList = [
       { id: "tarix", icon: "📜", name: "1. Tarix", shortName: "Tarix", hasContent: true },
@@ -1480,6 +1717,7 @@
       }
       state.activeSubject = state.allowedSubjects[0];
       saveStore(state);
+      if (typeof syncUserPrefToSupabase === 'function') syncUserPrefToSupabase();
       renderSubjectsCatalog();
       updateHomeSubjectCard();
       openPage("subjects");
