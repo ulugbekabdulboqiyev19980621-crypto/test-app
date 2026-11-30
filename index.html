@@ -361,13 +361,23 @@
             </div>
             <span class="pill pill-main">Boshlash</span>
           </div>
-          <div class="row-card" onclick="openTelegramChannel('https://t.me/mizontalim')">
-            <div class="row-left"><div class="icon-sq">📢</div><div class="row-title">Rasmiy Telegram kanalimiz</div></div>
-            <span class="pill pill-muted">Kirish</span>
-          </div>
           <div class="row-card" onclick="openPage('profile')">
             <div class="row-left"><div class="icon-sq">💎</div><div class="row-title">VIP obuna va barcha kurslar</div></div>
             <span class="pill pill-vip">50 000 so'm</span>
+          </div>
+          <div class="row-card" onclick="openTelegramChannel('https://t.me/ulugbekabdulboqiyev')">
+            <div class="row-left">
+              <div class="icon-sq">👨‍💻</div>
+              <div>
+                <div class="row-title">Admin bilan bog'lanish</div>
+                <div class="row-sub">Taklif va xato-kamchiliklar bo'yicha murojaat</div>
+              </div>
+            </div>
+            <span class="pill pill-main">Yozish</span>
+          </div>
+          <div class="row-card" onclick="openTelegramChannel('https://t.me/mizontalim')">
+            <div class="row-left"><div class="icon-sq">📢</div><div class="row-title">Rasmiy Telegram kanalimiz</div></div>
+            <span class="pill pill-muted">Kirish</span>
           </div>
         </div>
       </div>
@@ -758,11 +768,21 @@
       : [];
     var isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(registry.users[userTgId] && registry.users[userTgId].vip);
 
+    function isVipDateExpired(untilStr) {
+      if (!untilStr || untilStr === "Cheksiz" || untilStr === "30 kun") return false;
+      var parts = String(untilStr).trim().split(".");
+      if (parts.length !== 3) return false;
+      var expDate = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]), 23, 59, 59);
+      if (isNaN(expDate.getTime())) return false;
+      return new Date() > expDate;
+    }
+
     function hasSubjectVip(subjId) {
       if (isAdmin) return true;
+      var uObj = registry.users[userTgId];
+      if (uObj && isVipDateExpired(uObj.vipUntil)) return false;
       var sid = String(subjId || currentSubjectId || "tarix");
       if (userVipSubjects.indexOf(sid) !== -1) return true;
-      var uObj = registry.users[userTgId];
       if (uObj && Array.isArray(uObj.vipSubjects) && uObj.vipSubjects.indexOf(sid) !== -1) return true;
       if (uObj && uObj.vip && (!uObj.vipSubjects || uObj.vipSubjects.length === 0)) return true;
       return false;
@@ -980,7 +1000,12 @@
       if (curAllowed.indexOf(sid) === -1) {
         curAllowed.push(sid);
       }
-      var nextUntil = "30 kun";
+      var dExp = new Date();
+      dExp.setDate(dExp.getDate() + 30);
+      var dd = String(dExp.getDate()).padStart(2, "0");
+      var mm = String(dExp.getMonth() + 1).padStart(2, "0");
+      var yyyy = dExp.getFullYear();
+      var nextUntil = dd + "." + mm + "." + yyyy;
       var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
 
       var patchBody = {
@@ -1016,7 +1041,7 @@
           saveRegistry(registry);
         }
         renderAdminMembersList();
-        alert("✅ #" + (uObj.seq || "") + " (" + (uObj.name || "Foydalanuvchi") + ") uchun '" + getSubjectLabelById(sid) + "' faniga VIP (30 kun) ochildi! Qolgan fanlar yopiq turadi.");
+        alert("✅ #" + (uObj.seq || "") + " (" + (uObj.name || "Foydalanuvchi") + ") uchun '" + getSubjectLabelById(sid) + "' faniga VIP (" + nextUntil + " gacha) ochildi! Qolgan fanlar yopiq turadi.");
       }).catch(function(err) {
         alert("⚠️ VIP ochishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
       });
@@ -1129,7 +1154,7 @@
           var sel = document.createElement("select");
           sel.className = "admin-subj-select";
           var defaultPick = (Array.isArray(u.subjects) && u.subjects.length > 0) ? u.subjects[0] : "geografiya";
-          subjectsList.forEach(function(s) {
+          (subjectsList || []).forEach(function(s) {
             var opt = document.createElement("option");
             opt.value = s.id;
             opt.textContent = s.shortName;
@@ -1166,6 +1191,27 @@
       });
     }
 
+    var subjectsList = [
+      { id: "tarix", icon: "📜", name: "1. Tarix", shortName: "Tarix", hasContent: true },
+      { id: "biologiya", icon: "🌿", name: "2. Biologiya", shortName: "Biologiya", hasContent: false },
+      { id: "boshlangich", icon: "✏️", name: "3. Boshlang'ich ta'lim", shortName: "Boshlang'ich ta'lim", hasContent: false },
+      { id: "huquq", icon: "⚖️", name: "4. Davlat va huquq asoslari", shortName: "Davlat va huquq", hasContent: false },
+      { id: "fizika", icon: "⚡", name: "5. Fizika", shortName: "Fizika", hasContent: false },
+      { id: "geografiya", icon: "🌍", name: "6. Geografiya", shortName: "Geografiya", hasContent: false },
+      { id: "informatika", icon: "💻", name: "7. Informatika va AT", shortName: "Informatika", hasContent: false },
+      { id: "ingliz", icon: "🇬🇧", name: "8. Ingliz tili", shortName: "Ingliz tili", hasContent: false },
+      { id: "iqtisod", icon: "📊", name: "9. Iqtisodiy bilim asoslari", shortName: "Iqtisodiyot", hasContent: false },
+      { id: "jismoniy", icon: "⚽", name: "10. Jismoniy tarbiya", shortName: "Jismoniy tarbiya", hasContent: false },
+      { id: "kimyo", icon: "🧪", name: "11. Kimyo", shortName: "Kimyo", hasContent: false },
+      { id: "matematika", icon: "📐", name: "12. Matematika", shortName: "Matematika", hasContent: false },
+      { id: "musiqa", icon: "🎵", name: "13. Musiqa madaniyati", shortName: "Musiqa", hasContent: false },
+      { id: "onatili", icon: "📖", name: "14. Ona tili va adabiyot", shortName: "Ona tili va adabiyot", hasContent: false },
+      { id: "rustili", icon: "🇷🇺", name: "15. Rus tili", shortName: "Rus tili", hasContent: false },
+      { id: "tarbiya", icon: "🤝", name: "16. Tarbiya", shortName: "Tarbiya", hasContent: false },
+      { id: "tasviriy", icon: "🎨", name: "17. Tasviriy san'at", shortName: "Tasviriy san'at", hasContent: false },
+      { id: "texnologiya", icon: "🛠️", name: "18. Texnologiya", shortName: "Texnologiya", hasContent: false }
+    ];
+
     function refreshUserUiState() {
       var greetEl = document.getElementById("homeGreetTitle");
       if (greetEl) greetEl.textContent = "Xush kelibsiz, " + userFirstName + "!";
@@ -1192,27 +1238,6 @@
 
     refreshUserUiState();
     syncWithSupabase(false);
-
-    var subjectsList = [
-      { id: "tarix", icon: "📜", name: "1. Tarix", shortName: "Tarix", hasContent: true },
-      { id: "biologiya", icon: "🌿", name: "2. Biologiya", shortName: "Biologiya", hasContent: false },
-      { id: "boshlangich", icon: "✏️", name: "3. Boshlang'ich ta'lim", shortName: "Boshlang'ich ta'lim", hasContent: false },
-      { id: "huquq", icon: "⚖️", name: "4. Davlat va huquq asoslari", shortName: "Davlat va huquq", hasContent: false },
-      { id: "fizika", icon: "⚡", name: "5. Fizika", shortName: "Fizika", hasContent: false },
-      { id: "geografiya", icon: "🌍", name: "6. Geografiya", shortName: "Geografiya", hasContent: false },
-      { id: "informatika", icon: "💻", name: "7. Informatika va AT", shortName: "Informatika", hasContent: false },
-      { id: "ingliz", icon: "🇬🇧", name: "8. Ingliz tili", shortName: "Ingliz tili", hasContent: false },
-      { id: "iqtisod", icon: "📊", name: "9. Iqtisodiy bilim asoslari", shortName: "Iqtisodiyot", hasContent: false },
-      { id: "jismoniy", icon: "⚽", name: "10. Jismoniy tarbiya", shortName: "Jismoniy tarbiya", hasContent: false },
-      { id: "kimyo", icon: "🧪", name: "11. Kimyo", shortName: "Kimyo", hasContent: false },
-      { id: "matematika", icon: "📐", name: "12. Matematika", shortName: "Matematika", hasContent: false },
-      { id: "musiqa", icon: "🎵", name: "13. Musiqa madaniyati", shortName: "Musiqa", hasContent: false },
-      { id: "onatili", icon: "📖", name: "14. Ona tili va adabiyot", shortName: "Ona tili va adabiyot", hasContent: false },
-      { id: "rustili", icon: "🇷🇺", name: "15. Rus tili", shortName: "Rus tili", hasContent: false },
-      { id: "tarbiya", icon: "🤝", name: "16. Tarbiya", shortName: "Tarbiya", hasContent: false },
-      { id: "tasviriy", icon: "🎨", name: "17. Tasviriy san'at", shortName: "Tasviriy san'at", hasContent: false },
-      { id: "texnologiya", icon: "🛠️", name: "18. Texnologiya", shortName: "Texnologiya", hasContent: false }
-    ];
 
     var currentSubjectId = "tarix";
     var currentSubjectShort = "Tarix";
@@ -1321,7 +1346,7 @@
     }
 
     var subjHtml = "";
-    subjectsList.forEach(function(s) {
+    (subjectsList || []).forEach(function(s) {
       var cardClass = s.hasContent ? "row-card featured" : "row-card";
       var pillClass = s.hasContent ? "pill pill-main" : "pill pill-muted";
       var pillText = s.hasContent ? "Ochish" : "7 bo'lim";
@@ -1936,7 +1961,7 @@
       }
 
       picker.innerHTML = "";
-      subjectsList.forEach(function(s) {
+      (subjectsList || []).forEach(function(s) {
         var sel = state.allowedSubjects.indexOf(s.id) !== -1;
         var btn = document.createElement("button");
         btn.type = "button";
@@ -1976,7 +2001,7 @@
       var maxCnt = getMaxAllowedCount(state.userRole);
       cont.innerHTML = "";
 
-      subjectsList.forEach(function(s) {
+      (subjectsList || []).forEach(function(s) {
         var isAllowed = isAdmin || (state.allowedSubjects.indexOf(s.id) !== -1);
         var card = document.createElement("div");
         if (isAllowed) {
