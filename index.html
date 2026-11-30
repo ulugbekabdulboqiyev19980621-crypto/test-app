@@ -665,7 +665,7 @@
 
     /* FOYDALANUVCHI MA'LUMOTLARI, KETMA-KET TARTIB RAQAMI (#1, #2, #10, #20...) VA SUPABASE BAZA */
     var SUPABASE_URL = "https://thgbhvaolnbuncpcgakn.supabase.co";
-    var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRoZ2JodmFvbG5idW5jcGNnYWtuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMzMwMzIsImV4cCI6MjExMTYwOTAzMn0.bBl8BvOf66X_Ax6vd88RG0uuuSVQj0UVFgZ93_6MM9E";
+    var SUPABASE_ANON_KEY = "sb_publishable_RNNaCGqLSYbfYe2cdIrlMQ_v02wDgdz";
     var ADMIN_IDS = ["856553192"];
     var REGISTRY_KEY = "mizon_talim_user_registry_v2";
 
@@ -801,12 +801,15 @@
     }
 
     function sbHeaders() {
-      return {
+      var h = {
         "apikey": SUPABASE_ANON_KEY,
-        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
         "Content-Type": "application/json",
         "Prefer": "return=representation"
       };
+      if (SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.indexOf("sb_publishable_") !== 0) {
+        h["Authorization"] = "Bearer " + SUPABASE_ANON_KEY;
+      }
+      return h;
     }
 
     function syncUserPrefToSupabase() {
@@ -927,7 +930,11 @@
       var url = SUPABASE_URL + "/rest/v1/mizon_users?select=*&order=seq_id.asc";
       return fetch(url, { headers: sbHeaders() })
         .then(function(r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
+          if (!r.ok) {
+            return r.text().then(function(txt) {
+              throw new Error("HTTP " + r.status + " — " + (txt || "").slice(0, 140));
+            });
+          }
           return r.json();
         })
         .then(function(rows) {
