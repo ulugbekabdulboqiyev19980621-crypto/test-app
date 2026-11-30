@@ -177,6 +177,30 @@
     .guide-block ul { padding-left: 18px; }
 
 
+
+    /* Savol-javoblar oynasi */
+    .qa-card {
+      position: relative; z-index: 1; background: #ffffff; border: 1.5px solid #e5dcd0;
+      border-radius: 14px; padding: 13px 14px; margin-bottom: 10px;
+    }
+    .qa-q { font-size: 15px; font-weight: 700; color: #1f385c; line-height: 1.45; margin-bottom: 7px; }
+    .qa-a {
+      font-size: 14.5px; font-weight: 500; color: #065f46; background: #ecfdf5;
+      border-left: 3.5px solid #10b981; border-radius: 8px; padding: 8px 11px; line-height: 1.5;
+    }
+    .qa-a.hidden-ans {
+      color: transparent; background: #f3eee6; border-left-color: #c88a2e;
+      cursor: pointer; user-select: none; position: relative;
+    }
+    .qa-a.hidden-ans::after {
+      content: "👁️ Javobni ko'rish uchun bosing";
+      position: absolute; left: 11px; top: 8px; color: #8c5b14; font-weight: 700; font-size: 13.5px;
+    }
+    .qa-toggle-btn {
+      background: #182d49; color: #ffffff; border: none; border-radius: 12px;
+      padding: 10px 13px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+
     /* Interaktiv test oynasi */
     .quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: #576474; }
     .quiz-progress { height: 7px; background: #e5dcd0; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
@@ -321,6 +345,35 @@
           <div id="readerContent"></div>
         </div>
         <button class="back-btn bottom-back" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">⬅️ Mavzularga qaytish</button>
+      </div>
+
+      <!-- 2.4a Savol-javoblar -> Sinflar papkalari -->
+      <div class="box subpage" id="sub-qa-grades">
+        <button class="back-btn" type="button" onclick="openSub('sub-subject-menu', currentSubjectShort)">⬅️ Bo'limlarga qaytish</button>
+        <div class="box-title" id="qaGradesTitle">2. Mavzulashtirilgan savol-javoblar — Sinflar</div>
+        <div class="list" id="qaGradesList"></div>
+      </div>
+
+      <!-- 2.4b Savol-javoblar -> Tanlangan sinf mavzulari -->
+      <div class="box subpage" id="sub-qa-topics">
+        <button class="back-btn" type="button" onclick="openSub('sub-qa-grades', '2. Savol-javob')">⬅️ Sinflarga qaytish</button>
+        <div class="box-title" id="qaTopicsTitle">6-sinf. Qadimgi dunyo tarixi</div>
+        <div class="list" id="qaTopicsList"></div>
+        <button class="back-btn bottom-back" type="button" onclick="openSub('sub-qa-grades', '2. Savol-javob')">⬅️ Sinflarga qaytish</button>
+      </div>
+
+      <!-- 2.4c Savol-javoblar -> Himoyalangan o'qish oynasi -->
+      <div class="box subpage" id="sub-qa-reader">
+        <div class="quiz-top-bar">
+          <button class="back-btn" type="button" onclick="openSub('sub-qa-topics', currentQaGradeTitle)">⬅️ Mavzularga qaytish</button>
+          <button class="qa-toggle-btn" id="qaToggleBtn" type="button" onclick="toggleAllQaAnswers()">🙈 Yashirish</button>
+        </div>
+        <div class="box-title" id="qaReaderTitle">Savol-javob</div>
+        <div class="protected-area" id="qaProtectedBox" oncontextmenu="return false;" oncopy="return false;">
+          <div class="watermark-layer" id="qaWatermark"></div>
+          <div id="qaReaderContent"></div>
+        </div>
+        <button class="back-btn bottom-back" type="button" onclick="openSub('sub-qa-topics', currentQaGradeTitle)">⬅️ Mavzularga qaytish</button>
       </div>
 
       <!-- 2.5a Testlar -> Sinflar papkalari -->
@@ -468,6 +521,8 @@
 
   <!-- TARIX -> QO'LLANMALAR -> 6-SINF PAPKASI -->
   <script src="tarix/qollanmalar/6_sinf.js"></script>
+  <!-- TARIX -> SAVOL-JAVOBLAR -> 6-SINF PAPKASI -->
+  <script src="tarix/savol_javoblar/6_sinf.js"></script>
   <!-- TARIX -> TESTLAR -> 6-SINF PAPKASI -->
   <script src="tarix/testlar/6_sinf.js"></script>
 
@@ -581,9 +636,9 @@
         {
           icon: "💬",
           title: "2. Mavzulashtirilgan savol-javoblar",
-          sub: "Tez orada yuklanadi",
-          ready: false,
-          action: "openComingSoon('" + found.shortName + " — 2. Mavzulashtirilgan savol-javoblar')"
+          sub: isTarix ? "11 ta sinf papkasi • 6-sinf (44 mavzu, 1248 savol-javob) tayyor" : "Sinflar bo'yicha • Tez orada yuklanadi",
+          ready: isTarix,
+          action: isTarix ? "openQaGrades()" : "openComingSoon('" + found.shortName + " — 2. Mavzulashtirilgan savol-javoblar')"
         },
         {
           icon: "📝",
@@ -628,7 +683,7 @@
         var pillClass = sec.ready ? "pill pill-free" : "pill pill-muted";
         var pillText = sec.ready ? "Ochish" : "Tez kunda";
         menuHtml += '<div class="' + cardClass + '" onclick="' + sec.action + '">' +
-          '<div class="row-left"><div class="icon-sq">' + sec.icon + '</div><div><div class="row-title">' + sec.title + '</div><div class="row-sub">' + sec.sub + '</div></div></div>' +
+          '<div class="row-left"><div class="icon-sq">' + sec.icon + '</div><div class="row-title">' + sec.title + '</div></div>' +
           '<span class="' + pillClass + '">' + pillText + '</span></div>';
       });
       document.getElementById("subjectMenuList").innerHTML = menuHtml;
@@ -719,6 +774,107 @@
       openSub("sub-reader", "Qoʻllanma");
     }
 
+
+
+    /* SAVOL-JAVOBLAR -> SINFLAR PAPKALARI VA O'QISH OYNASI */
+    var SAVOL_JAVOBLAR = window.TARIX_SAVOL_JAVOBLAR || {};
+    var currentQaGradeKey = "6_sinf";
+    var currentQaGradeTitle = "6-sinf. Qadimgi dunyo tarixi";
+    var qaAnswersHidden = false;
+
+    var qaGradesConfig = [
+      { key: "6_sinf", icon: "💬", title: "6-sinf. Qadimgi dunyo tarixi", sub: "44 ta mavzu • 1248 ta savol-javob • 1-mavzu bepul", active: true },
+      { key: "7_uzb", icon: "📁", title: "7-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "7_jahon", icon: "📁", title: "7-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "8_uzb", icon: "📁", title: "8-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "8_jahon", icon: "📁", title: "8-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "9_uzb", icon: "📁", title: "9-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "9_jahon", icon: "📁", title: "9-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "10_uzb", icon: "📁", title: "10-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "10_jahon", icon: "📁", title: "10-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "11_uzb", icon: "📁", title: "11-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "11_jahon", icon: "📁", title: "11-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false }
+    ];
+
+    function openQaGrades() {
+      document.getElementById("qaGradesTitle").textContent = currentSubjectShort + " — 2. Mavzulashtirilgan savol-javoblar";
+      var html = "";
+      qaGradesConfig.forEach(function(g) {
+        if (g.active && SAVOL_JAVOBLAR[g.key]) {
+          html += '<div class="row-card featured" onclick="openQaTopics(\'' + g.key + '\')">' +
+            '<div class="row-left"><div class="icon-sq">' + g.icon + '</div><div><div class="row-title">' + g.title + '</div><div class="row-sub">' + g.sub + '</div></div></div>' +
+            '<span class="pill pill-main">Ochish</span></div>';
+        } else {
+          html += '<div class="row-card" onclick="alert(\'Ushbu sinf savol-javoblari tez orada joylanadi!\')">' +
+            '<div class="row-left"><div class="icon-sq">' + g.icon + '</div><div><div class="row-title">' + g.title + '</div><div class="row-sub">' + g.sub + '</div></div></div>' +
+            '<span class="pill pill-muted">Tez kunda</span></div>';
+        }
+      });
+      document.getElementById("qaGradesList").innerHTML = html;
+      openSub("sub-qa-grades", "2. Savol-javob");
+    }
+
+    function openQaTopics(gradeKey) {
+      currentQaGradeKey = gradeKey;
+      var gradeObj = SAVOL_JAVOBLAR[gradeKey];
+      if (!gradeObj) {
+        alert("Fayl topilmadi: tarix/savol_javoblar/" + gradeKey + ".js");
+        return;
+      }
+      currentQaGradeTitle = gradeObj.gradeTitle;
+      document.getElementById("qaTopicsTitle").textContent = gradeObj.gradeTitle + " — Savol-javoblar";
+
+      var html = "";
+      gradeObj.topics.forEach(function(it) {
+        var safeTitle = it.title.replace(/'/g, "\\'");
+        if (it.free || isAdmin) {
+          var badgeText = it.free ? "Ochiq" : "👑 Admin";
+          html += '<div class="row-card featured" onclick="openQaReader(\'' + gradeKey + '\',\'' + it.key + '\')">' +
+            '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
+            '<span class="pill pill-free">' + badgeText + '</span></div>';
+        } else {
+          html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\')">' +
+            '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
+            '<span class="pill pill-vip">🔒 VIP</span></div>';
+        }
+      });
+      document.getElementById("qaTopicsList").innerHTML = html;
+      openSub("sub-qa-topics", gradeObj.gradeTitle);
+    }
+
+    function openQaReader(gradeKey, topicKey) {
+      var obj = SAVOL_JAVOBLAR[gradeKey].content[topicKey];
+      document.getElementById("qaReaderTitle").textContent = obj.title;
+      qaAnswersHidden = false;
+      document.getElementById("qaToggleBtn").textContent = "🙈 Yashirish";
+
+      var html = "";
+      obj.items.forEach(function(it, idx) {
+        html += '<div class="qa-card">' +
+          '<div class="qa-q">' + (idx + 1) + '. ' + it.q + '</div>' +
+          '<div class="qa-a" onclick="this.classList.remove(\'hidden-ans\')"><b>Javob:</b> ' + it.a + '</div>' +
+          '</div>';
+      });
+      document.getElementById("qaReaderContent").innerHTML = html;
+
+      var wmText = userFirstName + " • ID: " + userTgId + " • MIZON TA'LIM";
+      var wmHtml = "";
+      for (var i = 0; i < 8; i++) {
+        wmHtml += '<div class="watermark-text">' + wmText + '</div>';
+      }
+      document.getElementById("qaWatermark").innerHTML = wmHtml;
+      openSub("sub-qa-reader", "Savol-javob");
+    }
+
+    function toggleAllQaAnswers() {
+      qaAnswersHidden = !qaAnswersHidden;
+      var btn = document.getElementById("qaToggleBtn");
+      btn.textContent = qaAnswersHidden ? "👁️ Ko'rsatish" : "🙈 Yashirish";
+      document.querySelectorAll("#qaReaderContent .qa-a").forEach(function(el) {
+        if (qaAnswersHidden) el.classList.add("hidden-ans");
+        else el.classList.remove("hidden-ans");
+      });
+    }
 
     /* TESTLAR -> SINFLAR PAPKALARI VA INTERAKTIV TEST */
     var TESTLAR = window.TARIX_TESTLAR || {};
