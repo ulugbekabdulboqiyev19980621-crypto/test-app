@@ -604,25 +604,167 @@
     }
     var state = getStore();
 
-    var userFirstName = "Foydalanuvchi";
-    var userTgId = "1";
+    /* FOYDALANUVCHI MA'LUMOTLARI, KETMA-KET TARTIB RAQAMI (#1, #2, #10, #20...) VA VIP HOLATI */
+    var ADMIN_IDS = ["856553192"];
+    var REGISTRY_KEY = "mizon_talim_user_registry_v1";
+
+    function getParamsMap() {
+      var map = {};
+      try {
+        var q = window.location.search || "";
+        if (q.length > 1) {
+          q.substring(1).split("&").forEach(function(part) {
+            var kv = part.split("=");
+            if (kv.length >= 2) {
+              map[decodeURIComponent(kv[0])] = decodeURIComponent(kv.slice(1).join("="));
+            }
+          });
+        }
+        var h = window.location.hash || "";
+        if (h.length > 1) {
+          h.substring(1).split("&").forEach(function(part) {
+            var kv = part.split("=");
+            if (kv.length >= 2 && !map[decodeURIComponent(kv[0])]) {
+              map[decodeURIComponent(kv[0])] = decodeURIComponent(kv.slice(1).join("="));
+            }
+          });
+        }
+      } catch (e) {}
+      return map;
+    }
+
+    var urlParams = getParamsMap();
+
+    var userFirstName = "Ulug‘bek";
+    var userTgId = "856553192";
     if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
       userFirstName = tg.initDataUnsafe.user.first_name || "Foydalanuvchi";
-      userTgId = tg.initDataUnsafe.user.id || "1";
+      userTgId = String(tg.initDataUnsafe.user.id || "856553192");
+    } else if (urlParams.uid || urlParams.tg_id) {
+      userTgId = String(urlParams.uid || urlParams.tg_id);
+      userFirstName = urlParams.name ? String(urlParams.name) : (ADMIN_IDS.indexOf(userTgId) !== -1 ? "Ulug‘bek" : "Foydalanuvchi");
     }
 
-    /* ADMIN TEKSHIRUVI */
-    var ADMIN_IDS = ["856553192"];
     var isAdmin = ADMIN_IDS.indexOf(String(userTgId)) !== -1;
 
-    document.getElementById("homeGreetTitle").textContent = "Xush kelibsiz, " + userFirstName + "!";
-    document.getElementById("profName").textContent = userFirstName;
-    document.getElementById("profOrderId").textContent = "ID: " + userTgId;
-    if (isAdmin) {
-      var tariffEl = document.getElementById("profTariff");
-      tariffEl.textContent = "👑 Admin (Barcha bo'limlar ochiq)";
-      tariffEl.style.color = "#166534";
+    function loadRegistry() {
+      try {
+        var raw = localStorage.getItem(REGISTRY_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && parsed.users) return parsed;
+        }
+      } catch (e) {}
+      // 1-foydalanuvchi va admin: Ulug'bek (#1)
+      return { lastSeq: 1, users: { "856553192": { seq: 1, name: "Ulug‘bek", vip: true, vipUntil: "" } } };
     }
+
+    function saveRegistry(reg) {
+      try { localStorage.setItem(REGISTRY_KEY, JSON.stringify(reg)); } catch (e) {}
+    }
+
+    var registry = loadRegistry();
+    if (!registry.users["856553192"]) {
+      registry.users["856553192"] = { seq: 1, name: "Ulug‘bek", vip: true, vipUntil: "" };
+      if (registry.lastSeq < 1) registry.lastSeq = 1;
+    }
+
+    var userSeqNumber = 1;
+    if (urlParams.seq && !isNaN(parseInt(urlParams.seq, 10))) {
+      var forcedSeq = parseInt(urlParams.seq, 10);
+      if (!registry.users[userTgId]) {
+        registry.users[userTgId] = { seq: forcedSeq, name: userFirstName, vip: false, vipUntil: "" };
+      } else {
+        registry.users[userTgId].seq = forcedSeq;
+      }
+      if (forcedSeq > registry.lastSeq) registry.lastSeq = forcedSeq;
+      userSeqNumber = forcedSeq;
+    } else if (registry.users[userTgId]) {
+      userSeqNumber = registry.users[userTgId].seq;
+      if (userFirstName && userFirstName !== "Foydalanuvchi") {
+        registry.users[userTgId].name = userFirstName;
+      }
+    } else {
+      registry.lastSeq = (registry.lastSeq || 1) + 1;
+      userSeqNumber = registry.lastSeq;
+      registry.users[userTgId] = { seq: userSeqNumber, name: userFirstName, vip: false, vipUntil: "" };
+    }
+
+    // VIP holatini URL parametri (masalan ?vip=1 yoki botdan yuborilgan kalit) yoki ro'yxat orqali tekshirish
+    var isVipActive = isAdmin || Boolean(registry.users[userTgId] && registry.users[userTgId].vip);
+    if (urlParams.vip === "1" || urlParams.vip === "true") {
+      isVipActive = true;
+      registry.users[userTgId].vip = true;
+      if (urlParams.until) registry.users[userTgId].vipUntil = String(urlParams.until);
+    } else if (urlParams.vip === "0" || urlParams.vip === "false") {
+      if (!isAdmin) {
+        isVipActive = false;
+        registry.users[userTgId].vip = false;
+      }
+    }
+
+    // Xavfsizlik/bot kaliti orqali VIP holatini almashtirish funksiyasi (bot/admin boshqaruvi uchun)
+    window.MizonVipBridge = {
+      activateUser: function(targetTgId, days) {
+        var tid = String(targetTgId).trim();
+        if (!tid) return false;
+        if (!registry.users[tid]) {
+          registry.lastSeq = (registry.lastSeq || 1) + 1;
+          registry.users[tid] = { seq: registry.lastSeq, name: "A’zo #" + registry.lastSeq, vip: true, vipUntil: days ? (days + " kun") : "Faol" };
+        } else {
+          registry.users[tid].vip = true;
+          registry.users[tid].vipUntil = days ? (days + " kun") : "Faol";
+        }
+        saveRegistry(registry);
+        if (tid === String(userTgId)) {
+          isVipActive = true;
+          refreshUserUiState();
+        }
+        return true;
+      },
+      deactivateUser: function(targetTgId) {
+        var tid = String(targetTgId).trim();
+        if (!tid || ADMIN_IDS.indexOf(tid) !== -1) return false;
+        if (registry.users[tid]) {
+          registry.users[tid].vip = false;
+          registry.users[tid].vipUntil = "";
+          saveRegistry(registry);
+        }
+        if (tid === String(userTgId)) {
+          isVipActive = false;
+          refreshUserUiState();
+        }
+        return true;
+      },
+      getRegistry: function() { return registry; }
+    };
+
+    saveRegistry(registry);
+
+    function refreshUserUiState() {
+      var greetEl = document.getElementById("homeGreetTitle");
+      if (greetEl) greetEl.textContent = "Xush kelibsiz, " + userFirstName + "!";
+      var nameEl = document.getElementById("profName");
+      if (nameEl) nameEl.textContent = userFirstName;
+      var idEl = document.getElementById("profOrderId");
+      if (idEl) idEl.textContent = "Tartib raqami: #" + userSeqNumber + " • Telegram ID: " + userTgId;
+      var tariffEl = document.getElementById("profTariff");
+      if (tariffEl) {
+        if (isAdmin) {
+          tariffEl.textContent = "👑 Admin (#1 • Barcha bo'limlar ochiq)";
+          tariffEl.style.color = "#166534";
+        } else if (isVipActive) {
+          var uInfo = registry.users[userTgId] || {};
+          tariffEl.textContent = "💎 VIP faol" + (uInfo.vipUntil ? " (" + uInfo.vipUntil + ")" : "");
+          tariffEl.style.color = "#166534";
+        } else {
+          tariffEl.textContent = "Bepul (Sinov tarifi)";
+          tariffEl.style.color = "#8c5b14";
+        }
+      }
+    }
+
+    refreshUserUiState();
 
     var subjectsList = [
       { id: "tarix", icon: "📜", name: "1. Tarix", shortName: "Tarix", hasContent: true },
@@ -812,8 +954,8 @@
       var html = "";
       gradeObj.topics.forEach(function(it) {
         var safeTitle = it.title.replace(/'/g, "\\'");
-        if (it.free || isAdmin) {
-          var badgeText = it.free ? "Ochiq" : "👑 Admin";
+        if (it.free || isVipActive) {
+          var badgeText = it.free ? "Ochiq" : (isAdmin ? "👑 Admin" : "💎 VIP");
           html += '<div class="row-card featured" onclick="openGuide(\'' + gradeKey + '\',\'' + it.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
             '<span class="pill pill-free">' + badgeText + '</span></div>';
@@ -888,8 +1030,8 @@
       var html = "";
       gradeObj.topics.forEach(function(it) {
         var safeTitle = it.title.replace(/'/g, "\\'");
-        if (it.free || isAdmin) {
-          var badgeText = it.free ? "Ochiq" : "👑 Admin";
+        if (it.free || isVipActive) {
+          var badgeText = it.free ? "Ochiq" : (isAdmin ? "👑 Admin" : "💎 VIP");
           html += '<div class="row-card featured" onclick="openQaReader(\'' + gradeKey + '\',\'' + it.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
             '<span class="pill pill-free">' + badgeText + '</span></div>';
@@ -988,8 +1130,8 @@
       var html = "";
       gradeObj.topics.forEach(function(it) {
         var safeTitle = it.title.replace(/'/g, "\\'");
-        if (it.free || isAdmin) {
-          var badgeText = it.free ? "Ochiq" : "👑 Admin";
+        if (it.free || isVipActive) {
+          var badgeText = it.free ? "Ochiq" : (isAdmin ? "👑 Admin" : "💎 VIP");
           html += '<div class="row-card featured" onclick="startQuiz(\'' + gradeKey + '\',\'' + it.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
             '<span class="pill pill-free">' + badgeText + '</span></div>';
@@ -1335,7 +1477,7 @@
       subjectsList.forEach(function(s) {
         var sel = state.allowedSubjects.indexOf(s.id) !== -1;
         htmlPicker += '<button type="button" class="subj-pick-chip' + (sel ? " selected" : "") +
-          '" onclick="toggleSubjectSelection('' + s.id + '')">' +
+          '" onclick="toggleSubjectSelection(\'\' + s.id + \'\')">' +
           '<span>' + s.icon + '</span><span>' + s.shortName + '</span><span>' + (sel ? "✓" : "+") + '</span></button>';
       });
       picker.innerHTML = htmlPicker;
@@ -1369,11 +1511,11 @@
           var cardClass = s.hasContent ? "row-card featured" : "row-card";
           var pillClass = s.hasContent ? "pill pill-main" : "pill pill-muted";
           var pillText = s.hasContent ? "Ochish" : "7 bo'lim";
-          out += '<div class="' + cardClass + '" onclick="selectSubject('' + s.id + '')">' +
+          out += '<div class="' + cardClass + '" onclick="selectSubject(\'\' + s.id + \'\')">' +
             '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
             '<span class="' + pillClass + '">' + pillText + '</span></div>';
         } else {
-          out += '<div class="row-card locked-choice" onclick="alert('Bu fan hozir sizning tanlovingizda yopiq (limit: ' + maxCnt + ' ta fan). Profil bo‘limidan o‘zgartirishingiz mumkin.')">' +
+          out += '<div class="row-card locked-choice" onclick="alert(\'Bu fan hozir sizning tanlovingizda yopiq (limit: ' + maxCnt + ' ta fan). Profil bo‘limidan o‘zgartirishingiz mumkin.\')">' +
             '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
             '<span class="pill pill-muted">🔒 Yopiq</span></div>';
         }
