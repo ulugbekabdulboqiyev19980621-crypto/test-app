@@ -1009,7 +1009,7 @@
           saveRegistry(registry);
         }
         renderAdminMembersList();
-        alert("✅ #" + (uObj.seq || "") + " (" + (uObj.name || "Foydalanuvchi") + ") uchun "" + getSubjectLabelById(sid) + "" faniga VIP (30 kun) ochildi! Qolgan fanlar yopiq turadi.");
+        alert("✅ #" + (uObj.seq || "") + " (" + (uObj.name || "Foydalanuvchi") + ") uchun '" + getSubjectLabelById(sid) + "' faniga VIP (30 kun) ochildi! Qolgan fanlar yopiq turadi.");
       }).catch(function(err) {
         alert("⚠️ VIP ochishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
       });
