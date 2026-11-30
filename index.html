@@ -788,7 +788,6 @@
 
     function syncWithSupabase(showToast) {
       if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
-      // 1. Ensure current user exists or fetch current user record
       var checkUrl = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(String(userTgId)) + "&select=*";
       fetch(checkUrl, { headers: sbHeaders() })
         .then(function(r) { return r.ok ? r.json() : []; })
@@ -811,7 +810,6 @@
             if (typeof renderSubjectsCatalog === "function") renderSubjectsCatalog();
             return Promise.resolve();
           } else {
-            // Insert new member -> gets automatic sequential seq_id (#2, #3...)
             var insPayload = {
               tg_id: String(userTgId),
               first_name: String(userFirstName),
@@ -850,14 +848,19 @@
           if (isAdmin) {
             return loadAllMembersForAdmin(showToast);
           }
-        }).catch(function() {});
+        }).catch(function(err) {
+          if (showToast) alert("⚠️ Bazaga ulanishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
+        });
     }
 
     function loadAllMembersForAdmin(showToast) {
       if (!isAdmin) return Promise.resolve();
       var url = SUPABASE_URL + "/rest/v1/mizon_users?select=*&order=seq_id.asc";
       return fetch(url, { headers: sbHeaders() })
-        .then(function(r) { return r.ok ? r.json() : []; })
+        .then(function(r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
         .then(function(rows) {
           if (!Array.isArray(rows)) return;
           var newUsers = {};
@@ -876,11 +879,13 @@
             };
           });
           registry.lastSeq = maxSeq;
-          registry.users = Object.assign({}, registry.users, newUsers);
+          registry.users = newUsers;
           saveRegistry(registry);
           renderAdminMembersList();
           if (showToast) alert("✅ Bazadagi a’zolar ro‘yxati yangilandi (" + rows.length + " ta).");
-        }).catch(function() {});
+        }).catch(function(err) {
+          if (showToast) alert("⚠️ A’zolarni yuklashda xato: " + (err && err.message ? err.message : "baza xatosi"));
+        });
     }
 
     function toggleMemberVip(targetTgId, currentVip) {
@@ -894,18 +899,20 @@
         method: "PATCH",
         headers: sbHeaders(),
         body: JSON.stringify({ is_vip: nextVip, vip_until: nextUntil })
-      }).then(function(r) { return r.ok ? r.json() : null; })
-        .then(function() {
-          if (registry.users[tid]) {
-            registry.users[tid].vip = nextVip;
-            registry.users[tid].vipUntil = nextUntil;
-            saveRegistry(registry);
-          }
-          renderAdminMembersList();
-          alert(nextVip ? ("✅ #" + (registry.users[tid] ? registry.users[tid].seq : "") + " foydalanuvchiga VIP yoqildi!") : ("❌ VIP o‘chirildi."));
-        }).catch(function() {
-          alert("⚠️ Internet yoki baza bilan bog‘lanishda xatolik bo‘ldi.");
-        });
+      }).then(function(r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function() {
+        if (registry.users[tid]) {
+          registry.users[tid].vip = nextVip;
+          registry.users[tid].vipUntil = nextUntil;
+          saveRegistry(registry);
+        }
+        renderAdminMembersList();
+        alert(nextVip ? ("✅ #" + (registry.users[tid] ? registry.users[tid].seq : "") + " foydalanuvchiga VIP yoqildi!") : ("❌ VIP o‘chirildi."));
+      }).catch(function(err) {
+        alert("⚠️ VIP holatini saqlashda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
+      });
     }
 
     function renderAdminMembersList() {
