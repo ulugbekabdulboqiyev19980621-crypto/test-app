@@ -285,6 +285,17 @@
     }
     .admin-vip-btn.on { background: #166534; color: #ffffff; }
     .admin-vip-btn.off { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .admin-vip-btn.bulk { background: #182d49; color: #fce8c5; }
+    .admin-subj-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px;
+    }
+    .admin-subj-chip {
+      border: 1.5px solid #cbd5e1; border-radius: 999px; padding: 5px 10px;
+      font-size: 12px; font-weight: 700; cursor: pointer; background: #f8fafc; color: #475569;
+    }
+    .admin-subj-chip.vip-on {
+      background: #dcfce7; border-color: #16a34a; color: #14532d;
+    }
     .admin-vip-controls {
       display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0;
     }
@@ -397,7 +408,7 @@
       <div class="box subpage active" id="sub-subjects-list">
         <div class="info-box" style="margin-bottom:12px;">
           <h4 id="activeRoleSummaryTitle">Rejim: Abituriyent (5 tagacha fan)</h4>
-          <p id="activeRoleSummaryDesc">Tanlangan fanlaringiz ochiq, qolgan fanlar ro‘yxatda yopiq ko‘rinadi. O‘zgartirish uchun Profilga kiring.</p>
+          <p id="activeRoleSummaryDesc">Beshtagacha fan tanlashingiz mumkin. O‘zgartirish uchun Profilga kiring.</p>
           <button type="button" class="copy-btn" style="margin-top:8px;" onclick="openPage('profile')">⚙️ Rol va fanlarni sozlash</button>
         </div>
 
@@ -1047,6 +1058,132 @@
       });
     }
 
+    function toggleSubjectVipForMember(targetTgId, subjId) {
+      if (!isAdmin) return;
+      var tid = String(targetTgId);
+      if (ADMIN_IDS.indexOf(tid) !== -1) return;
+      var sid = String(subjId || "tarix");
+      var uObj = registry.users[tid] || { subjects: [sid], vipSubjects: [] };
+      var curVipSubjs = Array.isArray(uObj.vipSubjects) ? uObj.vipSubjects.slice() : [];
+      var curAllowed = Array.isArray(uObj.subjects) ? uObj.subjects.slice() : [];
+      if (curAllowed.indexOf(sid) === -1) curAllowed.push(sid);
+
+      var idx = curVipSubjs.indexOf(sid);
+      var turningOn = (idx === -1);
+      if (turningOn) {
+        curVipSubjs.push(sid);
+      } else {
+        curVipSubjs.splice(idx, 1);
+      }
+
+      var hasAnyVip = curVipSubjs.length > 0;
+      var nextUntil = uObj.vipUntil || "";
+      if (turningOn || (hasAnyVip && !nextUntil)) {
+        var dExp = new Date();
+        dExp.setDate(dExp.getDate() + 30);
+        var dd = String(dExp.getDate()).padStart(2, "0");
+        var mm = String(dExp.getMonth() + 1).padStart(2, "0");
+        var yyyy = dExp.getFullYear();
+        nextUntil = dd + "." + mm + "." + yyyy;
+      }
+      if (!hasAnyVip) nextUntil = "";
+
+      var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
+      var patchBody = {
+        is_vip: hasAnyVip,
+        vip_until: nextUntil,
+        allowed_subjects: curAllowed,
+        vip_subjects: curVipSubjs
+      };
+
+      fetch(url, {
+        method: "PATCH",
+        headers: sbHeaders(),
+        body: JSON.stringify(patchBody)
+      }).then(function(r) {
+        if (!r.ok) {
+          return fetch(url, {
+            method: "PATCH",
+            headers: sbHeaders(),
+            body: JSON.stringify({ is_vip: hasAnyVip, vip_until: nextUntil, allowed_subjects: curAllowed })
+          });
+        }
+        return r;
+      }).then(function(r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function() {
+        if (registry.users[tid]) {
+          registry.users[tid].vip = hasAnyVip;
+          registry.users[tid].vipSubjects = curVipSubjs;
+          registry.users[tid].subjects = curAllowed;
+          registry.users[tid].vipUntil = nextUntil;
+          saveRegistry(registry);
+        }
+        renderAdminMembersList();
+      }).catch(function(err) {
+        alert("⚠️ VIP holatini o‘zgartirishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
+      });
+    }
+
+    function grantAllSelectedVipToMember(targetTgId) {
+      if (!isAdmin) return;
+      var tid = String(targetTgId);
+      if (ADMIN_IDS.indexOf(tid) !== -1) return;
+      var uObj = registry.users[tid] || { subjects: ["tarix"], vipSubjects: [] };
+      var chosenList = (Array.isArray(uObj.subjects) && uObj.subjects.length) ? uObj.subjects.slice() : ["tarix"];
+      var curVipSubjs = Array.isArray(uObj.vipSubjects) ? uObj.vipSubjects.slice() : [];
+      chosenList.forEach(function(sid) {
+        if (curVipSubjs.indexOf(sid) === -1) curVipSubjs.push(sid);
+      });
+
+      var dExp = new Date();
+      dExp.setDate(dExp.getDate() + 30);
+      var dd = String(dExp.getDate()).padStart(2, "0");
+      var mm = String(dExp.getMonth() + 1).padStart(2, "0");
+      var yyyy = dExp.getFullYear();
+      var nextUntil = dd + "." + mm + "." + yyyy;
+      var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
+
+      var patchBody = {
+        is_vip: true,
+        vip_until: nextUntil,
+        allowed_subjects: chosenList,
+        vip_subjects: curVipSubjs
+      };
+
+      fetch(url, {
+        method: "PATCH",
+        headers: sbHeaders(),
+        body: JSON.stringify(patchBody)
+      }).then(function(r) {
+        if (!r.ok) {
+          return fetch(url, {
+            method: "PATCH",
+            headers: sbHeaders(),
+            body: JSON.stringify({ is_vip: true, vip_until: nextUntil, allowed_subjects: chosenList })
+          });
+        }
+        return r;
+      }).then(function(r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function() {
+        if (registry.users[tid]) {
+          registry.users[tid].vip = true;
+          registry.users[tid].vipSubjects = curVipSubjs;
+          registry.users[tid].subjects = chosenList;
+          registry.users[tid].vipUntil = nextUntil;
+          saveRegistry(registry);
+        }
+        renderAdminMembersList();
+        var openedNames = chosenList.map(getSubjectLabelById).join(", ");
+        alert("✅ #" + (uObj.seq || "") + " (" + (uObj.name || "Foydalanuvchi") + ") uchun tanlangan barcha " + chosenList.length + " ta fan (" + openedNames + ") " + nextUntil + " gacha VIP ochildi!");
+      }).catch(function(err) {
+        alert("⚠️ VIP ochishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
+      });
+    }
+
     function revokeAllMemberVip(targetTgId) {
       if (!isAdmin) return;
       var tid = String(targetTgId);
@@ -1138,14 +1275,42 @@
 
         var row = document.createElement("div");
         row.className = "admin-user-row";
+        row.style.flexDirection = "column";
+        row.style.alignItems = "stretch";
+
+        var topLine = document.createElement("div");
+        topLine.style.display = "flex";
+        topLine.style.justifyContent = "space-between";
+        topLine.style.alignItems = "flex-start";
+        topLine.style.gap = "8px";
 
         var left = document.createElement("div");
+        var roleLbl = u.role === "teacher" ? "O‘qituvchi" : "Abituriyent";
         left.innerHTML = '<div style="font-size:14px; font-weight:800; color:#182d49;">#' + u.seq + ' • ' + (u.name || "Foydalanuvchi") +
-          (isAdmRow ? ' <span style="color:#8c5b14;">(Admin)</span>' : '') + '</div>' +
-          '<div class="admin-user-meta">ID: ' + u.tg_id + ' • Tanlagan: ' + selSubjNames + '</div>' +
-          '<div class="admin-subj-badges">' + (isVipRow ? ('💎 VIP ochiq: ' + vipSubjNames + (u.vipUntil ? ' (' + u.vipUntil + ')' : '')) : 'Bepul tarif') + '</div>';
+          (isAdmRow ? ' <span style="color:#8c5b14;">(Admin)</span>' : ' <span style="font-size:11.5px; color:#576474;">(' + roleLbl + ')</span>') + '</div>' +
+          '<div class="admin-user-meta">ID: ' + u.tg_id + '</div>' +
+          '<div class="admin-subj-badges">' + (isVipRow ? ('💎 VIP ochiq: ' + vipSubjNames + (u.vipUntil ? ' (' + u.vipUntil + ' gacha)' : '')) : 'Bepul tarif (bosib fanlarni oching)') + '</div>';
 
-        row.appendChild(left);
+        topLine.appendChild(left);
+        row.appendChild(topLine);
+
+        if (!isAdmRow) {
+          var userSubjs = (Array.isArray(u.subjects) && u.subjects.length) ? u.subjects : ["tarix"];
+          var chipsWrap = document.createElement("div");
+          chipsWrap.className = "admin-subj-chips";
+          userSubjs.forEach(function(sid) {
+            var isSubjVip = vSubjs.indexOf(sid) !== -1;
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "admin-subj-chip" + (isSubjVip ? " vip-on" : "");
+            chip.textContent = (isSubjVip ? "✅ " : "🔒 ") + getSubjectLabelById(sid);
+            chip.addEventListener("click", (function(tid, sId) {
+              return function() { toggleSubjectVipForMember(tid, sId); };
+            })(u.tg_id, sid));
+            chipsWrap.appendChild(chip);
+          });
+          row.appendChild(chipsWrap);
+        }
 
         if (!isAdmRow) {
           var rightBox = document.createElement("div");
@@ -1173,6 +1338,17 @@
           rightBox.appendChild(sel);
           rightBox.appendChild(addBtn);
 
+          if (Array.isArray(u.subjects) && u.subjects.length > 1) {
+            var bulkBtn = document.createElement("button");
+            bulkBtn.type = "button";
+            bulkBtn.className = "admin-vip-btn bulk";
+            bulkBtn.textContent = "🚀 Barchasini (" + u.subjects.length + " ta) VIP ochish";
+            bulkBtn.addEventListener("click", (function(tid) {
+              return function() { grantAllSelectedVipToMember(tid); };
+            })(u.tg_id));
+            rightBox.appendChild(bulkBtn);
+          }
+
           if (isVipRow) {
             var revBtn = document.createElement("button");
             revBtn.type = "button";
@@ -1184,7 +1360,7 @@
             rightBox.appendChild(revBtn);
           }
 
-          row.appendChild(rightBox);
+          topLine.appendChild(rightBox);
         }
 
         cont.appendChild(row);
@@ -1991,7 +2167,9 @@
         });
         sumDesc.textContent = isAdmin
           ? "Xohlagan faningizga kirib chiqishingiz mumkin. Tanlangan fanlar: " + names.join(", ")
-          : "Tanlangan fanlar (" + state.allowedSubjects.length + "/" + maxCnt + "): " + names.join(", ") + ". Beshtagacha fan tanlashingiz mumkin; qolganlari yopiq ko‘rinadi.";
+          : (isTeach
+              ? "Tanlangan fan: " + names.join(", ") + "."
+              : "Tanlangan fanlar (" + state.allowedSubjects.length + "/" + maxCnt + "): " + names.join(", ") + ". Beshtagacha fan tanlashingiz mumkin.");
       }
     }
 
@@ -2001,26 +2179,44 @@
       var maxCnt = getMaxAllowedCount(state.userRole);
       cont.innerHTML = "";
 
-      (subjectsList || []).forEach(function(s) {
-        var isAllowed = isAdmin || (state.allowedSubjects.indexOf(s.id) !== -1);
+      var allList = (subjectsList || []).slice();
+      var selectedOrder = Array.isArray(state.allowedSubjects) ? state.allowedSubjects : [];
+      var orderedList = [];
+
+      // 1. Avval tanlangan fanlar (1, 2, 3, 4, 5 tartibda eng yuqoriga)
+      selectedOrder.forEach(function(selId) {
+        var found = allList.find(function(x) { return x.id === selId; });
+        if (found) orderedList.push(found);
+      });
+      // 2. Qolgan fanlar pastda davom etadi
+      allList.forEach(function(item) {
+        if (selectedOrder.indexOf(item.id) === -1) {
+          orderedList.push(item);
+        }
+      });
+
+      orderedList.forEach(function(s, idx) {
+        var isSelected = selectedOrder.indexOf(s.id) !== -1;
+        var isAllowed = isAdmin || isSelected;
+        var cleanTitle = (idx + 1) + ". " + s.name.replace(/^\d+\.\s*/, "");
         var card = document.createElement("div");
         if (isAllowed) {
-          var cardClass = s.hasContent ? "row-card featured" : "row-card";
-          var pillClass = s.hasContent ? "pill pill-main" : "pill pill-muted";
-          var pillText = s.hasContent ? "Ochish" : "7 bo'lim";
+          var cardClass = (isSelected || s.hasContent) ? "row-card featured" : "row-card";
+          var pillClass = s.hasContent ? "pill pill-main" : (isSelected ? "pill pill-free" : "pill pill-muted");
+          var pillText = s.hasContent ? "Ochish" : (isSelected ? "Tanlangan" : "7 bo'lim");
           card.className = cardClass;
-          card.innerHTML = '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
+          card.innerHTML = '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + cleanTitle + '</div></div>' +
             '<span class="' + pillClass + '">' + pillText + '</span>';
           card.addEventListener("click", (function(sid) {
             return function() { selectSubject(sid); };
           })(s.id));
         } else {
           card.className = "row-card locked-choice";
-          card.innerHTML = '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
+          card.innerHTML = '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + cleanTitle + '</div></div>' +
             '<span class="pill pill-muted">🔒 Yopiq</span>';
           card.addEventListener("click", (function(maxLimit) {
             return function() {
-              alert("Bu fan hozir yopiq (beshtagacha fan tanlashingiz mumkin, limit: " + maxLimit + "). Profil bo‘limidan o‘zgartirishingiz mumkin.");
+              alert("Bu fan tanlanmagan (limit: " + maxLimit + " ta fan). Profil bo‘limidan fanlaringizni o‘zgartirishingiz mumkin.");
             };
           })(maxCnt));
         }
