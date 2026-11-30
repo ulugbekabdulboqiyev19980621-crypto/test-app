@@ -735,8 +735,6 @@
   <script src="tarix/savol_javoblar/6_sinf.js"></script>
   <!-- TARIX -> TESTLAR -> 6-SINF PAPKASI -->
   <script src="tarix/testlar/6_sinf.js"></script>
-  <script src="tarix/testlar/7_uzb.js?v=7"></script>
-  <script src="tarix/testlar/7_jahon.js?v=7"></script>
 
   <script>
     var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -1701,7 +1699,7 @@
         {
           icon: "📝",
           title: "3. Mavzulashtirilgan testlar",
-          sub: isTarix ? "11 ta sinf papkasi • 6-sinf va 7-sinf (4068 test) tayyor" : "Sinflar bo'yicha • Tez orada yuklanadi",
+          sub: isTarix ? "11 ta sinf papkasi • 6-sinf (44 mavzu, 1480 test) tayyor" : "Sinflar bo'yicha • Tez orada yuklanadi",
           ready: isTarix,
           action: isTarix ? "openTestGrades()" : "openComingSoon('" + found.shortName + " — 3. Mavzulashtirilgan testlar')"
         },
@@ -1842,8 +1840,8 @@
 
     var qaGradesConfig = [
       { key: "6_sinf", icon: "💬", title: "6-sinf. Qadimgi dunyo tarixi", sub: "44 ta mavzu • 1248 ta savol-javob • 1-mavzu bepul", active: true },
-      { key: "7_uzb", icon: "📝", title: "7-sinf. Oʻzbekiston tarixi", sub: "30 ta mavzu • 1390 ta test • 1-mavzu bepul", active: true },
-      { key: "7_jahon", icon: "📝", title: "7-sinf. Jahon tarixi", sub: "23 ta mavzu • 1198 ta test • 1-mavzu bepul", active: true },
+      { key: "7_uzb", icon: "📁", title: "7-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "7_jahon", icon: "📁", title: "7-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
       { key: "8_uzb", icon: "📁", title: "8-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
       { key: "8_jahon", icon: "📁", title: "8-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
       { key: "9_uzb", icon: "📁", title: "9-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
