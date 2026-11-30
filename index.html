@@ -303,6 +303,37 @@
       border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px 7px;
       font-size: 12px; font-weight: 700; background: #f8fafc; color: #182d49; max-width: 155px;
     }
+    .admin-modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+      z-index: 999; display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .admin-modal-overlay.open { display: flex; }
+    .admin-modal-box {
+      background: #ffffff; border-radius: 18px; width: 100%; max-width: 460px;
+      max-height: 86vh; overflow-y: auto; padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28); border: 2px solid #182d49;
+    }
+    .admin-modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+    }
+    .admin-modal-close {
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 9px;
+      padding: 5px 10px; font-size: 13px; font-weight: 800; color: #334155; cursor: pointer;
+    }
+    .admin-modal-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0 14px;
+    }
+    .admin-modal-chip {
+      border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 8px 9px;
+      font-size: 12.5px; font-weight: 700; text-align: left; cursor: pointer;
+      background: #f8fafc; color: #334155; display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    }
+    .admin-modal-chip.selected {
+      background: #dcfce7; border-color: #16a34a; color: #14532d;
+    }
+    .admin-modal-actions {
+      display: flex; flex-direction: column; gap: 8px;
+    }
     .admin-subj-badges {
       font-size: 11.5px; color: #166534; font-weight: 700; margin-top: 3px;
     }
@@ -631,6 +662,24 @@
           <input type="text" class="admin-search-input" id="adminUserSearch" placeholder="🔍 Tartib ID (#2...) yoki ism/TG ID bo‘yicha qidirish..." oninput="renderAdminMembersList()" />
           <div id="adminMembersList" style="max-height:360px; overflow-y:auto;"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN VIP BOSHQARUV OYNASI -->
+  <div class="admin-modal-overlay" id="adminVipModal" onclick="if(event.target===this) closeAdminVipModal()">
+    <div class="admin-modal-box">
+      <div class="admin-modal-head">
+        <div>
+          <div style="font-size:16px; font-weight:800; color:#182d49;" id="admModalTitle">VIP boshqarish</div>
+          <div style="font-size:12px; color:#576474;" id="admModalSub">Kerakli fanlarni belgilang (⭐ — o‘quvchi tanlagan)</div>
+        </div>
+        <button type="button" class="admin-modal-close" onclick="closeAdminVipModal()">✕</button>
+      </div>
+      <div class="admin-modal-grid" id="admModalSubjectsGrid"></div>
+      <div class="admin-modal-actions">
+        <button type="button" class="banner-btn" style="margin-top:0; background:#166534;" onclick="saveAdminVipModal()">✅ Saqlash (30 kun VIP)</button>
+        <button type="button" class="admin-vip-btn off" style="padding:10px; font-size:13.5px; width:100%;" onclick="clearAdminVipModal()">❌ Barcha VIP ni o‘chirish</button>
       </div>
     </div>
   </div>
@@ -1220,6 +1269,141 @@
       });
     }
 
+    var activeModalTgId = null;
+    var activeModalSelected = [];
+
+    function openAdminVipModal(targetTgId) {
+      if (!isAdmin) return;
+      var tid = String(targetTgId);
+      var u = registry.users[tid];
+      if (!u) return;
+      activeModalTgId = tid;
+      activeModalSelected = Array.isArray(u.vipSubjects) ? u.vipSubjects.slice() : [];
+
+      var titleEl = document.getElementById("admModalTitle");
+      var subEl = document.getElementById("admModalSub");
+      if (titleEl) titleEl.textContent = "#" + u.seq + " • " + (u.name || "Foydalanuvchi");
+      if (subEl) subEl.textContent = "ID: " + u.tg_id + " • ⭐ — o‘quvchi tanlagan fanlar";
+
+      renderAdminVipModalGrid();
+      var modal = document.getElementById("adminVipModal");
+      if (modal) modal.classList.add("open");
+    }
+
+    function closeAdminVipModal() {
+      var modal = document.getElementById("adminVipModal");
+      if (modal) modal.classList.remove("open");
+      activeModalTgId = null;
+    }
+
+    function renderAdminVipModalGrid() {
+      var grid = document.getElementById("admModalSubjectsGrid");
+      if (!grid || !activeModalTgId) return;
+      var u = registry.users[activeModalTgId] || {};
+      var userPicked = Array.isArray(u.subjects) ? u.subjects : [];
+
+      var all = (subjectsList || []).slice();
+      var ordered = [];
+      userPicked.forEach(function(pid) {
+        var f = all.find(function(x) { return x.id === pid; });
+        if (f) ordered.push(f);
+      });
+      all.forEach(function(x) {
+        if (userPicked.indexOf(x.id) === -1) ordered.push(x);
+      });
+
+      grid.innerHTML = "";
+      ordered.forEach(function(s) {
+        var isPickedByUser = userPicked.indexOf(s.id) !== -1;
+        var isSel = activeModalSelected.indexOf(s.id) !== -1;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "admin-modal-chip" + (isSel ? " selected" : "");
+        btn.innerHTML = "<span>" + (isPickedByUser ? "⭐ " : "") + s.shortName + "</span><span>" + (isSel ? "✅" : "+") + "</span>";
+        btn.addEventListener("click", (function(sid) {
+          return function() {
+            var idx = activeModalSelected.indexOf(sid);
+            if (idx === -1) activeModalSelected.push(sid);
+            else activeModalSelected.splice(idx, 1);
+            renderAdminVipModalGrid();
+          };
+        })(s.id));
+        grid.appendChild(btn);
+      });
+    }
+
+    function saveAdminVipModal() {
+      if (!isAdmin || !activeModalTgId) return;
+      var tid = String(activeModalTgId);
+      var uObj = registry.users[tid] || { subjects: ["tarix"], vipSubjects: [] };
+      var chosenVip = activeModalSelected.slice();
+      var hasAnyVip = chosenVip.length > 0;
+
+      var curAllowed = Array.isArray(uObj.subjects) ? uObj.subjects.slice() : [];
+      chosenVip.forEach(function(sid) {
+        if (curAllowed.indexOf(sid) === -1) curAllowed.push(sid);
+      });
+
+      var nextUntil = "";
+      if (hasAnyVip) {
+        var dExp = new Date();
+        dExp.setDate(dExp.getDate() + 30);
+        var dd = String(dExp.getDate()).padStart(2, "0");
+        var mm = String(dExp.getMonth() + 1).padStart(2, "0");
+        var yyyy = dExp.getFullYear();
+        nextUntil = dd + "." + mm + "." + yyyy;
+      }
+
+      var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
+      var patchBody = {
+        is_vip: hasAnyVip,
+        vip_until: nextUntil,
+        allowed_subjects: curAllowed,
+        vip_subjects: chosenVip
+      };
+
+      fetch(url, {
+        method: "PATCH",
+        headers: sbHeaders(),
+        body: JSON.stringify(patchBody)
+      }).then(function(r) {
+        if (!r.ok) {
+          return fetch(url, {
+            method: "PATCH",
+            headers: sbHeaders(),
+            body: JSON.stringify({ is_vip: hasAnyVip, vip_until: nextUntil, allowed_subjects: curAllowed })
+          });
+        }
+        return r;
+      }).then(function(r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function() {
+        if (registry.users[tid]) {
+          registry.users[tid].vip = hasAnyVip;
+          registry.users[tid].vipSubjects = chosenVip;
+          registry.users[tid].subjects = curAllowed;
+          registry.users[tid].vipUntil = nextUntil;
+          saveRegistry(registry);
+        }
+        closeAdminVipModal();
+        renderAdminMembersList();
+        if (hasAnyVip) {
+          alert("✅ #" + (uObj.seq || "") + " (" + (uObj.name || "Foydalanuvchi") + ") uchun " + chosenVip.length + " ta fan (" + chosenVip.map(getSubjectLabelById).join(", ") + ") " + nextUntil + " gacha VIP ochildi!");
+        } else {
+          alert("❌ #" + (uObj.seq || "") + " foydalanuvchining VIP obunasi o‘chirildi.");
+        }
+      }).catch(function(err) {
+        alert("⚠️ Saqlashda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
+      });
+    }
+
+    function clearAdminVipModal() {
+      if (!activeModalTgId) return;
+      activeModalSelected = [];
+      saveAdminVipModal();
+    }
+
     function renderAdminMembersList() {
       var panel = document.getElementById("adminMembersPanel");
       if (!panel) return;
@@ -1266,101 +1450,31 @@
         var vSubjs = Array.isArray(u.vipSubjects) ? u.vipSubjects : [];
         var isVipRow = isAdmRow || Boolean(u.vip) || vSubjs.length > 0;
 
-        var selSubjNames = (Array.isArray(u.subjects) && u.subjects.length)
-          ? u.subjects.map(getSubjectLabelById).join(", ")
-          : "Tarix";
         var vipSubjNames = isAdmRow
           ? "Barcha fanlar (Cheksiz)"
-          : (vSubjs.length ? vSubjs.map(getSubjectLabelById).join(", ") : (isVipRow ? selSubjNames : "Yo‘q"));
+          : (vSubjs.length ? vSubjs.map(getSubjectLabelById).join(", ") : "Yo‘q");
 
         var row = document.createElement("div");
         row.className = "admin-user-row";
-        row.style.flexDirection = "column";
-        row.style.alignItems = "stretch";
-
-        var topLine = document.createElement("div");
-        topLine.style.display = "flex";
-        topLine.style.justifyContent = "space-between";
-        topLine.style.alignItems = "flex-start";
-        topLine.style.gap = "8px";
 
         var left = document.createElement("div");
         var roleLbl = u.role === "teacher" ? "O‘qituvchi" : "Abituriyent";
         left.innerHTML = '<div style="font-size:14px; font-weight:800; color:#182d49;">#' + u.seq + ' • ' + (u.name || "Foydalanuvchi") +
           (isAdmRow ? ' <span style="color:#8c5b14;">(Admin)</span>' : ' <span style="font-size:11.5px; color:#576474;">(' + roleLbl + ')</span>') + '</div>' +
           '<div class="admin-user-meta">ID: ' + u.tg_id + '</div>' +
-          '<div class="admin-subj-badges">' + (isVipRow ? ('💎 VIP ochiq: ' + vipSubjNames + (u.vipUntil ? ' (' + u.vipUntil + ' gacha)' : '')) : 'Bepul tarif (bosib fanlarni oching)') + '</div>';
+          '<div class="admin-subj-badges">' + (isVipRow ? ('💎 VIP: ' + vipSubjNames + (u.vipUntil && !isAdmRow ? ' (' + u.vipUntil + ' gacha)' : '')) : 'Bepul tarif') + '</div>';
 
-        topLine.appendChild(left);
-        row.appendChild(topLine);
-
-        if (!isAdmRow) {
-          var userSubjs = (Array.isArray(u.subjects) && u.subjects.length) ? u.subjects : ["tarix"];
-          var chipsWrap = document.createElement("div");
-          chipsWrap.className = "admin-subj-chips";
-          userSubjs.forEach(function(sid) {
-            var isSubjVip = vSubjs.indexOf(sid) !== -1;
-            var chip = document.createElement("button");
-            chip.type = "button";
-            chip.className = "admin-subj-chip" + (isSubjVip ? " vip-on" : "");
-            chip.textContent = (isSubjVip ? "✅ " : "🔒 ") + getSubjectLabelById(sid);
-            chip.addEventListener("click", (function(tid, sId) {
-              return function() { toggleSubjectVipForMember(tid, sId); };
-            })(u.tg_id, sid));
-            chipsWrap.appendChild(chip);
-          });
-          row.appendChild(chipsWrap);
-        }
+        row.appendChild(left);
 
         if (!isAdmRow) {
-          var rightBox = document.createElement("div");
-          rightBox.className = "admin-vip-controls";
-
-          var sel = document.createElement("select");
-          sel.className = "admin-subj-select";
-          var defaultPick = (Array.isArray(u.subjects) && u.subjects.length > 0) ? u.subjects[0] : "geografiya";
-          (subjectsList || []).forEach(function(s) {
-            var opt = document.createElement("option");
-            opt.value = s.id;
-            opt.textContent = s.shortName;
-            if (s.id === defaultPick) opt.selected = true;
-            sel.appendChild(opt);
-          });
-
-          var addBtn = document.createElement("button");
-          addBtn.type = "button";
-          addBtn.className = "admin-vip-btn on";
-          addBtn.textContent = "✅ Shu fanni VIP ochish";
-          addBtn.addEventListener("click", (function(tid, selectEl) {
-            return function() { grantSubjectVipToMember(tid, selectEl.value); };
-          })(u.tg_id, sel));
-
-          rightBox.appendChild(sel);
-          rightBox.appendChild(addBtn);
-
-          if (Array.isArray(u.subjects) && u.subjects.length > 1) {
-            var bulkBtn = document.createElement("button");
-            bulkBtn.type = "button";
-            bulkBtn.className = "admin-vip-btn bulk";
-            bulkBtn.textContent = "🚀 Barchasini (" + u.subjects.length + " ta) VIP ochish";
-            bulkBtn.addEventListener("click", (function(tid) {
-              return function() { grantAllSelectedVipToMember(tid); };
-            })(u.tg_id));
-            rightBox.appendChild(bulkBtn);
-          }
-
-          if (isVipRow) {
-            var revBtn = document.createElement("button");
-            revBtn.type = "button";
-            revBtn.className = "admin-vip-btn off";
-            revBtn.textContent = "VIP o‘chirish";
-            revBtn.addEventListener("click", (function(tid) {
-              return function() { revokeAllMemberVip(tid); };
-            })(u.tg_id));
-            rightBox.appendChild(revBtn);
-          }
-
-          topLine.appendChild(rightBox);
+          var manageBtn = document.createElement("button");
+          manageBtn.type = "button";
+          manageBtn.className = "admin-vip-btn " + (isVipRow ? "bulk" : "on");
+          manageBtn.textContent = "⚙️ VIP boshqarish";
+          manageBtn.addEventListener("click", (function(tid) {
+            return function() { openAdminVipModal(tid); };
+          })(u.tg_id));
+          row.appendChild(manageBtn);
         }
 
         cont.appendChild(row);
