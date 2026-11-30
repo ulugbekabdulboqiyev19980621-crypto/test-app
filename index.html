@@ -167,6 +167,29 @@
     .guide-block p, .guide-block li { font-size: 14.5px; font-weight: 500; color: #111827; margin-bottom: 5px; }
     .guide-block ul { padding-left: 18px; }
 
+
+    /* Interaktiv test oynasi */
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: #576474; }
+    .quiz-progress { height: 7px; background: #e5dcd0; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .quiz-progress-bar { height: 100%; background: #182d49; width: 0%; transition: width 0.25s ease; }
+    .quiz-question { font-size: 15.5px; font-weight: 700; color: #111827; line-height: 1.5; margin-bottom: 14px; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 9px; }
+    .quiz-opt {
+      text-align: left; background: #f8f5f0; border: 1.5px solid #e5dcd0; border-radius: 12px;
+      padding: 11px 13px; font-size: 14.5px; font-weight: 500; color: #111827; cursor: pointer; line-height: 1.4;
+    }
+    .quiz-opt.correct { background: #e7f7ed; border-color: #22c55e; color: #14532d; font-weight: 700; }
+    .quiz-opt.wrong { background: #fef2f2; border-color: #ef4444; color: #7f1d1d; font-weight: 700; }
+    .quiz-opt:disabled { cursor: default; }
+    .quiz-exp {
+      display: none; margin-top: 12px; background: #fef9e7; border: 1px solid #f3d58d;
+      border-radius: 12px; padding: 11px 13px; font-size: 14px; font-weight: 500; color: #111827; line-height: 1.5;
+    }
+    .quiz-next-btn {
+      display: none; margin-top: 12px; width: 100%; background: #182d49; color: #ffffff;
+      border: none; border-radius: 12px; padding: 12px; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    }
+
     .page, .subpage { display: none; }
     .page.active, .subpage.active { display: block; }
     .bottom-nav {
@@ -279,6 +302,38 @@
         </div>
       </div>
 
+      <!-- 2.5a Testlar -> Sinflar papkalari -->
+      <div class="box subpage" id="sub-test-grades">
+        <button class="back-btn" type="button" onclick="openSub('sub-subject-menu', currentSubjectShort)">← Bo'limlarga qaytish</button>
+        <div class="box-title" id="testGradesTitle">3. Mavzulashtirilgan testlar — Sinflar</div>
+        <div class="list" id="testGradesList"></div>
+      </div>
+
+      <!-- 2.5b Testlar -> Tanlangan sinf mavzulari -->
+      <div class="box subpage" id="sub-test-topics">
+        <button class="back-btn" type="button" onclick="openSub('sub-test-grades', '3. Testlar')">← Sinflarga qaytish</button>
+        <div class="box-title" id="testTopicsTitle">6-sinf. Qadimgi dunyo tarixi</div>
+        <div class="list" id="testTopicsList"></div>
+      </div>
+
+      <!-- 2.5c Interaktiv test yechish oynasi -->
+      <div class="box subpage" id="sub-quiz">
+        <button class="back-btn" type="button" onclick="openSub('sub-test-topics', currentTestGradeTitle)">← Mavzularga qaytish</button>
+        <div class="box-title" id="quizTopicTitle">Test</div>
+        <div id="quizBody">
+          <div class="quiz-meta">
+            <span id="quizCounter">1 / 34</span>
+            <span id="quizLiveScore" style="color:#166534;">To'g'ri: 0</span>
+          </div>
+          <div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <div class="quiz-exp" id="quizExp"></div>
+          <button class="quiz-next-btn" id="quizNextBtn" type="button" onclick="nextQuizQuestion()">Keyingi savol →</button>
+        </div>
+        <div id="quizResult" style="display:none;"></div>
+      </div>
+
       <!-- 2.6 VIP qulf oynasi -->
       <div class="box subpage" id="sub-section-box">
         <button class="back-btn" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">← Mavzularga qaytish</button>
@@ -388,6 +443,8 @@
 
   <!-- TARIX -> QO'LLANMALAR -> 6-SINF PAPKASI -->
   <script src="tarix/qollanmalar/6_sinf.js"></script>
+  <!-- TARIX -> TESTLAR -> 6-SINF PAPKASI -->
+  <script src="tarix/testlar/6_sinf.js"></script>
 
   <script>
     var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -506,9 +563,9 @@
         {
           icon: "📝",
           title: "3. Mavzulashtirilgan testlar",
-          sub: "Tez orada yuklanadi",
-          ready: false,
-          action: "openComingSoon('" + found.shortName + " — 3. Mavzulashtirilgan testlar')"
+          sub: isTarix ? "11 ta sinf papkasi • 6-sinf (44 mavzu, 1480 test) tayyor" : "Sinflar bo'yicha • Tez orada yuklanadi",
+          ready: isTarix,
+          action: isTarix ? "openTestGrades()" : "openComingSoon('" + found.shortName + " — 3. Mavzulashtirilgan testlar')"
         },
         {
           icon: "✅",
@@ -635,6 +692,163 @@
       document.getElementById("readerContent").innerHTML = g.html;
       fillWatermark();
       openSub("sub-reader", "Qoʻllanma");
+    }
+
+
+    /* TESTLAR -> SINFLAR PAPKALARI VA INTERAKTIV TEST */
+    var TESTLAR = window.TARIX_TESTLAR || {};
+    var currentTestGradeKey = "6_sinf";
+    var currentTestGradeTitle = "6-sinf. Qadimgi dunyo tarixi";
+    var activeQuiz = { topicTitle: "", questions: [], idx: 0, right: 0, wrong: 0 };
+
+    var testGradesConfig = [
+      { key: "6_sinf", icon: "📝", title: "6-sinf. Qadimgi dunyo tarixi", sub: "44 ta mavzu • 1480 ta test • 1-mavzu bepul", active: true },
+      { key: "7_uzb", icon: "📁", title: "7-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "7_jahon", icon: "📁", title: "7-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "8_uzb", icon: "📁", title: "8-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "8_jahon", icon: "📁", title: "8-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "9_uzb", icon: "📁", title: "9-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "9_jahon", icon: "📁", title: "9-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "10_uzb", icon: "📁", title: "10-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "10_jahon", icon: "📁", title: "10-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "11_uzb", icon: "📁", title: "11-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "11_jahon", icon: "📁", title: "11-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false }
+    ];
+
+    function openTestGrades() {
+      document.getElementById("testGradesTitle").textContent = currentSubjectShort + " — 3. Mavzulashtirilgan testlar";
+      var html = "";
+      testGradesConfig.forEach(function(g) {
+        if (g.active && TESTLAR[g.key]) {
+          html += '<div class="row-card featured" onclick="openTestTopics(\'' + g.key + '\')">' +
+            '<div class="row-left"><div class="icon-sq">' + g.icon + '</div><div><div class="row-title">' + g.title + '</div><div class="row-sub">' + g.sub + '</div></div></div>' +
+            '<span class="pill pill-main">Ochish</span></div>';
+        } else {
+          html += '<div class="row-card" onclick="alert(\'Ushbu sinf testlari tez orada joylanadi!\')">' +
+            '<div class="row-left"><div class="icon-sq">' + g.icon + '</div><div><div class="row-title">' + g.title + '</div><div class="row-sub">' + g.sub + '</div></div></div>' +
+            '<span class="pill pill-muted">Tez kunda</span></div>';
+        }
+      });
+      document.getElementById("testGradesList").innerHTML = html;
+      openSub("sub-test-grades", "3. Testlar");
+    }
+
+    function openTestTopics(gradeKey) {
+      currentTestGradeKey = gradeKey;
+      var gradeObj = TESTLAR[gradeKey];
+      if (!gradeObj) {
+        alert("Fayl topilmadi: tarix/testlar/" + gradeKey + ".js");
+        return;
+      }
+      currentTestGradeTitle = gradeObj.gradeTitle;
+      document.getElementById("testTopicsTitle").textContent = gradeObj.gradeTitle + " — Testlar";
+
+      var html = "";
+      gradeObj.topics.forEach(function(it) {
+        var safeTitle = it.title.replace(/'/g, "\\'");
+        if (it.free || isAdmin) {
+          var badgeText = it.free ? "Ochiq" : "👑 Admin";
+          html += '<div class="row-card featured" onclick="startQuiz(\'' + gradeKey + '\',\'' + it.key + '\')">' +
+            '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
+            '<span class="pill pill-free">' + badgeText + '</span></div>';
+        } else {
+          html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\')">' +
+            '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
+            '<span class="pill pill-vip">🔒 VIP</span></div>';
+        }
+      });
+      document.getElementById("testTopicsList").innerHTML = html;
+      openSub("sub-test-topics", gradeObj.gradeTitle);
+    }
+
+    function startQuiz(gradeKey, topicKey) {
+      var tObj = TESTLAR[gradeKey].tests[topicKey];
+      activeQuiz = {
+        gradeKey: gradeKey,
+        topicKey: topicKey,
+        topicTitle: tObj.title,
+        questions: tObj.questions,
+        idx: 0,
+        right: 0,
+        wrong: 0
+      };
+      document.getElementById("quizTopicTitle").textContent = tObj.title;
+      document.getElementById("quizBody").style.display = "block";
+      document.getElementById("quizResult").style.display = "none";
+      renderQuizQuestion();
+      openSub("sub-quiz", "Test");
+    }
+
+    function renderQuizQuestion() {
+      var total = activeQuiz.questions.length;
+      var q = activeQuiz.questions[activeQuiz.idx];
+      document.getElementById("quizCounter").textContent = (activeQuiz.idx + 1) + " / " + total;
+      document.getElementById("quizLiveScore").textContent = "To'g'ri: " + activeQuiz.right;
+      document.getElementById("quizProgressBar").style.width = Math.round(((activeQuiz.idx) / total) * 100) + "%";
+      document.getElementById("quizQuestion").textContent = (activeQuiz.idx + 1) + ". " + q.q;
+
+      var letters = ["A", "B", "C", "D"];
+      var optsHtml = "";
+      q.o.forEach(function(optText, i) {
+        optsHtml += '<button class="quiz-opt" type="button" onclick="selectQuizOption(' + i + ')"><b>' + letters[i] + ')</b> ' + optText + '</button>';
+      });
+      document.getElementById("quizOpts").innerHTML = optsHtml;
+      document.getElementById("quizExp").style.display = "none";
+      document.getElementById("quizNextBtn").style.display = "none";
+    }
+
+    function selectQuizOption(chosenIdx) {
+      var q = activeQuiz.questions[activeQuiz.idx];
+      var btns = document.querySelectorAll("#quizOpts .quiz-opt");
+      btns.forEach(function(b, i) {
+        b.disabled = true;
+        if (i === q.a) b.classList.add("correct");
+        if (i === chosenIdx && chosenIdx !== q.a) b.classList.add("wrong");
+      });
+
+      state.totalSolved += 1;
+      if (chosenIdx === q.a) {
+        activeQuiz.right += 1;
+        state.totalRight += 1;
+      } else {
+        activeQuiz.wrong += 1;
+        state.totalWrong += 1;
+        state.topicMistakes = state.topicMistakes || {};
+        state.topicMistakes[activeQuiz.topicTitle] = (state.topicMistakes[activeQuiz.topicTitle] || 0) + 1;
+      }
+      saveStore(state);
+      updateStatsUI();
+
+      document.getElementById("quizLiveScore").textContent = "To'g'ri: " + activeQuiz.right;
+      if (q.e) {
+        var expEl = document.getElementById("quizExp");
+        expEl.innerHTML = "💡 <b>Izoh:</b> " + q.e;
+        expEl.style.display = "block";
+      }
+      var nextBtn = document.getElementById("quizNextBtn");
+      nextBtn.textContent = (activeQuiz.idx + 1 < activeQuiz.questions.length) ? "Keyingi savol →" : "Natijani ko'rish 🏁";
+      nextBtn.style.display = "block";
+    }
+
+    function nextQuizQuestion() {
+      if (activeQuiz.idx + 1 < activeQuiz.questions.length) {
+        activeQuiz.idx += 1;
+        renderQuizQuestion();
+        window.scrollTo(0, 0);
+      } else {
+        var total = activeQuiz.questions.length;
+        var pct = Math.round((activeQuiz.right / total) * 100);
+        document.getElementById("quizBody").style.display = "none";
+        var resEl = document.getElementById("quizResult");
+        resEl.innerHTML = '<div class="info-box"><h4>🏁 Test yakunlandi!</h4>' +
+          '<p style="margin-top:6px;">Jami savollar: <b>' + total + ' ta</b><br>' +
+          'To\'g\'ri javoblar: <b style="color:#166534;">' + activeQuiz.right + ' ta</b><br>' +
+          'Xato javoblar: <b style="color:#991b1b;">' + activeQuiz.wrong + ' ta</b><br>' +
+          'Natija: <b>' + pct + '%</b></p>' +
+          '<button class="banner-btn" style="margin-top:12px;" type="button" onclick="startQuiz(\'' + activeQuiz.gradeKey + '\',\'' + activeQuiz.topicKey + '\')">🔄 Qayta ishlash</button></div>';
+        resEl.style.display = "block";
+        window.scrollTo(0, 0);
+      }
     }
 
     function openComingSoon(title) {
