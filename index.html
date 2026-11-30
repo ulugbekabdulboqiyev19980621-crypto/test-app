@@ -170,7 +170,7 @@
     .guide-block.red { background: #fef2f2; border-color: #fca5a5; }
     .guide-block.blue { background: #eff6ff; border-color: #93c5fd; }
     .guide-block.purple { background: #f5f3ff; border-color: #c4b5fd; }
-    .hl-date { color: #b91c1c; font-weight: 800; }
+    .hl-date { color: #b91c1c; background: #fee2e2; padding: 1px 5px; border-radius: 6px; font-weight: 800; }
     .darslik-row {
       background: #ffffff; border: 1px solid #e5dcd0; border-radius: 12px;
       margin-bottom: 10px; overflow: hidden;
@@ -184,12 +184,13 @@
     .darslik-topic .hl-person,
     .darslik-topic .hl-place,
     .darslik-topic .hl-work,
-    .darslik-topic .hl-term { color: #fce8c5; }
+    .darslik-topic .hl-term { color: #fce8c5; background: transparent; padding: 0; }
     .darslik-detail { padding: 10px 12px; }
-    .hl-person { color: #5b21b6; font-weight: 800; }
-    .hl-place { color: #0f766e; font-weight: 800; }
-    .hl-work { color: #9a3412; font-weight: 800; font-style: italic; }
-    .hl-term { color: #1d4ed8; font-weight: 700; }
+    .hl-person { color: #6d28d9; background: #ede9fe; padding: 1px 5px; border-radius: 6px; font-weight: 800; }
+    .hl-place { color: #0f766e; background: #ccfbf1; padding: 1px 5px; border-radius: 6px; font-weight: 800; }
+    .hl-work { color: #c2410c; background: #ffedd5; padding: 1px 5px; border-radius: 6px; font-weight: 800; font-style: italic; }
+    .hl-term { color: #1d4ed8; background: #dbeafe; padding: 1px 5px; border-radius: 6px; font-weight: 700; }
+    .hl-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px 0; font-size: 12px; }
     .info-table {
       width: 100%; border-collapse: collapse; margin-top: 6px; background: #ffffff;
       border-radius: 10px; overflow: hidden; border: 1px solid #cbd5e1;
@@ -380,6 +381,13 @@
       <div class="box subpage" id="sub-reader">
         <button class="back-btn" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">⬅️ Mavzularga qaytish</button>
         <div class="box-title" id="readerTitle">Qo'llanma</div>
+        <div class="hl-legend">
+          <span class="hl-date">Sana / Yil</span>
+          <span class="hl-person">Shaxs</span>
+          <span class="hl-place">Davlat / Joy</span>
+          <span class="hl-work">Asar / Manba</span>
+          <span class="hl-term">Atama</span>
+        </div>
         <div class="protected-area" id="readerProtectedBox" oncontextmenu="return false;" oncopy="return false;">
           <div class="watermark-layer" id="readerWatermark"></div>
           <div id="readerContent"></div>
@@ -519,7 +527,7 @@
         <div class="role-panel" id="roleSubjectPanel">
           <div style="font-size:15px; font-weight:800; color:#182d49;">🎓 Rol va fan tanlash tartibi</div>
           <div style="font-size:13px; color:#576474; margin-top:2px;">
-            O‘qituvchi — <b>1 ta fan</b>, Abituriyent — <b>beshtagacha fan tanlashingiz mumkin</b>. Admin uchun barcha fanlar va bo‘limlar doim ochiq.
+            O‘qituvchi — <b>1 ta fan</b>, Abituriyent — <b>beshtagacha fan tanlashingiz mumkin</b>.
           </div>
           <div class="role-pills">
             <button type="button" class="role-choice-btn" id="btnRoleTeacher" onclick="setUserRole('teacher')">👨‍🏫 O‘qituvchi (1 fan)</button>
@@ -575,13 +583,13 @@
   </nav>
 
   <!-- TARIX -> QO'LLANMALAR -> 6-SINF PAPKASI -->
-  <script src="tarix/qollanmalar/6_sinf.js"></script>
-  <script src="tarix/qollanmalar/7_uzb.js"></script>
-  <script src="tarix/qollanmalar/7_jahon.js"></script>
-  <script src="tarix/qollanmalar/8_uzb.js"></script>
-  <script src="tarix/qollanmalar/8_jahon.js"></script>
-  <script src="tarix/qollanmalar/9_uzb.js"></script>
-  <script src="tarix/qollanmalar/9_jahon.js"></script>
+  <script src="tarix/qollanmalar/6_sinf.js?v=6"></script>
+  <script src="tarix/qollanmalar/7_uzb.js?v=6"></script>
+  <script src="tarix/qollanmalar/7_jahon.js?v=6"></script>
+  <script src="tarix/qollanmalar/8_uzb.js?v=6"></script>
+  <script src="tarix/qollanmalar/8_jahon.js?v=6"></script>
+  <script src="tarix/qollanmalar/9_uzb.js?v=6"></script>
+  <script src="tarix/qollanmalar/9_jahon.js?v=6"></script>
   <!-- TARIX -> SAVOL-JAVOBLAR -> 6-SINF PAPKASI -->
   <script src="tarix/savol_javoblar/6_sinf.js"></script>
   <!-- TARIX -> TESTLAR -> 6-SINF PAPKASI -->
@@ -635,8 +643,8 @@
 
     var urlParams = getParamsMap();
 
-    var userFirstName = "Ulug‘bek";
-    var userTgId = "856553192";
+    var userFirstName = "Foydalanuvchi";
+    var userTgId = "guest";
     if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
       userFirstName = tg.initDataUnsafe.user.first_name || "Foydalanuvchi";
       userTgId = String(tg.initDataUnsafe.user.id || "856553192");
