@@ -715,14 +715,18 @@
   <script src="tarix/qollanmalar/11_jahon.js?v=10"></script>
   <!-- TARIX -> SAVOL-JAVOBLAR -> 6-SINF PAPKASI -->
   <script src="tarix/savol_javoblar/6_sinf.js"></script>
-  <!-- TARIX -> TESTLAR -> 6-9-SINF PAPKALARI -->
-  <script src="tarix/testlar/6_sinf.js?v=12"></script>
-  <script src="tarix/testlar/7_uzb.js?v=12"></script>
-  <script src="tarix/testlar/7_jahon.js?v=12"></script>
-  <script src="tarix/testlar/8_uzb.js?v=12"></script>
-  <script src="tarix/testlar/8_jahon.js?v=12"></script>
-  <script src="tarix/testlar/9_uzb.js?v=12"></script>
-  <script src="tarix/testlar/9_jahon.js?v=12"></script>
+  <!-- TARIX -> TESTLAR -> 6-11-SINF PAPKALARI -->
+  <script src="tarix/testlar/6_sinf.js?v=13"></script>
+  <script src="tarix/testlar/7_uzb.js?v=13"></script>
+  <script src="tarix/testlar/7_jahon.js?v=13"></script>
+  <script src="tarix/testlar/8_uzb.js?v=13"></script>
+  <script src="tarix/testlar/8_jahon.js?v=13"></script>
+  <script src="tarix/testlar/9_uzb.js?v=13"></script>
+  <script src="tarix/testlar/9_jahon.js?v=13"></script>
+  <script src="tarix/testlar/10_uzb.js?v=13"></script>
+  <script src="tarix/testlar/10_jahon.js?v=13"></script>
+  <script src="tarix/testlar/11_uzb.js?v=13"></script>
+  <script src="tarix/testlar/11_jahon.js?v=13"></script>
 
   <script>
     var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -1691,7 +1695,7 @@
         {
           icon: "📝",
           title: "3. Mavzulashtirilgan testlar",
-          sub: isTarix ? "11 ta sinf papkasi • 6–9-sinflar (8801 ta test) tayyor" : "Sinflar bo'yicha • Tez orada yuklanadi",
+          sub: isTarix ? "11 ta sinf papkasi • 6–11-sinflar (13404 ta test) toʻliq tayyor" : "Sinflar bo'yicha • Tez orada yuklanadi",
           ready: isTarix,
           action: isTarix ? "openTestGrades()" : "openComingSoon('" + found.shortName + " — 3. Mavzulashtirilgan testlar')"
         },
@@ -1938,10 +1942,10 @@
       { key: "8_jahon", icon: "📝", title: "8-sinf. Jahon tarixi", sub: "26 ta mavzu • 1206 ta test • 1-mavzu bepul", active: true },
       { key: "9_uzb", icon: "📝", title: "9-sinf. Oʻzbekiston tarixi", sub: "36 ta mavzu • 1315 ta test • 1-mavzu bepul", active: true },
       { key: "9_jahon", icon: "📝", title: "9-sinf. Jahon tarixi", sub: "32 ta mavzu • 1316 ta test • 1-mavzu bepul", active: true },
-      { key: "10_uzb", icon: "📁", title: "10-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
-      { key: "10_jahon", icon: "📁", title: "10-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
-      { key: "11_uzb", icon: "📁", title: "11-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
-      { key: "11_jahon", icon: "📁", title: "11-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false }
+      { key: "10_uzb", icon: "📝", title: "10-sinf. Oʻzbekiston tarixi", sub: "31 ta mavzu • 1238 ta test • 1-mavzu bepul", active: true },
+      { key: "10_jahon", icon: "📝", title: "10-sinf. Jahon tarixi", sub: "32 ta mavzu • 1253 ta test • 1-mavzu bepul", active: true },
+      { key: "11_uzb", icon: "📝", title: "11-sinf. Oʻzbekiston tarixi", sub: "23 ta mavzu • 1154 ta test • 1-mavzu bepul", active: true },
+      { key: "11_jahon", icon: "📝", title: "11-sinf. Jahon tarixi", sub: "29 ta mavzu • 958 ta test • 1-mavzu bepul", active: true }
     ];
 
     function openTestGrades() {
