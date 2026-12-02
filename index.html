@@ -352,6 +352,80 @@
     }
 
 
+
+    /* Milliy sertifikat imtihon oynasi */
+    .ms-header-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #182d49; color: #ffffff; border-radius: 14px; padding: 10px 14px; margin-bottom: 12px;
+    }
+    .ms-timer {
+      font-size: 16px; font-weight: 800; color: #fce8c5; letter-spacing: 0.5px;
+      background: rgba(255,255,255,0.12); padding: 5px 11px; border-radius: 10px;
+    }
+    .ms-timer.warn { background: #991b1b; color: #ffffff; }
+    .ms-nav-grid {
+      display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; margin-bottom: 14px;
+    }
+    .ms-nav-dot {
+      border: 1.5px solid #d6c8b6; background: #f8f5f0; color: #182d49;
+      border-radius: 8px; padding: 6px 0; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .ms-nav-dot.current { border-color: #182d49; background: #182d49; color: #ffffff; }
+    .ms-nav-dot.answered { background: #e7f7ed; border-color: #16a34a; color: #14532d; }
+    .ms-nav-dot.answered.current { background: #166534; border-color: #14532d; color: #ffffff; }
+    .ms-match-bank {
+      background: #fef9e7; border: 1.5px solid #f3d58d; border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.5; color: #1e2633;
+    }
+    .ms-match-bank div { margin-bottom: 4px; }
+    .ms-match-btns {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 8px;
+    }
+    .ms-letter-btn {
+      padding: 10px 0; border-radius: 10px; border: 1.5px solid #d6c8b6;
+      background: #f8f5f0; color: #182d49; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .ms-letter-btn.selected { background: #182d49; color: #ffffff; border-color: #182d49; }
+    .ms-open-context {
+      background: #eff6ff; border: 1px solid #93c5fd; border-radius: 12px;
+      padding: 11px 13px; font-size: 14px; color: #1e2633; margin-bottom: 12px; line-height: 1.5;
+    }
+    .ms-open-part {
+      background: #f8f5f0; border: 1px solid #e5dcd0; border-radius: 12px;
+      padding: 11px 12px; margin-bottom: 10px;
+    }
+    .ms-open-part label {
+      display: block; font-size: 14.5px; font-weight: 700; color: #182d49; margin-bottom: 7px; line-height: 1.45;
+    }
+    .ms-open-input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      font-size: 14.5px; background: #ffffff; color: #111827;
+    }
+    .ms-open-input:focus { outline: none; border-color: #182d49; }
+    .ms-pager {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;
+    }
+    .ms-pager-btn {
+      padding: 11px; border-radius: 12px; border: 1.5px solid #182d49;
+      background: #ffffff; color: #182d49; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .ms-pager-btn.primary { background: #182d49; color: #ffffff; }
+    .ms-review-card {
+      background: #ffffff; border: 1.5px solid #e5dcd0; border-radius: 14px;
+      padding: 13px; margin-bottom: 10px;
+    }
+    .ms-review-card.ok { border-left: 5px solid #16a34a; }
+    .ms-review-card.bad { border-left: 5px solid #dc2626; }
+    .ms-review-card.partial { border-left: 5px solid #d97706; }
+    .ms-filter-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0;
+    }
+    .ms-filter-btn {
+      padding: 8px 6px; border-radius: 10px; border: 1.5px solid #d6c8b6;
+      background: #f3eee6; color: #182d49; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .ms-filter-btn.active { background: #182d49; color: #ffffff; border-color: #182d49; }
+
     .page, .subpage { display: none; }
     .page.active, .subpage.active { display: block; }
     .bottom-nav {
@@ -552,6 +626,42 @@
         <div id="quizResult" style="display:none;"></div>
       </div>
 
+
+      <!-- 2.5d Milliy sertifikat -> Variantlar ro'yxati -->
+      <div class="box subpage" id="sub-ms-variants">
+        <button class="back-btn" type="button" onclick="openSub('sub-subject-menu', currentSubjectShort)">⬅️ Bo'limlarga qaytish</button>
+        <div class="box-title" id="msVariantsTitle">4. Milliy sertifikat namunasidagi testlar</div>
+        <div class="info-box">
+          <h4>⏱️ Imtihon tartibi</h4>
+          <p>Har bir variant BMBA rasmiy standarti asosida <b>45 ta topshiriqdan</b> (1–32 yopiq test, 33–35 moslashtirish, 36–45 yozma ochiq test) iborat. Vaqt chegarasi: <b>90 daqiqa</b>. Yakunda barcha 45 savolning to‘g‘ri/xato tahlili va izohi ko‘rsatiladi.</p>
+        </div>
+        <div class="list" id="msVariantsList"></div>
+      </div>
+
+      <!-- 2.5e Milliy sertifikat -> Imtihon oynasi -->
+      <div class="box subpage" id="sub-ms-exam">
+        <div class="quiz-top-bar">
+          <button class="back-btn" type="button" onclick="exitMsExam()">⬅️ Variantlarga qaytish</button>
+          <button class="finish-btn" id="msFinishBtn" type="button" onclick="finishMsExam(false)">🏁 Yakunlash</button>
+        </div>
+        <div class="ms-header-bar" id="msHeaderBar">
+          <div>
+            <div style="font-size:14px; font-weight:800;" id="msExamTitle">1-variant</div>
+            <div style="font-size:12px; color:#cbd5e1;" id="msProgressLabel">Javob berildi: 0 / 45</div>
+          </div>
+          <div class="ms-timer" id="msTimerDisplay">90:00</div>
+        </div>
+        <div id="msExamBody">
+          <div class="ms-nav-grid" id="msNavGrid"></div>
+          <div id="msQuestionArea"></div>
+          <div class="ms-pager">
+            <button class="ms-pager-btn" id="msPrevBtn" type="button" onclick="msMove(-1)">← Oldingi</button>
+            <button class="ms-pager-btn primary" id="msNextBtn" type="button" onclick="msMove(1)">Keyingi →</button>
+          </div>
+        </div>
+        <div id="msResultArea" style="display:none;"></div>
+      </div>
+
       <!-- 2.6 VIP qulf oynasi -->
       <div class="box subpage" id="sub-section-box">
         <button class="back-btn" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">⬅️ Mavzularga qaytish</button>
@@ -737,6 +847,8 @@
   <script src="tarix/testlar/10_jahon.js?v=13"></script>
   <script src="tarix/testlar/11_uzb.js?v=13"></script>
   <script src="tarix/testlar/11_jahon.js?v=13"></script>
+  <!-- TARIX -> MILLIY SERTIFIKAT NAMUNASIDAGI TESTLAR -->
+  <script src="tarix/milliy_sertifikat/variant_1.js?v=1"></script>
 
   <script>
     var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -1755,9 +1867,9 @@
         {
           icon: "✅",
           title: "4. Milliy sertifikat namunasidagi testlar",
-          sub: "Tez orada yuklanadi",
-          ready: false,
-          action: "openComingSoon('" + found.shortName + " — 4. Milliy sertifikat namunasidagi testlar')"
+          sub: "45 talik diagnostik imtihon • 90 daqiqa • 1-variant bepul",
+          ready: true,
+          action: "openMsVariants()"
         },
         {
           icon: "🏅",
@@ -2213,6 +2325,384 @@
       } else {
         showQuizResult(false);
       }
+    }
+
+
+    /* MILLIY SERTIFIKAT NAMUNASIDAGI TESTLAR (45 TA SAVOL, 90 DAQIQA, TAHLIL + IZOH) */
+    var MS_VARIANTS = window.TARIX_MILLIY_SERTIFIKAT || {};
+    var msVariantsConfig = [
+      { key: "v1", icon: "✅", title: "1-variant. Milliy sertifikat namunasidagi test", sub: "45 ta topshiriq • 90 daqiqa • Bepul namuna", free: true }
+    ];
+    var msState = {
+      key: null,
+      data: null,
+      idx: 0,
+      answers: {},
+      timerId: null,
+      remainingSec: 5400,
+      startedSec: 5400,
+      finished: false,
+      reviewFilter: "all",
+      lastResults: null
+    };
+
+    function openMsVariants() {
+      document.getElementById("msVariantsTitle").textContent = currentSubjectShort + " — 4. Milliy sertifikat namunasidagi testlar";
+      var html = "";
+      msVariantsConfig.forEach(function(v) {
+        var exists = Boolean(MS_VARIANTS[v.key]);
+        if (!exists) return;
+        var canOpen = v.free || hasSubjectVip(currentSubjectId);
+        if (canOpen) {
+          var badge = v.free ? "Bepul" : (isAdmin ? "👑 Admin" : "💎 VIP");
+          html += '<div class="row-card featured" onclick="startMsExam('' + v.key + '')">' +
+            '<div class="row-left"><div class="icon-sq">' + v.icon + '</div><div><div class="row-title">' + v.title + '</div><div class="row-sub">' + v.sub + '</div></div></div>' +
+            '<span class="pill pill-free">' + badge + '</span></div>';
+        } else {
+          var safeTitle = v.title.replace(/'/g, "\\'");
+          html += '<div class="row-card locked" onclick="openVipLock('' + safeTitle + '')">' +
+            '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + v.title + '</div><div class="row-sub">' + v.sub + '</div></div></div>' +
+            '<span class="pill pill-vip">🔒 VIP</span></div>';
+        }
+      });
+      document.getElementById("msVariantsList").innerHTML = html;
+      openSub("sub-ms-variants", "Milliy sertifikat");
+    }
+
+    function stopMsTimer() {
+      if (msState.timerId) {
+        clearInterval(msState.timerId);
+        msState.timerId = null;
+      }
+    }
+
+    function formatMsTime(sec) {
+      var s = Math.max(0, sec);
+      var m = Math.floor(s / 60);
+      var r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+
+    function updateMsTimerUI() {
+      var el = document.getElementById("msTimerDisplay");
+      if (!el) return;
+      el.textContent = formatMsTime(msState.remainingSec);
+      if (msState.remainingSec <= 300) el.classList.add("warn");
+      else el.classList.remove("warn");
+    }
+
+    function startMsExam(vKey) {
+      var vData = MS_VARIANTS[vKey];
+      if (!vData) {
+        alert("Variant fayli topilmadi.");
+        return;
+      }
+      stopMsTimer();
+      var totalSec = (vData.durationMinutes || 90) * 60;
+      msState = {
+        key: vKey,
+        data: vData,
+        idx: 0,
+        answers: {},
+        timerId: null,
+        remainingSec: totalSec,
+        startedSec: totalSec,
+        finished: false,
+        reviewFilter: "all",
+        lastResults: null
+      };
+      document.getElementById("msExamTitle").textContent = vData.title;
+      document.getElementById("msExamBody").style.display = "block";
+      document.getElementById("msHeaderBar").style.display = "flex";
+      document.getElementById("msFinishBtn").style.display = "inline-flex";
+      document.getElementById("msResultArea").style.display = "none";
+      updateMsTimerUI();
+      renderMsQuestion();
+      openSub("sub-ms-exam", "Imtihon (90 daq)");
+
+      msState.timerId = setInterval(function() {
+        msState.remainingSec -= 1;
+        updateMsTimerUI();
+        if (msState.remainingSec <= 0) {
+          stopMsTimer();
+          finishMsExam(true);
+        }
+      }, 1000);
+    }
+
+    function exitMsExam() {
+      if (!msState.finished && msState.timerId) {
+        if (!confirm("Imtihondan chiqmoqchimisiz? Hozirgi javoblaringiz saqlanmaydi.")) return;
+      }
+      stopMsTimer();
+      openSub("sub-ms-variants", "Milliy sertifikat");
+    }
+
+    function isMsQuestionAnswered(q) {
+      var ans = msState.answers[q.num];
+      if (q.type === "open") {
+        if (!ans) return false;
+        return Boolean((ans.a && ans.a.trim()) || (ans.b && ans.b.trim()));
+      }
+      return ans !== undefined && ans !== null;
+    }
+
+    function updateMsNav() {
+      var qs = msState.data.questions;
+      var answeredCnt = 0;
+      var html = "";
+      qs.forEach(function(q, i) {
+        var isAns = isMsQuestionAnswered(q);
+        if (isAns) answeredCnt += 1;
+        var cls = "ms-nav-dot" + (i === msState.idx ? " current" : "") + (isAns ? " answered" : "");
+        html += '<button type="button" class="' + cls + '" onclick="msJump(' + i + ')">' + q.num + '</button>';
+      });
+      document.getElementById("msNavGrid").innerHTML = html;
+      document.getElementById("msProgressLabel").textContent = "Javob berildi: " + answeredCnt + " / " + qs.length;
+    }
+
+    function msJump(i) {
+      msState.idx = i;
+      renderMsQuestion();
+      window.scrollTo(0, 0);
+    }
+
+    function msMove(delta) {
+      var next = msState.idx + delta;
+      if (next >= 0 && next < msState.data.questions.length) {
+        msState.idx = next;
+        renderMsQuestion();
+        window.scrollTo(0, 0);
+      } else if (next >= msState.data.questions.length) {
+        finishMsExam(false);
+      }
+    }
+
+    function getSharedMatchBank(qNum) {
+      var qs = msState.data.questions;
+      for (var i = 0; i < qs.length; i++) {
+        if (qs[i].type === "match" && qs[i].sharedOptions) {
+          return { intro: qs[i].groupIntro || "", options: qs[i].sharedOptions };
+        }
+      }
+      return { intro: "", options: [] };
+    }
+
+    function renderMsQuestion() {
+      var q = msState.data.questions[msState.idx];
+      updateMsNav();
+
+      var area = document.getElementById("msQuestionArea");
+      var letters = ["A", "B", "C", "D", "E", "F"];
+      var html = "";
+
+      if (q.type === "mcq") {
+        html += '<div class="quiz-question" style="font-weight:600;"><span style="color:#182d49;font-weight:800;">' + q.num + '-savol.</span> ' + q.q + '</div>';
+        html += '<div class="quiz-opts">';
+        var cur = msState.answers[q.num];
+        q.o.forEach(function(opt, i) {
+          var selStyle = (cur === i) ? ' style="background:#182d49;color:#ffffff;border-color:#182d49;font-weight:700;"' : '';
+          html += '<button class="quiz-opt" type="button"' + selStyle + ' onclick="msSelectOption(' + q.num + ',' + i + ')"><b>' + letters[i] + ')</b> ' + opt + '</button>';
+        });
+        html += '</div>';
+      } else if (q.type === "match") {
+        var bank = getSharedMatchBank(q.num);
+        html += '<div class="ms-match-bank">';
+        if (bank.intro) html += '<div style="margin-bottom:6px;">' + bank.intro + '</div>';
+        bank.options.forEach(function(opt) {
+          html += '<div>' + opt + '</div>';
+        });
+        html += '</div>';
+        html += '<div class="quiz-question"><span style="color:#182d49;font-weight:800;">' + q.num + '-savol.</span> ' + q.q + '</div>';
+        var curM = msState.answers[q.num];
+        html += '<div class="ms-match-btns">';
+        for (var m = 0; m < 6; m++) {
+          var clsM = "ms-letter-btn" + (curM === m ? " selected" : "");
+          html += '<button type="button" class="' + clsM + '" onclick="msSelectOption(' + q.num + ',' + m + ')">' + letters[m] + '</button>';
+        }
+        html += '</div>';
+      } else if (q.type === "open") {
+        var curO = msState.answers[q.num] || { a: "", b: "" };
+        html += '<div style="font-size:15px;font-weight:800;color:#182d49;margin-bottom:8px;">' + q.num + '-savol (Yozma ochiq topshiriq)</div>';
+        if (q.context) {
+          html += '<div class="ms-open-context">' + q.context + '</div>';
+        }
+        q.parts.forEach(function(p) {
+          var val = (curO[p.label] || "").replace(/"/g, "&quot;");
+          html += '<div class="ms-open-part">' +
+            '<label for="ms_in_' + q.num + '_' + p.label + '">' + p.label + ') ' + p.q + '</label>' +
+            '<input id="ms_in_' + q.num + '_' + p.label + '" class="ms-open-input" type="text" placeholder="Javobingizni yozing..." value="' + val + '" oninput="msInputOpen(' + q.num + ','' + p.label + '', this.value)" />' +
+            '</div>';
+        });
+      }
+
+      area.innerHTML = html;
+      document.getElementById("msPrevBtn").disabled = (msState.idx === 0);
+      document.getElementById("msNextBtn").textContent = (msState.idx === msState.data.questions.length - 1) ? "Yakunlash 🏁" : "Keyingi →";
+    }
+
+    function msSelectOption(qNum, optIdx) {
+      msState.answers[qNum] = optIdx;
+      renderMsQuestion();
+    }
+
+    function msInputOpen(qNum, partLabel, val) {
+      if (!msState.answers[qNum]) msState.answers[qNum] = { a: "", b: "" };
+      msState.answers[qNum][partLabel] = val;
+      updateMsNav();
+    }
+
+    function normalizeMsText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[‘’ʻ`´ʼ']/g, "'")
+        .replace(/[–—-]/g, " ")
+        .replace(/[.,;:!?«»"()]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function checkOpenPartAnswer(userVal, validList) {
+      var u = normalizeMsText(userVal);
+      if (!u) return false;
+      for (var i = 0; i < validList.length; i++) {
+        if (normalizeMsText(validList[i]) === u) return true;
+      }
+      return false;
+    }
+
+    function finishMsExam(autoTimeout) {
+      if (!autoTimeout) {
+        var qsAll = msState.data.questions;
+        var unanswered = 0;
+        qsAll.forEach(function(q) { if (!isMsQuestionAnswered(q)) unanswered += 1; });
+        var msg = unanswered > 0
+          ? ("Hali " + unanswered + " ta savolga javob berilmagan. Imtihonni yakunlab tekshirasizmi?")
+          : "Imtihonni yakunlab natijalar va tahlilni ko‘rasizmi?";
+        if (!confirm(msg)) return;
+      }
+      stopMsTimer();
+      msState.finished = true;
+
+      var qs = msState.data.questions;
+      var closedRight = 0;
+      var closedWrong = 0;
+      var openPartsRight = 0;
+      var openPartsWrong = 0;
+      var items = [];
+      var letters = ["A", "B", "C", "D", "E", "F"];
+
+      qs.forEach(function(q) {
+        if (q.type === "mcq" || q.type === "match") {
+          var uAns = msState.answers[q.num];
+          var isOk = (uAns === q.a);
+          if (isOk) closedRight += 1;
+          else closedWrong += 1;
+          items.push({
+            q: q,
+            status: isOk ? "ok" : "bad",
+            userDisplay: (uAns !== undefined && uAns !== null) ? letters[uAns] : "Belgilanmagan",
+            correctDisplay: letters[q.a]
+          });
+        } else {
+          var uObj = msState.answers[q.num] || { a: "", b: "" };
+          var partResults = q.parts.map(function(p) {
+            var ok = checkOpenPartAnswer(uObj[p.label], p.answers);
+            if (ok) openPartsRight += 1;
+            else openPartsWrong += 1;
+            return { label: p.label, q: p.q, user: uObj[p.label] || "", correct: p.display, ok: ok };
+          });
+          var okCnt = partResults.filter(function(x) { return x.ok; }).length;
+          var st = (okCnt === partResults.length) ? "ok" : (okCnt === 0 ? "bad" : "partial");
+          items.push({ q: q, status: st, parts: partResults });
+        }
+      });
+
+      var spentSec = msState.startedSec - msState.remainingSec;
+      var totalPoints = closedRight + openPartsRight;
+      var maxPoints = 35 + 20; // 35 yopiq + 20 ochiq kichik javob
+      var pct = Math.round((totalPoints / maxPoints) * 100);
+
+      msState.lastResults = {
+        closedRight: closedRight,
+        closedWrong: closedWrong,
+        openPartsRight: openPartsRight,
+        openPartsWrong: openPartsWrong,
+        totalPoints: totalPoints,
+        maxPoints: maxPoints,
+        pct: pct,
+        spentSec: spentSec,
+        autoTimeout: autoTimeout,
+        items: items
+      };
+
+      document.getElementById("msExamBody").style.display = "none";
+      document.getElementById("msHeaderBar").style.display = "none";
+      document.getElementById("msFinishBtn").style.display = "none";
+      document.getElementById("msResultArea").style.display = "block";
+      renderMsResults();
+      window.scrollTo(0, 0);
+    }
+
+    function setMsReviewFilter(f) {
+      msState.reviewFilter = f;
+      renderMsResults();
+    }
+
+    function renderMsResults() {
+      var res = msState.lastResults;
+      if (!res) return;
+      var html = '';
+      html += '<div class="info-box" style="background:#fcf3e3; border-color:#e9cf9d;">';
+      html += '<h4>' + (res.autoTimeout ? '⏰ Vaqt tugadi! Imtihon yakunlandi' : '🏁 Imtihon yakunlandi — Tahlil') + '</h4>';
+      html += '<p style="margin-top:6px;">Sarflangan vaqt: <b>' + formatMsTime(res.spentSec) + '</b> / 90:00</p>';
+      html += '</div>';
+
+      html += '<div class="stat-grid">' +
+        '<div class="stat-card"><div class="stat-label">Yopiq (1–35)</div><div class="stat-val" style="color:#166534;">' + res.closedRight + ' / 35</div></div>' +
+        '<div class="stat-card"><div class="stat-label">Yozma (36–45)</div><div class="stat-val" style="color:#1d4ed8;">' + res.openPartsRight + ' / 20</div></div>' +
+        '<div class="stat-card"><div class="stat-label">Jami aniqlik</div><div class="stat-val">' + res.pct + '%</div></div>' +
+        '</div>';
+
+      html += '<div class="info-box">' +
+        '<p>✅ Jami to‘g‘ri javoblar: <b style="color:#166534;">' + res.totalPoints + ' ta</b> (35 yopiq + 20 yozma banddan)<br>' +
+        '❌ Jami xato / belgilanmagan: <b style="color:#991b1b;">' + (res.maxPoints - res.totalPoints) + ' ta</b></p>' +
+        '<button class="banner-btn" style="margin-top:10px;" type="button" onclick="startMsExam('' + msState.key + '')">🔄 Qaytadan topshirish</button>' +
+        '</div>';
+
+      var f = msState.reviewFilter;
+      html += '<div class="ms-filter-row">' +
+        '<button type="button" class="ms-filter-btn' + (f === "all" ? " active" : "") + '" onclick="setMsReviewFilter('all')">Barchasi (45)</button>' +
+        '<button type="button" class="ms-filter-btn' + (f === "bad" ? " active" : "") + '" onclick="setMsReviewFilter('bad')">Xatolar</button>' +
+        '<button type="button" class="ms-filter-btn' + (f === "ok" ? " active" : "") + '" onclick="setMsReviewFilter('ok')">To‘g‘rilar</button>' +
+        '</div>';
+
+      res.items.forEach(function(it) {
+        if (f === "bad" && it.status === "ok") return;
+        if (f === "ok" && it.status !== "ok") return;
+        var q = it.q;
+        html += '<div class="ms-review-card ' + it.status + '">';
+        if (q.type === "mcq" || q.type === "match") {
+          var icon = it.status === "ok" ? "✅" : "❌";
+          html += '<div style="font-size:14.5px;font-weight:700;color:#182d49;margin-bottom:6px;">' + icon + ' ' + q.num + '-savol</div>';
+          html += '<div style="font-size:14px;color:#1e2633;margin-bottom:6px;">' + q.q + '</div>';
+          html += '<div style="font-size:13.5px;">Sizning javobingiz: <b>' + it.userDisplay + '</b> • To‘g‘ri javob: <b style="color:#166534;">' + it.correctDisplay + '</b></div>';
+        } else {
+          var iconO = it.status === "ok" ? "✅" : (it.status === "partial" ? "⚠️" : "❌");
+          html += '<div style="font-size:14.5px;font-weight:700;color:#182d49;margin-bottom:6px;">' + iconO + ' ' + q.num + '-savol (Yozma)</div>';
+          it.parts.forEach(function(pr) {
+            html += '<div style="font-size:13.5px;margin-bottom:5px;padding:6px 8px;border-radius:8px;background:' + (pr.ok ? '#eefaf2' : '#fef2f2') + ';">' +
+              '<b>' + pr.label + ')</b> ' + pr.q + '<br>' +
+              'Siz yozdingiz: <b>' + (pr.user ? pr.user : '—') + '</b> • To‘g‘ri javob: <b style="color:#166534;">' + pr.correct + '</b></div>';
+          });
+        }
+        if (q.e) {
+          html += '<div style="margin-top:7px;font-size:13.5px;background:#fef9e7;border:1px solid #f3d58d;border-radius:8px;padding:7px 9px;">💡 <b>Izoh:</b> ' + q.e + '</div>';
+        }
+        html += '</div>';
+      });
+
+      document.getElementById("msResultArea").innerHTML = html;
     }
 
     function openComingSoon(title) {
