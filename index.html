@@ -427,6 +427,55 @@
     }
     .ms-filter-btn.active { background: #182d49; color: #ffffff; border-color: #182d49; }
 
+
+    /* Bo'limbay tariflar vitrinasi va yuklash indikatori */
+    .tariff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 12px; }
+    .tariff-item {
+      background: #ffffff; border: 1.5px solid #e5dcd0; border-radius: 13px;
+      padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tariff-item.vip-best {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #c88a2e;
+    }
+    .tariff-price {
+      font-size: 13.5px; font-weight: 800; color: #182d49; white-space: nowrap;
+      background: #f3eee6; padding: 5px 10px; border-radius: 999px; flex-shrink: 0;
+    }
+    .tariff-item.vip-best .tariff-price { background: #182d49; color: #fce8c5; }
+    .loading-box {
+      text-align: center; padding: 26px 14px; font-size: 14.5px; font-weight: 700;
+      color: #182d49; background: #f8f5f0; border: 1.5px dashed #d6c8b6; border-radius: 14px;
+    }
+    .admin-filter-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px;
+    }
+    .admin-filter-tab {
+      padding: 8px 6px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      background: #ffffff; color: #475569; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .admin-filter-tab.active {
+      background: #182d49; color: #fce8c5; border-color: #182d49;
+    }
+    .admin-search-bar {
+      display: flex; gap: 6px; margin-bottom: 10px;
+    }
+    .admin-search-bar .admin-search-input { margin-bottom: 0; flex: 1; }
+    .admin-pkg-card {
+      border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px 11px;
+      margin-bottom: 7px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; cursor: pointer; background: #f8fafc;
+    }
+    .admin-pkg-card.active {
+      background: #dcfce7; border-color: #16a34a; color: #14532d;
+    }
+    .admin-pkg-card.vip-all {
+      border-width: 2px; border-color: #c88a2e; background: #fffbeb;
+    }
+    .admin-pkg-card.vip-all.active {
+      background: #182d49; border-color: #182d49; color: #fce8c5;
+    }
+
     .page, .subpage { display: none; }
     .page.active, .subpage.active { display: block; }
     .bottom-nav {
@@ -492,22 +541,14 @@
             <span class="pill pill-main">Boshlash</span>
           </div>
           <div class="row-card" onclick="openPage('profile')">
-            <div class="row-left"><div class="icon-sq">💎</div><div class="row-title">VIP obuna va barcha kurslar</div></div>
-            <span class="pill pill-vip">80 000 so'm</span>
-          </div>
-          <div class="row-card" onclick="openTelegramChannel('https://t.me/ulugbekabdulboqiyev')">
             <div class="row-left">
-              <div class="icon-sq">👨‍💻</div>
+              <div class="icon-sq">💎</div>
               <div>
-                <div class="row-title">Admin bilan bog'lanish</div>
-                <div class="row-sub">Taklif va xato-kamchiliklar bo'yicha murojaat</div>
+                <div class="row-title">Tariflar va To‘liq VIP obuna</div>
+                <div class="row-sub">Alohida paketlar 30 000 so‘mdan • To‘liq VIP — 80 000 so‘m</div>
               </div>
             </div>
-            <span class="pill pill-main">Yozish</span>
-          </div>
-          <div class="row-card" onclick="openTelegramChannel('https://t.me/mizontalim')">
-            <div class="row-left"><div class="icon-sq">📢</div><div class="row-title">Rasmiy Telegram kanalimiz</div></div>
-            <span class="pill pill-muted">Kirish</span>
+            <span class="pill pill-vip">Tariflar</span>
           </div>
         </div>
       </div>
@@ -673,12 +714,12 @@
 
       <!-- 2.6 VIP qulf oynasi -->
       <div class="box subpage" id="sub-section-box">
-        <button class="back-btn" type="button" onclick="openSub('sub-grade-topics', currentGradeTitle)">⬅️ Mavzularga qaytish</button>
-        <div class="box-title" id="secBoxTitle">🔒 VIP bo'lim</div>
+        <button class="back-btn" id="vipLockBackBtn" type="button" onclick="goBackFromVipLock()">⬅️ Orqaga qaytish</button>
+        <div class="box-title" id="secBoxTitle">🔒 Yopiq bo‘lim</div>
         <div class="info-box">
-          <h4>🔒 Ushbu mavzu VIP obunachilar uchun yopiq</h4>
-          <p>Faningizdagi barcha Qo'llanmalar, Savol-javoblar, Milliy sertifikat hamda Attestatsiya testlarini to'liq ochish uchun VIP obunani faollashtiring.</p>
-          <button class="banner-btn" style="margin-top:12px;" type="button" onclick="openPage('profile')">💎 VIP obunani faollashtirish</button>
+          <h4 id="vipLockHeadline">🔒 Ushbu mavzu obunachilar uchun ochiq</h4>
+          <p id="vipLockDesc">Kerakli bo‘lim paketini alohida yoki barcha bo‘limlarni jamlagan <b>To‘liq VIP (80 000 so‘m)</b> tarifini faollashtirib darhol foydalanishingiz mumkin.</p>
+          <button class="banner-btn" style="margin-top:12px;" type="button" onclick="openPage('profile')">💎 Tariflarni ko‘rish va ochish</button>
         </div>
       </div>
     </div>
@@ -726,9 +767,9 @@
     <!-- 4. PROFIL -->
     <div class="page" id="page-profile">
       <section class="banner-card gold-theme">
-        <h2 class="banner-title">Barcha imkoniyatlarni oching! 💎</h2>
+        <h2 class="banner-title">O‘zingizga mos tarifni tanlang! 💎</h2>
         <p class="banner-desc">
-          VIP obuna orqali faningizdagi barcha: Qo'llanmalar, Savol-javoblar, Milliy sertifikat hamda Attestatsiya testlariga cheksiz kirish huquqini oling.
+          Kerakli bo‘limni alohida paket sifatida yoki barcha bo‘limlarni 30 000 so‘m foyda bilan To‘liq VIP orqali 30 kunga oching.
         </p>
       </section>
 
@@ -737,67 +778,132 @@
 
         <div class="info-box"><h4>Foydalanuvchi</h4><p id="profName">Foydalanuvchi</p></div>
         <div class="info-box"><h4>Telegram ID raqamingiz</h4><p id="profOrderId">Aniqlanmoqda...</p></div>
-        <div class="info-box"><h4>Joriy tarif</h4><p id="profTariff" style="color:#8c5b14; font-weight:700;">Bepul (Sinov tarifi)</p></div>
+        <div class="info-box"><h4>Joriy obuna holati</h4><p id="profTariff" style="color:#8c5b14; font-weight:700;">Bepul (Sinov tarifi)</p></div>
 
         <div class="vip-box">
-          <h4 style="font-size:17px; font-weight:800; color:#182d49; margin-bottom:6px;">💳 VIP obunani faollashtirish</h4>
-          <p style="font-size:14px; color:#452a05;">
-            1 oylik to'liq kirish narxi: <b>80 000 so'm</b>.<br>
-            Quyidagi karta raqamiga to'lov qiling va chekni adminga yuboring:
+          <h4 style="font-size:17px; font-weight:800; color:#182d49; margin-bottom:4px;">💳 Tarix fani tariflari (30 kunlik)</h4>
+          <p style="font-size:13.5px; color:#576474;">Istalgan paketni alohida yoki hammasini bitta To‘liq VIPda olishingiz mumkin:</p>
+
+          <div class="tariff-list">
+            <div class="tariff-item">
+              <div>
+                <div style="font-size:14.5px; font-weight:800; color:#182d49;">📘 Qo‘llanmalar</div>
+                <div style="font-size:12px; color:#576474;">6–11-sinf barcha 329 ta mavzu bloki</div>
+              </div>
+              <span class="tariff-price">40 000 so‘m</span>
+            </div>
+            <div class="tariff-item">
+              <div>
+                <div style="font-size:14.5px; font-weight:800; color:#182d49;">📝 Savol-javob + Testlar</div>
+                <div style="font-size:12px; color:#576474;">12 867 ta savol-javob va 13 404 ta test</div>
+              </div>
+              <span class="tariff-price">30 000 so‘m</span>
+            </div>
+            <div class="tariff-item">
+              <div>
+                <div style="font-size:14.5px; font-weight:800; color:#182d49;">✅ Milliy sertifikat testlari</div>
+                <div style="font-size:12px; color:#576474;">45 talik diagnostik imtihonlar • 90 daqiqa</div>
+              </div>
+              <span class="tariff-price">40 000 so‘m</span>
+            </div>
+            <div class="tariff-item vip-best">
+              <div>
+                <div style="font-size:15px; font-weight:800; color:#182d49;">💎 TO‘LIQ VIP (Barcha 3 paket)</div>
+                <div style="font-size:12px; color:#8c5b14; font-weight:700;">110 000 so‘m o‘rniga — 30 000 so‘m tejaysiz!</div>
+              </div>
+              <span class="tariff-price">80 000 so‘m</span>
+            </div>
+          </div>
+
+          <p style="font-size:13.5px; color:#452a05;">
+            Tanlangan paket summasini quyidagi karta raqamiga o‘tkazing:
           </p>
           <div class="card-num-row">
             <span class="card-digits">9860 1001 2643 5138</span>
             <button class="copy-btn" type="button" onclick="copyCardNumber('9860100126435138', '9860 1001 2643 5138')">📋 Nusxalash</button>
           </div>
           <p style="font-size:13px; color:#576474;">
-            To'lovdan so'ng chek rasmini va ID raqamingizni adminga yuboring — VIP tarif 5 daqiqada yoqib beriladi:
+            To‘lovdan so‘ng chek rasmini, ID raqamingizni va qaysi paketni olganingizni adminga yuboring — 5 daqiqada ochib beriladi:
           </p>
           <a class="pay-send-btn" href="https://t.me/ulugbekabdulboqiyev" target="_blank">
-            📤 To'lov chekini adminga yuborish (@ulugbekabdulboqiyev)
+            📤 To‘lov chekini adminga yuborish (@ulugbekabdulboqiyev)
           </a>
         </div>
+
+        <div class="box-title" style="margin-top:16px; font-size:16.5px;">Aloqa va hamjamiyat</div>
+        <div class="list">
+          <div class="row-card" onclick="openTelegramChannel('https://t.me/ulugbekabdulboqiyev')">
+            <div class="row-left">
+              <div class="icon-sq">👨‍💻</div>
+              <div>
+                <div class="row-title">Admin bilan bog‘lanish</div>
+                <div class="row-sub">Taklif, savol va xato-kamchiliklar bo‘yicha murojaat</div>
+              </div>
+            </div>
+            <span class="pill pill-main">Yozish</span>
+          </div>
+          <div class="row-card" onclick="openTelegramChannel('https://t.me/mizontalim')">
+            <div class="row-left">
+              <div class="icon-sq">📢</div>
+              <div>
+                <div class="row-title">Rasmiy Telegram kanalimiz</div>
+                <div class="row-sub">Yangiliklar, foydali materiallar va e’lonlar</div>
+              </div>
+            </div>
+            <span class="pill pill-muted">Kirish</span>
+          </div>
+        </div>
+
         <div class="admin-panel-box" id="adminMembersPanel" style="display:none;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <div style="font-size:16px; font-weight:800; color:#182d49;">👑 A’zolar va VIP boshqaruvi</div>
-            <button type="button" class="copy-btn" onclick="syncWithSupabase(true)">🔄 Yangilash</button>
+            <div style="font-size:16px; font-weight:800; color:#182d49;">👑 A’zolar va obuna boshqaruvi</div>
+            <button type="button" class="copy-btn" onclick="refreshAdminPanel(true)">🔄 Yangilash</button>
           </div>
           <div class="admin-stats-row">
             <div class="admin-stat-chip">
-              <div class="admin-stat-num" id="admTotalCount">1</div>
+              <div class="admin-stat-num" id="admTotalCount">...</div>
               <div class="admin-stat-lbl">Jami ulanganlar</div>
             </div>
             <div class="admin-stat-chip">
-              <div class="admin-stat-num" id="admVipCount" style="color:#166534;">1</div>
-              <div class="admin-stat-lbl">VIP a’zolar</div>
+              <div class="admin-stat-num" id="admVipCount" style="color:#166534;">...</div>
+              <div class="admin-stat-lbl">Faol obunachilar</div>
             </div>
           </div>
-          <input type="text" class="admin-search-input" id="adminUserSearch" placeholder="🔍 Tartib ID (#2...) yoki ism/TG ID bo‘yicha qidirish..." oninput="renderAdminMembersList()" />
-          <div id="adminMembersList" style="max-height:360px; overflow-y:auto;"></div>
+          <div class="admin-filter-tabs">
+            <button type="button" class="admin-filter-tab active" id="admTabRecent" onclick="setAdminFilterMode('recent')">🕒 Oxirgi 30 a’zo</button>
+            <button type="button" class="admin-filter-tab" id="admTabVip" onclick="setAdminFilterMode('vip')">💎 Faol obunachilar</button>
+          </div>
+          <div class="admin-search-bar">
+            <input type="text" class="admin-search-input" id="adminUserSearch" placeholder="🔍 Ism, TG ID yoki #tartib raqam..." oninput="onAdminSearchInput()" />
+            <button type="button" class="copy-btn" onclick="fetchAdminMembersFromServer()">Qidirish</button>
+          </div>
+          <div id="adminMembersList" style="max-height:380px; overflow-y:auto;"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN VIP BOSHQARUV OYNASI -->
+  <!-- ADMIN VIP & PAKET BOSHQARUV OYNASI -->
   <div class="admin-modal-overlay" id="adminVipModal" onclick="if(event.target===this) closeAdminVipModal()">
     <div class="admin-modal-box">
       <div class="admin-modal-head">
         <div>
-          <div style="font-size:16px; font-weight:800; color:#182d49;" id="admModalTitle">VIP boshqarish</div>
-          <div style="font-size:12px; color:#576474;" id="admModalSub">Kerakli fanni tanlab VIP oching yoki o‘chiring</div>
+          <div style="font-size:16px; font-weight:800; color:#182d49;" id="admModalTitle">Obunani boshqarish</div>
+          <div style="font-size:12px; color:#576474;" id="admModalSub">Kerakli paket(lar)ni belgilab saqlang</div>
         </div>
         <button type="button" class="admin-modal-close" onclick="closeAdminVipModal()">✕</button>
       </div>
 
-      <div class="admin-modal-section-title">💎 Faol VIP fanlar</div>
-      <div class="admin-active-vip-list" id="admModalActiveList"></div>
+      <div class="admin-modal-section-title">📜 Tarix fani paketlari (30 kun)</div>
+      <div id="admModalTarixPackages"></div>
 
-      <div class="admin-modal-section-title">➕ Yangi fan qo‘shish</div>
-      <div class="admin-modal-grid" id="admModalSubjectsGrid"></div>
-
-      <div class="admin-modal-actions">
-        <button type="button" class="banner-btn" id="admModalAddBtn" style="margin-top:0; background:#166534;" onclick="addSelectedVipSubjects()">✅ Tanlangan fanlarni VIP ochish (30 kun)</button>
+      <div class="admin-modal-actions" style="margin-top:10px;">
+        <button type="button" class="banner-btn" id="admModalSaveBtn" style="margin-top:0; background:#166534;" onclick="saveAdminUserPackages()">✅ Saqlash va 30 kunga yoqish</button>
+        <button type="button" class="admin-vip-btn off" style="width:100%; padding:10px;" onclick="revokeAdminModalUser()">❌ Barcha obunalarni o‘chirish</button>
       </div>
+
+      <div class="admin-modal-section-title" style="margin-top:14px;">📚 Boshqa fanlar (kelajak uchun)</div>
+      <div class="admin-modal-grid" id="admModalSubjectsGrid"></div>
     </div>
   </div>
 
@@ -820,44 +926,7 @@
     </button>
   </nav>
 
-  <!-- TARIX -> QO'LLANMALAR -> 6-SINF PAPKASI -->
-  <script src="tarix/qollanmalar/6_sinf.js?v=10"></script>
-  <script src="tarix/qollanmalar/7_uzb.js?v=10"></script>
-  <script src="tarix/qollanmalar/7_jahon.js?v=10"></script>
-  <script src="tarix/qollanmalar/8_uzb.js?v=10"></script>
-  <script src="tarix/qollanmalar/8_jahon.js?v=10"></script>
-  <script src="tarix/qollanmalar/9_uzb.js?v=10"></script>
-  <script src="tarix/qollanmalar/9_jahon.js?v=10"></script>
-  <script src="tarix/qollanmalar/10_uzb.js?v=10"></script>
-  <script src="tarix/qollanmalar/10_jahon.js?v=10"></script>
-  <script src="tarix/qollanmalar/11_uzb.js?v=10"></script>
-  <script src="tarix/qollanmalar/11_jahon.js?v=10"></script>
-  <!-- TARIX -> SAVOL-JAVOBLAR -> 6-11-SINF PAPKALARI -->
-  <script src="tarix/savol_javoblar/6_sinf.js?v=15"></script>
-  <script src="tarix/savol_javoblar/7_uzb.js?v=15"></script>
-  <script src="tarix/savol_javoblar/7_jahon.js?v=15"></script>
-  <script src="tarix/savol_javoblar/8_uzb.js?v=15"></script>
-  <script src="tarix/savol_javoblar/8_jahon.js?v=15"></script>
-  <script src="tarix/savol_javoblar/9_uzb.js?v=15"></script>
-  <script src="tarix/savol_javoblar/9_jahon.js?v=15"></script>
-  <script src="tarix/savol_javoblar/10_uzb.js?v=15"></script>
-  <script src="tarix/savol_javoblar/10_jahon.js?v=15"></script>
-  <script src="tarix/savol_javoblar/11_uzb.js?v=15"></script>
-  <script src="tarix/savol_javoblar/11_jahon.js?v=15"></script>
-  <!-- TARIX -> TESTLAR -> 6-11-SINF PAPKALARI -->
-  <script src="tarix/testlar/6_sinf.js?v=13"></script>
-  <script src="tarix/testlar/7_uzb.js?v=13"></script>
-  <script src="tarix/testlar/7_jahon.js?v=13"></script>
-  <script src="tarix/testlar/8_uzb.js?v=13"></script>
-  <script src="tarix/testlar/8_jahon.js?v=13"></script>
-  <script src="tarix/testlar/9_uzb.js?v=13"></script>
-  <script src="tarix/testlar/9_jahon.js?v=13"></script>
-  <script src="tarix/testlar/10_uzb.js?v=13"></script>
-  <script src="tarix/testlar/10_jahon.js?v=13"></script>
-  <script src="tarix/testlar/11_uzb.js?v=13"></script>
-  <script src="tarix/testlar/11_jahon.js?v=13"></script>
-  <!-- TARIX -> MILLIY SERTIFIKAT NAMUNASIDAGI TESTLAR -->
-  <script src="tarix/milliy_sertifikat/qism_1/variant_1.js?v=4"></script>
+  <!-- Barcha 6-11-sinf qo'llanma, savol-javob, test va Milliy sertifikat fayllari endi kerak paytda (lazy loading) yuklanadi -->
 
   <script>
     var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -980,27 +1049,61 @@
       return new Date() > expDate;
     }
 
-    function hasSubjectVip(subjId) {
+    /* TARIX PAKETLARI (40k / 30k / 40k / To'liq VIP 80k) */
+    var TARIX_PACKAGES = [
+      { key: "qollanma", icon: "📘", title: "Qo‘llanmalar", price: "40 000 so‘m", sub: "6–11-sinf barcha 329 ta mavzu bloki" },
+      { key: "mashq", icon: "📝", title: "Savol-javob + Testlar", price: "30 000 so‘m", sub: "12 867 savol-javob va 13 404 ta test" },
+      { key: "milliy", icon: "✅", title: "Milliy sertifikat testlari", price: "40 000 so‘m", sub: "45 talik diagnostik imtihonlar (90 daq)" }
+    ];
+
+    function getUserVipTokens() {
+      var uObj = registry.users[userTgId];
+      if (uObj && isVipDateExpired(uObj.vipUntil)) return [];
+      if (Array.isArray(userVipSubjects) && userVipSubjects.length) return userVipSubjects;
+      if (uObj && Array.isArray(uObj.vipSubjects) && uObj.vipSubjects.length) return uObj.vipSubjects;
+      return [];
+    }
+
+    function hasPackageVip(subjId, pkgKey) {
       if (isAdmin) return true;
       var uObj = registry.users[userTgId];
       if (uObj && isVipDateExpired(uObj.vipUntil)) return false;
       var sid = String(subjId || currentSubjectId || "tarix");
-      if (userVipSubjects.indexOf(sid) !== -1) return true;
-      if (uObj && Array.isArray(uObj.vipSubjects) && uObj.vipSubjects.indexOf(sid) !== -1) return true;
+      var tokens = getUserVipTokens();
+      if (tokens.indexOf(sid) !== -1) return true;
+      if (pkgKey && tokens.indexOf(sid + ":" + pkgKey) !== -1) return true;
+      if (!pkgKey) {
+        if (tokens.some(function(t) { return t === sid || t.indexOf(sid + ":") === 0; })) return true;
+      }
       if (uObj && uObj.vip && (!uObj.vipSubjects || uObj.vipSubjects.length === 0)) return true;
       return false;
     }
 
+    function hasSubjectVip(subjId) {
+      return hasPackageVip(subjId, null);
+    }
+
     function getSubjectLabelById(sid) {
+      var raw = String(sid || "");
+      if (raw === "tarix:qollanma") return "Tarix: Qo‘llanmalar";
+      if (raw === "tarix:mashq") return "Tarix: Savol-javob + Testlar";
+      if (raw === "tarix:milliy") return "Tarix: Milliy sertifikat";
+      if (raw === "tarix:attestatsiya") return "Tarix: Attestatsiya";
       var mapNames = {
-        tarix: "Tarix", biologiya: "Biologiya", boshlangich: "Boshlang'ich ta'lim",
+        tarix: "Tarix (To‘liq VIP)", biologiya: "Biologiya", boshlangich: "Boshlang'ich ta'lim",
         huquq: "Davlat va huquq", fizika: "Fizika", geografiya: "Geografiya",
         informatika: "Informatika", ingliz: "Ingliz tili", iqtisod: "Iqtisodiyot",
         jismoniy: "Jismoniy tarbiya", kimyo: "Kimyo", matematika: "Matematika",
         musiqa: "Musiqa", onatili: "Ona tili va adabiyot", rustili: "Rus tili",
         tarbiya: "Tarbiya", tasviriy: "Tasviriy san'at", texnologiya: "Texnologiya"
       };
-      return mapNames[sid] || sid;
+      return mapNames[raw] || raw;
+    }
+
+    function formatVipTokensBadge(tokens, isAdmRow) {
+      if (isAdmRow) return "Barcha fanlar (Cheksiz)";
+      if (!Array.isArray(tokens) || tokens.length === 0) return "Yo‘q";
+      return tokens.map(getSubjectLabelById).join(", ");
     }
 
     function parseVipSubjectsFromRow(row) {
@@ -1023,11 +1126,11 @@
       return list;
     }
 
-    function sbHeaders() {
+    function sbHeaders(extraPrefer) {
       var h = {
         "apikey": SUPABASE_ANON_KEY,
         "Content-Type": "application/json",
-        "Prefer": "return=representation"
+        "Prefer": extraPrefer || "return=representation"
       };
       if (SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.indexOf("sb_publishable_") !== 0) {
         h["Authorization"] = "Bearer " + SUPABASE_ANON_KEY;
@@ -1035,69 +1138,28 @@
       return h;
     }
 
+    function parseTotalFromContentRange(resp) {
+      try {
+        var cr = resp.headers.get("content-range") || resp.headers.get("Content-Range") || "";
+        var parts = cr.split("/");
+        if (parts.length === 2 && parts[1] !== "*") {
+          var num = Number(parts[1]);
+          if (!isNaN(num)) return num;
+        }
+      } catch (e) {}
+      return null;
+    }
+
     function fetchContinuousRank(dbSeqId) {
       var fallback = Number(dbSeqId) || userSeqNumber || 1;
       if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !dbSeqId) return Promise.resolve(fallback);
-      var url = SUPABASE_URL + "/rest/v1/mizon_users?select=seq_id&seq_id=lte." + encodeURIComponent(String(dbSeqId));
-      return fetch(url, { headers: sbHeaders() })
-        .then(function(r) { return r.ok ? r.json() : null; })
-        .then(function(rows) {
-          return (Array.isArray(rows) && rows.length > 0) ? rows.length : fallback;
+      var url = SUPABASE_URL + "/rest/v1/mizon_users?select=seq_id&seq_id=lte." + encodeURIComponent(String(dbSeqId)) + "&limit=1";
+      return fetch(url, { headers: sbHeaders("count=exact") })
+        .then(function(r) {
+          var cnt = parseTotalFromContentRange(r);
+          return cnt !== null ? cnt : fallback;
         })
         .catch(function() { return fallback; });
-    }
-
-    function syncUserPrefToSupabase() {
-      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
-      if (String(userTgId).indexOf("guest_") === 0) return;
-      var chosenSubjs = Array.isArray(state.allowedSubjects) && state.allowedSubjects.length ? state.allowedSubjects : ["tarix"];
-      var payload = {
-        tg_id: String(userTgId),
-        first_name: String(userFirstName),
-        role: String(state.userRole || "abiturient"),
-        allowed_subjects: chosenSubjs
-      };
-      fetch(SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(String(userTgId)), {
-        method: "PATCH",
-        headers: sbHeaders(),
-        body: JSON.stringify({
-          first_name: payload.first_name,
-          role: payload.role,
-          allowed_subjects: payload.allowed_subjects
-        })
-      }).then(function(r) { return r.ok ? r.json() : []; })
-        .then(function(rows) {
-          if (Array.isArray(rows) && rows.length > 0) return rows;
-          return fetch(SUPABASE_URL + "/rest/v1/mizon_users", {
-            method: "POST",
-            headers: sbHeaders(),
-            body: JSON.stringify(payload)
-          }).then(function(r2) { return r2.ok ? r2.json() : null; });
-        })
-        .then(function(rows) {
-          if (rows && rows[0]) {
-            var row = rows[0];
-            var dbSid = Number(row.seq_id) || userSeqNumber;
-            return fetchContinuousRank(dbSid).then(function(rank) {
-              userSeqNumber = rank;
-              userVipSubjects = parseVipSubjectsFromRow(row);
-              isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(row.is_vip);
-              registry.users[userTgId] = {
-                seq: rank,
-                dbSeq: dbSid,
-                tg_id: String(row.tg_id),
-                name: row.first_name || userFirstName,
-                vip: Boolean(row.is_vip) || userVipSubjects.length > 0,
-                vipSubjects: userVipSubjects,
-                vipUntil: row.vip_until || "",
-                role: row.role || payload.role,
-                subjects: row.allowed_subjects || payload.allowed_subjects
-              };
-              saveRegistry(registry);
-              refreshUserUiState();
-            });
-          }
-        }).catch(function() {});
     }
 
     function syncWithSupabase(showToast) {
@@ -1113,12 +1175,7 @@
             return fetchContinuousRank(dbSid).then(function(rank) {
               userSeqNumber = rank;
               userVipSubjects = parseVipSubjectsFromRow(me);
-              isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(me.is_vip);
-              if (!isAdmin && Array.isArray(me.allowed_subjects) && me.allowed_subjects.length > 0) {
-                state.allowedSubjects = me.allowed_subjects.slice();
-                if (me.role) state.userRole = me.role;
-                saveStore(state);
-              }
+              isVipActive = isAdmin || (userVipSubjects.length > 0 && !isVipDateExpired(me.vip_until)) || (Boolean(me.is_vip) && !isVipDateExpired(me.vip_until));
               registry.users[userTgId] = {
                 seq: rank,
                 dbSeq: dbSid,
@@ -1127,19 +1184,17 @@
                 vip: Boolean(me.is_vip) || userVipSubjects.length > 0,
                 vipSubjects: userVipSubjects,
                 vipUntil: me.vip_until || "",
-                role: me.role || "abiturient",
                 subjects: me.allowed_subjects || ["tarix"]
               };
               saveRegistry(registry);
               refreshUserUiState();
-              if (typeof renderSubjectsCatalog === "function") renderSubjectsCatalog();
             });
           } else {
             var insPayload = {
               tg_id: String(userTgId),
               first_name: String(userFirstName),
-              role: String(state.userRole || "abiturient"),
-              allowed_subjects: Array.isArray(state.allowedSubjects) && state.allowedSubjects.length ? state.allowedSubjects : ["tarix"],
+              role: "abiturient",
+              allowed_subjects: ["tarix"],
               is_vip: isAdmin,
               vip_until: isAdmin ? "Cheksiz" : ""
             };
@@ -1164,12 +1219,10 @@
                       vip: Boolean(c.is_vip) || userVipSubjects.length > 0,
                       vipSubjects: userVipSubjects,
                       vipUntil: c.vip_until || "",
-                      role: c.role || "abiturient",
                       subjects: c.allowed_subjects || ["tarix"]
                     };
                     saveRegistry(registry);
                     refreshUserUiState();
-                    if (typeof renderSubjectsCatalog === "function") renderSubjectsCatalog();
                   });
                 }
               });
@@ -1177,296 +1230,140 @@
         })
         .then(function() {
           if (isAdmin) {
-            return loadAllMembersForAdmin(showToast);
+            return refreshAdminPanel(showToast);
           }
         }).catch(function(err) {
           if (showToast) alert("⚠️ Bazaga ulanishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
         });
     }
 
-    function loadAllMembersForAdmin(showToast) {
+    /* 5 000+ OBUNACHIGA MOS TEZKOR SERVER-SIDE ADMIN PANEL */
+    var adminFilterMode = "recent";
+    var adminServerRows = [];
+    var adminStats = { total: null, vip: null };
+    var adminSearchTimer = null;
+
+    function fetchAdminCounts() {
+      if (!isAdmin || !SUPABASE_URL || !SUPABASE_ANON_KEY) return Promise.resolve();
+      var pTotal = fetch(SUPABASE_URL + "/rest/v1/mizon_users?select=seq_id&limit=1", { headers: sbHeaders("count=exact") })
+        .then(function(r) {
+          var c = parseTotalFromContentRange(r);
+          if (c !== null) adminStats.total = c;
+        }).catch(function() {});
+      var pVip = fetch(SUPABASE_URL + "/rest/v1/mizon_users?select=seq_id&is_vip=eq.true&limit=1", { headers: sbHeaders("count=exact") })
+        .then(function(r) {
+          var c = parseTotalFromContentRange(r);
+          if (c !== null) adminStats.vip = c;
+        }).catch(function() {});
+      return Promise.all([pTotal, pVip]).then(function() {
+        var totEl = document.getElementById("admTotalCount");
+        var vipEl = document.getElementById("admVipCount");
+        if (totEl && adminStats.total !== null) totEl.textContent = String(adminStats.total);
+        if (vipEl && adminStats.vip !== null) vipEl.textContent = String(adminStats.vip);
+      });
+    }
+
+    function mapRowToMember(row) {
+      var vSubjs = parseVipSubjectsFromRow(row);
+      return {
+        seq: Number(row.seq_id) || 1,
+        dbSeq: Number(row.seq_id) || 1,
+        tg_id: String(row.tg_id),
+        name: row.first_name || "Foydalanuvchi",
+        vip: Boolean(row.is_vip) || vSubjs.length > 0,
+        vipSubjects: vSubjs,
+        vipUntil: row.vip_until || "",
+        subjects: row.allowed_subjects || ["tarix"]
+      };
+    }
+
+    function setAdminFilterMode(mode) {
+      adminFilterMode = mode;
+      var tRec = document.getElementById("admTabRecent");
+      var tVip = document.getElementById("admTabVip");
+      if (tRec) tRec.classList.toggle("active", mode === "recent");
+      if (tVip) tVip.classList.toggle("active", mode === "vip");
+      fetchAdminMembersFromServer(false);
+    }
+
+    function onAdminSearchInput() {
+      if (adminSearchTimer) clearTimeout(adminSearchTimer);
+      adminSearchTimer = setTimeout(function() {
+        fetchAdminMembersFromServer(false);
+      }, 350);
+    }
+
+    function refreshAdminPanel(showToast) {
       if (!isAdmin) return Promise.resolve();
-      var url = SUPABASE_URL + "/rest/v1/mizon_users?select=*&order=seq_id.asc";
+      return Promise.all([fetchAdminCounts(), fetchAdminMembersFromServer(showToast)]);
+    }
+
+    function fetchAdminMembersFromServer(showToast) {
+      if (!isAdmin) return Promise.resolve();
+      var cont = document.getElementById("adminMembersList");
+      if (cont && adminServerRows.length === 0) {
+        cont.innerHTML = '<div style="font-size:13px; color:#576474; padding:10px 0;">⏳ Bazadan yuklanmoqda...</div>';
+      }
+      var qInput = document.getElementById("adminUserSearch");
+      var rawQ = qInput ? qInput.value.trim() : "";
+      var url = "";
+
+      if (rawQ) {
+        var cleanQ = rawQ.replace(/^#/, "").trim();
+        if (/^\d+$/.test(cleanQ)) {
+          if (cleanQ.length <= 6) {
+            url = SUPABASE_URL + "/rest/v1/mizon_users?select=*&or=(seq_id.eq." + encodeURIComponent(cleanQ) + ",tg_id.ilike.*" + encodeURIComponent(cleanQ) + "*)&order=seq_id.desc&limit=30";
+          } else {
+            url = SUPABASE_URL + "/rest/v1/mizon_users?select=*&tg_id=ilike.*" + encodeURIComponent(cleanQ) + "*&order=seq_id.desc&limit=30";
+          }
+        } else {
+          url = SUPABASE_URL + "/rest/v1/mizon_users?select=*&or=(first_name.ilike.*" + encodeURIComponent(rawQ) + "*,tg_id.ilike.*" + encodeURIComponent(rawQ) + "*)&order=seq_id.desc&limit=30";
+        }
+      } else if (adminFilterMode === "vip") {
+        url = SUPABASE_URL + "/rest/v1/mizon_users?select=*&is_vip=eq.true&order=seq_id.desc&limit=50";
+      } else {
+        url = SUPABASE_URL + "/rest/v1/mizon_users?select=*&order=seq_id.desc&limit=30";
+      }
+
       return fetch(url, { headers: sbHeaders() })
         .then(function(r) {
-          if (!r.ok) {
-            return r.text().then(function(txt) {
-              throw new Error("HTTP " + r.status + " — " + (txt || "").slice(0, 140));
-            });
-          }
+          if (!r.ok) throw new Error("HTTP " + r.status);
           return r.json();
         })
         .then(function(rows) {
           if (!Array.isArray(rows)) return;
-          var newUsers = {};
-          rows.forEach(function(row, idx) {
-            var continuousSeq = idx + 1;
-            var dbSid = Number(row.seq_id) || continuousSeq;
-            var vSubjs = parseVipSubjectsFromRow(row);
-            newUsers[String(row.tg_id)] = {
-              seq: continuousSeq,
-              dbSeq: dbSid,
-              tg_id: String(row.tg_id),
-              name: row.first_name || "Foydalanuvchi",
-              vip: Boolean(row.is_vip) || vSubjs.length > 0,
-              vipSubjects: vSubjs,
-              vipUntil: row.vip_until || "",
-              role: row.role || "abiturient",
-              subjects: row.allowed_subjects || ["tarix"]
-            };
+          adminServerRows = rows.map(mapRowToMember);
+          adminServerRows.forEach(function(u) {
+            registry.users[u.tg_id] = u;
           });
-          if (newUsers[userTgId]) {
-            userSeqNumber = newUsers[userTgId].seq;
-          }
-          registry.lastSeq = rows.length || 1;
-          registry.users = newUsers;
           saveRegistry(registry);
-          refreshUserUiState();
-          if (showToast) alert("✅ Bazadagi a’zolar ro‘yxati yangilandi (" + rows.length + " ta).");
+          renderAdminMembersList();
+          if (showToast) {
+            var totalTxt = adminStats.total !== null ? (" (Jami: " + adminStats.total + " ta)") : "";
+            alert("✅ Admin ro‘yxati yangilandi" + totalTxt + ".");
+          }
         }).catch(function(err) {
-          if (showToast) alert("⚠️ A’zolarni yuklashda xato: " + (err && err.message ? err.message : "baza xatosi"));
+          if (showToast) alert("⚠️ A’zolarni yuklashda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
         });
     }
 
-    function grantSubjectVipToMember(targetTgId, chosenSubjId) {
-      if (!isAdmin) return;
-      var tid = String(targetTgId);
-      if (ADMIN_IDS.indexOf(tid) !== -1) return;
-      var sid = String(chosenSubjId || "geografiya");
-      var uObj = registry.users[tid] || { subjects: [sid], vipSubjects: [] };
-      var curVipSubjs = Array.isArray(uObj.vipSubjects) ? uObj.vipSubjects.slice() : [];
-      if (curVipSubjs.indexOf(sid) === -1) {
-        curVipSubjs.push(sid);
-      }
-      var curAllowed = Array.isArray(uObj.subjects) ? uObj.subjects.slice() : [];
-      if (curAllowed.indexOf(sid) === -1) {
-        curAllowed.push(sid);
-      }
-      var dExp = new Date();
-      dExp.setDate(dExp.getDate() + 30);
-      var dd = String(dExp.getDate()).padStart(2, "0");
-      var mm = String(dExp.getMonth() + 1).padStart(2, "0");
-      var yyyy = dExp.getFullYear();
-      var nextUntil = dd + "." + mm + "." + yyyy;
-      var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
-
-      var patchBody = {
-        is_vip: true,
-        vip_until: nextUntil,
-        allowed_subjects: curAllowed,
-        vip_subjects: curVipSubjs
-      };
-
-      fetch(url, {
-        method: "PATCH",
-        headers: sbHeaders(),
-        body: JSON.stringify(patchBody)
-      }).then(function(r) {
-        if (!r.ok) {
-          // Fallback if vip_subjects column wasn't added yet in SQL
-          return fetch(url, {
-            method: "PATCH",
-            headers: sbHeaders(),
-            body: JSON.stringify({ is_vip: true, vip_until: nextUntil, allowed_subjects: curAllowed })
-          });
-        }
-        return r;
-      }).then(function(r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      }).then(function() {
-        if (registry.users[tid]) {
-          registry.users[tid].vip = true;
-          registry.users[tid].vipSubjects = curVipSubjs;
-          registry.users[tid].subjects = curAllowed;
-          registry.users[tid].vipUntil = nextUntil;
-          saveRegistry(registry);
-        }
-        renderAdminMembersList();
-        alert("✅ #" + (uObj.seq || "") + " (" + (uObj.name || "Foydalanuvchi") + ") uchun '" + getSubjectLabelById(sid) + "' faniga VIP (" + nextUntil + " gacha) ochildi! Qolgan fanlar yopiq turadi.");
-      }).catch(function(err) {
-        alert("⚠️ VIP ochishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
-      });
-    }
-
-    function toggleSubjectVipForMember(targetTgId, subjId) {
-      if (!isAdmin) return;
-      var tid = String(targetTgId);
-      if (ADMIN_IDS.indexOf(tid) !== -1) return;
-      var sid = String(subjId || "tarix");
-      var uObj = registry.users[tid] || { subjects: [sid], vipSubjects: [] };
-      var curVipSubjs = Array.isArray(uObj.vipSubjects) ? uObj.vipSubjects.slice() : [];
-      var curAllowed = Array.isArray(uObj.subjects) ? uObj.subjects.slice() : [];
-      if (curAllowed.indexOf(sid) === -1) curAllowed.push(sid);
-
-      var idx = curVipSubjs.indexOf(sid);
-      var turningOn = (idx === -1);
-      if (turningOn) {
-        curVipSubjs.push(sid);
-      } else {
-        curVipSubjs.splice(idx, 1);
-      }
-
-      var hasAnyVip = curVipSubjs.length > 0;
-      var nextUntil = uObj.vipUntil || "";
-      if (turningOn || (hasAnyVip && !nextUntil)) {
-        var dExp = new Date();
-        dExp.setDate(dExp.getDate() + 30);
-        var dd = String(dExp.getDate()).padStart(2, "0");
-        var mm = String(dExp.getMonth() + 1).padStart(2, "0");
-        var yyyy = dExp.getFullYear();
-        nextUntil = dd + "." + mm + "." + yyyy;
-      }
-      if (!hasAnyVip) nextUntil = "";
-
-      var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
-      var patchBody = {
-        is_vip: hasAnyVip,
-        vip_until: nextUntil,
-        allowed_subjects: curAllowed,
-        vip_subjects: curVipSubjs
-      };
-
-      fetch(url, {
-        method: "PATCH",
-        headers: sbHeaders(),
-        body: JSON.stringify(patchBody)
-      }).then(function(r) {
-        if (!r.ok) {
-          return fetch(url, {
-            method: "PATCH",
-            headers: sbHeaders(),
-            body: JSON.stringify({ is_vip: hasAnyVip, vip_until: nextUntil, allowed_subjects: curAllowed })
-          });
-        }
-        return r;
-      }).then(function(r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      }).then(function() {
-        if (registry.users[tid]) {
-          registry.users[tid].vip = hasAnyVip;
-          registry.users[tid].vipSubjects = curVipSubjs;
-          registry.users[tid].subjects = curAllowed;
-          registry.users[tid].vipUntil = nextUntil;
-          saveRegistry(registry);
-        }
-        renderAdminMembersList();
-      }).catch(function(err) {
-        alert("⚠️ VIP holatini o‘zgartirishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
-      });
-    }
-
-    function grantAllSelectedVipToMember(targetTgId) {
-      if (!isAdmin) return;
-      var tid = String(targetTgId);
-      if (ADMIN_IDS.indexOf(tid) !== -1) return;
-      var uObj = registry.users[tid] || { subjects: ["tarix"], vipSubjects: [] };
-      var chosenList = (Array.isArray(uObj.subjects) && uObj.subjects.length) ? uObj.subjects.slice() : ["tarix"];
-      var curVipSubjs = Array.isArray(uObj.vipSubjects) ? uObj.vipSubjects.slice() : [];
-      chosenList.forEach(function(sid) {
-        if (curVipSubjs.indexOf(sid) === -1) curVipSubjs.push(sid);
-      });
-
-      var dExp = new Date();
-      dExp.setDate(dExp.getDate() + 30);
-      var dd = String(dExp.getDate()).padStart(2, "0");
-      var mm = String(dExp.getMonth() + 1).padStart(2, "0");
-      var yyyy = dExp.getFullYear();
-      var nextUntil = dd + "." + mm + "." + yyyy;
-      var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
-
-      var patchBody = {
-        is_vip: true,
-        vip_until: nextUntil,
-        allowed_subjects: chosenList,
-        vip_subjects: curVipSubjs
-      };
-
-      fetch(url, {
-        method: "PATCH",
-        headers: sbHeaders(),
-        body: JSON.stringify(patchBody)
-      }).then(function(r) {
-        if (!r.ok) {
-          return fetch(url, {
-            method: "PATCH",
-            headers: sbHeaders(),
-            body: JSON.stringify({ is_vip: true, vip_until: nextUntil, allowed_subjects: chosenList })
-          });
-        }
-        return r;
-      }).then(function(r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      }).then(function() {
-        if (registry.users[tid]) {
-          registry.users[tid].vip = true;
-          registry.users[tid].vipSubjects = curVipSubjs;
-          registry.users[tid].subjects = chosenList;
-          registry.users[tid].vipUntil = nextUntil;
-          saveRegistry(registry);
-        }
-        renderAdminMembersList();
-        var openedNames = chosenList.map(getSubjectLabelById).join(", ");
-        alert("✅ #" + (uObj.seq || "") + " (" + (uObj.name || "Foydalanuvchi") + ") uchun tanlangan barcha " + chosenList.length + " ta fan (" + openedNames + ") " + nextUntil + " gacha VIP ochildi!");
-      }).catch(function(err) {
-        alert("⚠️ VIP ochishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
-      });
-    }
-
-    function revokeAllMemberVip(targetTgId) {
-      if (!isAdmin) return;
-      var tid = String(targetTgId);
-      if (ADMIN_IDS.indexOf(tid) !== -1) return;
-      var uObj = registry.users[tid] || {};
-      var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
-      fetch(url, {
-        method: "PATCH",
-        headers: sbHeaders(),
-        body: JSON.stringify({ is_vip: false, vip_until: "", vip_subjects: [] })
-      }).then(function(r) {
-        if (!r.ok) {
-          return fetch(url, {
-            method: "PATCH",
-            headers: sbHeaders(),
-            body: JSON.stringify({ is_vip: false, vip_until: "" })
-          });
-        }
-        return r;
-      }).then(function(r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      }).then(function() {
-        if (registry.users[tid]) {
-          registry.users[tid].vip = false;
-          registry.users[tid].vipSubjects = [];
-          registry.users[tid].vipUntil = "";
-          saveRegistry(registry);
-        }
-        renderAdminMembersList();
-        alert("❌ #" + (uObj.seq || "") + " foydalanuvchining VIP obunasi o‘chirildi.");
-      }).catch(function(err) {
-        alert("⚠️ VIP o‘chirishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
-      });
-    }
-
+    /* ADMIN MODAL: 3 TA PAKET + TO'LIQ VIP BOSHQARUVI */
     var activeModalTgId = null;
-    var activeModalNewSelected = [];
+    var activeModalTokens = [];
 
     function openAdminVipModal(targetTgId) {
       if (!isAdmin) return;
       var tid = String(targetTgId);
-      var u = registry.users[tid];
+      var u = registry.users[tid] || adminServerRows.find(function(x) { return x.tg_id === tid; });
       if (!u) return;
       activeModalTgId = tid;
-      activeModalNewSelected = [];
+      activeModalTokens = Array.isArray(u.vipSubjects) ? u.vipSubjects.slice() : [];
 
       var titleEl = document.getElementById("admModalTitle");
       var subEl = document.getElementById("admModalSub");
       if (titleEl) titleEl.textContent = "#" + u.seq + " • " + (u.name || "Foydalanuvchi");
       if (subEl) {
-        var expTxt = u.vipUntil ? (" • Muddat: " + u.vipUntil + " gacha") : "";
+        var expTxt = u.vipUntil ? (" • Muddat: " + u.vipUntil + " gacha") : " • Bepul tarif";
         subEl.textContent = "ID: " + u.tg_id + expTxt;
       }
 
@@ -1479,97 +1376,111 @@
       var modal = document.getElementById("adminVipModal");
       if (modal) modal.classList.remove("open");
       activeModalTgId = null;
-      activeModalNewSelected = [];
+      activeModalTokens = [];
+    }
+
+    function toggleModalTarixFullVip() {
+      var hasFull = activeModalTokens.indexOf("tarix") !== -1;
+      activeModalTokens = activeModalTokens.filter(function(t) { return t !== "tarix" && t.indexOf("tarix:") !== 0; });
+      if (!hasFull) {
+        activeModalTokens.push("tarix");
+      }
+      renderAdminVipModalBody();
+    }
+
+    function toggleModalTarixPackage(pkgKey) {
+      var tok = "tarix:" + pkgKey;
+      if (activeModalTokens.indexOf("tarix") !== -1) {
+        // Split full VIP into individual packages, then turn off the clicked one
+        activeModalTokens = activeModalTokens.filter(function(t) { return t !== "tarix"; });
+        TARIX_PACKAGES.forEach(function(p) {
+          if (p.key !== pkgKey && activeModalTokens.indexOf("tarix:" + p.key) === -1) {
+            activeModalTokens.push("tarix:" + p.key);
+          }
+        });
+      } else {
+        var idx = activeModalTokens.indexOf(tok);
+        if (idx === -1) activeModalTokens.push(tok);
+        else activeModalTokens.splice(idx, 1);
+        // If all 3 packages are now selected, normalize to full "tarix" VIP
+        var allSelected = TARIX_PACKAGES.every(function(p) { return activeModalTokens.indexOf("tarix:" + p.key) !== -1; });
+        if (allSelected) {
+          activeModalTokens = activeModalTokens.filter(function(t) { return t.indexOf("tarix:") !== 0; });
+          activeModalTokens.push("tarix");
+        }
+      }
+      renderAdminVipModalBody();
+    }
+
+    function toggleModalOtherSubject(subjId) {
+      var idx = activeModalTokens.indexOf(subjId);
+      if (idx === -1) activeModalTokens.push(subjId);
+      else activeModalTokens.splice(idx, 1);
+      renderAdminVipModalBody();
     }
 
     function renderAdminVipModalBody() {
-      var activeWrap = document.getElementById("admModalActiveList");
+      var tarixWrap = document.getElementById("admModalTarixPackages");
       var grid = document.getElementById("admModalSubjectsGrid");
-      var addBtn = document.getElementById("admModalAddBtn");
-      if (!activeWrap || !grid || !activeModalTgId) return;
+      if (!tarixWrap || !grid || !activeModalTgId) return;
 
-      var u = registry.users[activeModalTgId] || {};
-      var userPicked = Array.isArray(u.subjects) ? u.subjects : [];
-      var curVip = Array.isArray(u.vipSubjects) ? u.vipSubjects : [];
+      var hasFullTarix = activeModalTokens.indexOf("tarix") !== -1;
+      var html = '<div class="admin-pkg-card vip-all' + (hasFullTarix ? ' active' : '') + '" onclick="toggleModalTarixFullVip()">' +
+        '<div><div style="font-size:14px; font-weight:800;">💎 TO‘LIQ VIP — Tarix (Barcha 3 paket)</div>' +
+        '<div style="font-size:11.5px; opacity:0.85;">80 000 so‘m • Qo‘llanma + Savol-javob/Test + Milliy sertifikat</div></div>' +
+        '<span style="font-size:16px;">' + (hasFullTarix ? '✅' : '➕') + '</span></div>';
 
-      // 1. Faol VIP fanlar (har birining yonida alohida "VIP ni o'chirish" tugmasi)
-      activeWrap.innerHTML = "";
-      if (curVip.length === 0) {
-        activeWrap.innerHTML = '<div style="font-size:12.5px; color:#64748b; padding:6px 2px;">Hozircha faol VIP fan yo‘q.</div>';
-      } else {
-        curVip.forEach(function(sid) {
-          var row = document.createElement("div");
-          row.className = "admin-active-vip-row";
-          row.innerHTML = '<span>✅ ' + getSubjectLabelById(sid) + '</span>';
-          var delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "admin-vip-btn off";
-          delBtn.textContent = "VIP ni o‘chirish";
-          delBtn.addEventListener("click", (function(subjId) {
-            return function() { removeSingleSubjectVip(subjId); };
-          })(sid));
-          row.appendChild(delBtn);
-          activeWrap.appendChild(row);
-        });
-      }
-
-      // 2. Yangi fan qo'shish (hali VIP bo'lmagan fanlar)
-      var all = (subjectsList || []).slice();
-      var remaining = all.filter(function(x) { return curVip.indexOf(x.id) === -1; });
-      var ordered = [];
-      userPicked.forEach(function(pid) {
-        var f = remaining.find(function(x) { return x.id === pid; });
-        if (f) ordered.push(f);
+      TARIX_PACKAGES.forEach(function(p) {
+        var isOn = hasFullTarix || activeModalTokens.indexOf("tarix:" + p.key) !== -1;
+        html += '<div class="admin-pkg-card' + (isOn ? ' active' : '') + '" onclick="toggleModalTarixPackage(\'' + p.key + '\')">' +
+          '<div><div style="font-size:13.5px; font-weight:800;">' + p.icon + ' ' + p.title + ' (' + p.price + ')</div>' +
+          '<div style="font-size:11.5px; opacity:0.8;">' + p.sub + '</div></div>' +
+          '<span style="font-size:15px;">' + (isOn ? '✅' : '➕') + '</span></div>';
       });
-      remaining.forEach(function(x) {
-        if (userPicked.indexOf(x.id) === -1) ordered.push(x);
-      });
+      tarixWrap.innerHTML = html;
 
       grid.innerHTML = "";
-      ordered.forEach(function(s) {
-        var isPickedByUser = userPicked.indexOf(s.id) !== -1;
-        var isSel = activeModalNewSelected.indexOf(s.id) !== -1;
+      (subjectsList || []).forEach(function(s) {
+        if (s.id === "tarix") return;
+        var isSel = activeModalTokens.indexOf(s.id) !== -1;
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "admin-modal-chip" + (isSel ? " selected" : "");
         btn.innerHTML = "<span>" + s.icon + " " + s.shortName + "</span><span>" + (isSel ? "✅" : "+") + "</span>";
         btn.addEventListener("click", (function(sid) {
-          return function() {
-            var idx = activeModalNewSelected.indexOf(sid);
-            if (idx === -1) activeModalNewSelected.push(sid);
-            else activeModalNewSelected.splice(idx, 1);
-            renderAdminVipModalBody();
-          };
+          return function() { toggleModalOtherSubject(sid); };
         })(s.id));
         grid.appendChild(btn);
       });
-
-      if (addBtn) {
-        addBtn.textContent = activeModalNewSelected.length > 0
-          ? ("✅ Tanlangan (" + activeModalNewSelected.length + " ta) fanni VIP ochish (30 kun)")
-          : "✅ Yangi fan tanlab VIP ochish (30 kun)";
-      }
     }
 
-    function removeSingleSubjectVip(subjId) {
+    function saveAdminUserPackages() {
       if (!isAdmin || !activeModalTgId) return;
       var tid = String(activeModalTgId);
-      var uObj = registry.users[tid];
-      if (!uObj) return;
+      var tokens = activeModalTokens.slice();
+      var hasAny = tokens.length > 0;
+      var nextUntil = "";
+      if (hasAny) {
+        var dExp = new Date();
+        dExp.setDate(dExp.getDate() + 30);
+        var dd = String(dExp.getDate()).padStart(2, "0");
+        var mm = String(dExp.getMonth() + 1).padStart(2, "0");
+        var yyyy = dExp.getFullYear();
+        nextUntil = dd + "." + mm + "." + yyyy;
+      }
+      var allowedBase = [];
+      tokens.forEach(function(t) {
+        var base = t.split(":")[0];
+        if (allowedBase.indexOf(base) === -1) allowedBase.push(base);
+      });
+      if (allowedBase.length === 0) allowedBase = ["tarix"];
 
-      var curVip = Array.isArray(uObj.vipSubjects) ? uObj.vipSubjects.slice() : [];
-      var idx = curVip.indexOf(subjId);
-      if (idx === -1) return;
-      curVip.splice(idx, 1);
-
-      var hasAnyVip = curVip.length > 0;
-      var nextUntil = hasAnyVip ? (uObj.vipUntil || "") : "";
       var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
-
       var patchBody = {
-        is_vip: hasAnyVip,
+        is_vip: hasAny,
         vip_until: nextUntil,
-        vip_subjects: curVip
+        allowed_subjects: allowedBase,
+        vip_subjects: tokens
       };
 
       fetch(url, {
@@ -1581,7 +1492,7 @@
           return fetch(url, {
             method: "PATCH",
             headers: sbHeaders(),
-            body: JSON.stringify({ is_vip: hasAnyVip, vip_until: nextUntil })
+            body: JSON.stringify({ is_vip: hasAny, vip_until: nextUntil, allowed_subjects: allowedBase })
           });
         }
         return r;
@@ -1589,80 +1500,39 @@
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       }).then(function() {
-        registry.users[tid].vip = hasAnyVip;
-        registry.users[tid].vipSubjects = curVip;
-        registry.users[tid].vipUntil = nextUntil;
-        saveRegistry(registry);
-        renderAdminVipModalBody();
-        renderAdminMembersList();
-      }).catch(function(err) {
-        alert("⚠️ VIP ni o‘chirishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
-      });
-    }
-
-    function addSelectedVipSubjects() {
-      if (!isAdmin || !activeModalTgId) return;
-      if (activeModalNewSelected.length === 0) {
-        alert("Avval pastdagi ro‘yxatdan kamida 1 ta yangi fan tanlang.");
-        return;
-      }
-      var tid = String(activeModalTgId);
-      var uObj = registry.users[tid] || { subjects: ["tarix"], vipSubjects: [] };
-      var curVip = Array.isArray(uObj.vipSubjects) ? uObj.vipSubjects.slice() : [];
-      var curAllowed = Array.isArray(uObj.subjects) ? uObj.subjects.slice() : [];
-
-      activeModalNewSelected.forEach(function(sid) {
-        if (curVip.indexOf(sid) === -1) curVip.push(sid);
-        if (curAllowed.indexOf(sid) === -1) curAllowed.push(sid);
-      });
-
-      var dExp = new Date();
-      dExp.setDate(dExp.getDate() + 30);
-      var dd = String(dExp.getDate()).padStart(2, "0");
-      var mm = String(dExp.getMonth() + 1).padStart(2, "0");
-      var yyyy = dExp.getFullYear();
-      var nextUntil = dd + "." + mm + "." + yyyy;
-
-      var url = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(tid);
-      var patchBody = {
-        is_vip: true,
-        vip_until: nextUntil,
-        allowed_subjects: curAllowed,
-        vip_subjects: curVip
-      };
-
-      fetch(url, {
-        method: "PATCH",
-        headers: sbHeaders(),
-        body: JSON.stringify(patchBody)
-      }).then(function(r) {
-        if (!r.ok) {
-          return fetch(url, {
-            method: "PATCH",
-            headers: sbHeaders(),
-            body: JSON.stringify({ is_vip: true, vip_until: nextUntil, allowed_subjects: curAllowed })
-          });
-        }
-        return r;
-      }).then(function(r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      }).then(function() {
-        var addedNames = activeModalNewSelected.map(getSubjectLabelById).join(", ");
         if (registry.users[tid]) {
-          registry.users[tid].vip = true;
-          registry.users[tid].vipSubjects = curVip;
-          registry.users[tid].subjects = curAllowed;
+          registry.users[tid].vip = hasAny;
+          registry.users[tid].vipSubjects = tokens;
+          registry.users[tid].subjects = allowedBase;
           registry.users[tid].vipUntil = nextUntil;
-          saveRegistry(registry);
         }
-        activeModalNewSelected = [];
-        renderAdminVipModalBody();
+        adminServerRows.forEach(function(row) {
+          if (row.tg_id === tid) {
+            row.vip = hasAny;
+            row.vipSubjects = tokens;
+            row.subjects = allowedBase;
+            row.vipUntil = nextUntil;
+          }
+        });
+        saveRegistry(registry);
+        fetchAdminCounts();
         renderAdminMembersList();
-        alert("✅ #" + (uObj.seq || "") + " (" + (uObj.name || "Foydalanuvchi") + ") uchun " + addedNames + " (" + nextUntil + " gacha) VIP ochildi!");
+        closeAdminVipModal();
+        if (hasAny) {
+          alert("✅ Saqlandi! Ochildi: " + formatVipTokensBadge(tokens, false) + " (" + nextUntil + " gacha).");
+        } else {
+          alert("❌ Foydalanuvchining barcha pullik obunalari o‘chirildi.");
+        }
       }).catch(function(err) {
-        alert("⚠️ VIP ochishda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
+        alert("⚠️ Saqlashda xato: " + (err && err.message ? err.message : "tarmoq xatosi"));
       });
+    }
+
+    function revokeAdminModalUser() {
+      if (!isAdmin || !activeModalTgId) return;
+      if (!confirm("Ushbu foydalanuvchining barcha obunalarini o‘chirmoqchimisiz?")) return;
+      activeModalTokens = [];
+      saveAdminUserPackages();
     }
 
     function renderAdminMembersList() {
@@ -1674,51 +1544,30 @@
       }
       panel.style.display = "block";
 
-      var list = Object.keys(registry.users).map(function(k) { return registry.users[k]; });
-      list.sort(function(a, b) {
-        var av = Number(a.dbSeq || a.seq) || 0;
-        var bv = Number(b.dbSeq || b.seq) || 0;
-        return av - bv;
-      });
-      list.forEach(function(u, idx) { u.seq = idx + 1; });
-
-      var totalCnt = list.length;
-      var vipCnt = list.filter(function(u) {
-        return ADMIN_IDS.indexOf(String(u.tg_id)) !== -1 || Boolean(u.vip) || (Array.isArray(u.vipSubjects) && u.vipSubjects.length > 0);
-      }).length;
+      var list = adminServerRows.length > 0
+        ? adminServerRows.slice()
+        : Object.keys(registry.users).map(function(k) { return registry.users[k]; }).sort(function(a, b) { return (b.seq || 0) - (a.seq || 0); }).slice(0, 30);
 
       var totEl = document.getElementById("admTotalCount");
       var vipEl = document.getElementById("admVipCount");
-      if (totEl) totEl.textContent = String(totalCnt);
-      if (vipEl) vipEl.textContent = String(vipCnt);
-
-      var qInput = document.getElementById("adminUserSearch");
-      var q = qInput ? qInput.value.trim().toLowerCase() : "";
-
-      var filtered = list.filter(function(u) {
-        if (!q) return true;
-        var cleanQ = q.replace(/^#/, "");
-        return String(u.seq) === cleanQ ||
-          String(u.tg_id).toLowerCase().indexOf(cleanQ) !== -1 ||
-          String(u.name || "").toLowerCase().indexOf(q) !== -1;
-      });
+      if (totEl && adminStats.total === null) totEl.textContent = String(list.length);
+      if (vipEl && adminStats.vip === null) {
+        vipEl.textContent = String(list.filter(function(u) { return ADMIN_IDS.indexOf(String(u.tg_id)) !== -1 || u.vip; }).length);
+      }
 
       var cont = document.getElementById("adminMembersList");
       if (!cont) return;
-      if (filtered.length === 0) {
+      if (list.length === 0) {
         cont.innerHTML = '<div style="font-size:13px; color:#576474; padding:8px 0;">Mos foydalanuvchi topilmadi.</div>';
         return;
       }
 
       cont.innerHTML = "";
-      filtered.forEach(function(u) {
+      list.forEach(function(u) {
         var isAdmRow = ADMIN_IDS.indexOf(String(u.tg_id)) !== -1;
         var vSubjs = Array.isArray(u.vipSubjects) ? u.vipSubjects : [];
-        var isVipRow = isAdmRow || Boolean(u.vip) || vSubjs.length > 0;
-
-        var vipSubjNames = isAdmRow
-          ? "Barcha fanlar (Cheksiz)"
-          : (vSubjs.length ? vSubjs.map(getSubjectLabelById).join(", ") : "Yo‘q");
+        var isVipRow = isAdmRow || (Boolean(u.vip) && !isVipDateExpired(u.vipUntil)) || (vSubjs.length > 0 && !isVipDateExpired(u.vipUntil));
+        var badgeSummary = formatVipTokensBadge(vSubjs, isAdmRow);
 
         var row = document.createElement("div");
         row.className = "admin-user-row";
@@ -1727,7 +1576,7 @@
         left.innerHTML = '<div style="font-size:14px; font-weight:800; color:#182d49;">#' + u.seq + ' • ' + (u.name || "Foydalanuvchi") +
           (isAdmRow ? ' <span style="color:#8c5b14;">(Admin)</span>' : '') + '</div>' +
           '<div class="admin-user-meta">ID: ' + u.tg_id + '</div>' +
-          '<div class="admin-subj-badges">' + (isVipRow ? ('💎 VIP: ' + vipSubjNames + (u.vipUntil && !isAdmRow ? ' (' + u.vipUntil + ' gacha)' : '')) : 'Bepul tarif') + '</div>';
+          '<div class="admin-subj-badges">' + (isVipRow ? ('💎 ' + badgeSummary + (u.vipUntil && !isAdmRow ? ' (' + u.vipUntil + ' gacha)' : '')) : 'Bepul tarif') + '</div>';
 
         row.appendChild(left);
 
@@ -1735,7 +1584,7 @@
           var manageBtn = document.createElement("button");
           manageBtn.type = "button";
           manageBtn.className = "admin-vip-btn " + (isVipRow ? "bulk" : "on");
-          manageBtn.textContent = "⚙️ VIP boshqarish";
+          manageBtn.textContent = "⚙️ Boshqarish";
           manageBtn.addEventListener("click", (function(tid) {
             return function() { openAdminVipModal(tid); };
           })(u.tg_id));
@@ -1777,14 +1626,16 @@
       var tariffEl = document.getElementById("profTariff");
       if (tariffEl) {
         if (isAdmin) {
-          tariffEl.textContent = "👑 #" + userSeqNumber + " • VIP / Doim ochiq";
+          tariffEl.textContent = "👑 #" + userSeqNumber + " • Admin / Barcha bo‘limlar doim ochiq";
           tariffEl.style.color = "#166534";
         } else if (isVipActive) {
           var uInfo = registry.users[userTgId] || {};
-          tariffEl.textContent = "💎 VIP faol" + (uInfo.vipUntil ? " (" + uInfo.vipUntil + ")" : "");
+          var myTokens = getUserVipTokens();
+          var lbl = myTokens.length ? formatVipTokensBadge(myTokens, false) : "To‘liq VIP";
+          tariffEl.textContent = "💎 Faol: " + lbl + (uInfo.vipUntil ? " (" + uInfo.vipUntil + " gacha)" : "");
           tariffEl.style.color = "#166534";
         } else {
-          tariffEl.textContent = "Bepul (Sinov tarifi)";
+          tariffEl.textContent = "Bepul (Har bir sinfning 1-mavzusi va Milliy sertifikat 1-varianti ochiq)";
           tariffEl.style.color = "#8c5b14";
         }
       }
@@ -1851,33 +1702,40 @@
 
       document.getElementById("subjectMenuTitle").textContent = found.shortName + " (7 ta bo'lim)";
 
+      var hasQoll = hasPackageVip("tarix", "qollanma");
+      var hasMashq = hasPackageVip("tarix", "mashq");
+      var hasMilliy = hasPackageVip("tarix", "milliy");
       var sections = [
         {
           icon: "📘",
           title: "1. Qoʻllanmalar",
-          sub: "11 ta alohida sinf papkasi • 6–11-sinflar toʻliq tayyor",
+          sub: "6–11-sinflar (329 blok) • 1-mavzu bepul • Paket: 40 000 so‘m",
           ready: true,
+          pill: hasQoll ? "💎 Ochiq" : "40 000 so‘m",
           action: "openGuideGrades()"
         },
         {
           icon: "💬",
           title: "2. Mavzulashtirilgan savol-javoblar",
-          sub: "11 ta sinf papkasi • 6–11-sinflar (333 mavzu, 12867 savol-javob) toʻliq tayyor",
+          sub: "6–11-sinflar (12 867 savol-javob) • Testlar bilan bitta paket: 30 000 so‘m",
           ready: true,
+          pill: hasMashq ? "💎 Ochiq" : "30 000 so‘m",
           action: "openQaGrades()"
         },
         {
           icon: "📝",
           title: "3. Mavzulashtirilgan testlar",
-          sub: "11 ta sinf papkasi • 6–11-sinflar (13404 ta test) toʻliq tayyor",
+          sub: "6–11-sinflar (13 404 test) • Savol-javob bilan bitta paket: 30 000 so‘m",
           ready: true,
+          pill: hasMashq ? "💎 Ochiq" : "30 000 so‘m",
           action: "openTestGrades()"
         },
         {
           icon: "✅",
           title: "4. Milliy sertifikat namunasidagi testlar",
-          sub: "Qismlar (har qismda 10 ta variant) • 45 savol • 90 daqiqa",
+          sub: "1-qism (1–5-variantlar) • 1-variant bepul • Paket: 40 000 so‘m",
           ready: true,
+          pill: hasMilliy ? "💎 Ochiq" : "40 000 so‘m",
           action: "openMsParts()"
         },
         {
@@ -1907,9 +1765,9 @@
       sections.forEach(function(sec) {
         var cardClass = sec.ready ? "row-card featured" : "row-card";
         var pillClass = sec.ready ? "pill pill-free" : "pill pill-muted";
-        var pillText = sec.ready ? "Ochish" : "Tez kunda";
+        var pillText = sec.ready ? (sec.pill || "Ochish") : "Tez kunda";
         menuHtml += '<div class="' + cardClass + '" onclick="' + sec.action + '">' +
-          '<div class="row-left"><div class="icon-sq">' + sec.icon + '</div><div class="row-title">' + sec.title + '</div></div>' +
+          '<div class="row-left"><div class="icon-sq">' + sec.icon + '</div><div><div class="row-title">' + sec.title + '</div><div class="row-sub">' + sec.sub + '</div></div></div>' +
           '<span class="' + pillClass + '">' + pillText + '</span></div>';
       });
       document.getElementById("subjectMenuList").innerHTML = menuHtml;
@@ -1927,8 +1785,32 @@
     });
     document.getElementById("subjectsContainer").innerHTML = subjHtml;
 
-    /* QO'LLANMALAR -> SINFLAR PAPKALARI */
-    var QOLLANMALAR = window.TARIX_QOLLANMALAR || {};
+    /* UNIVERSAL LAZY SCRIPT LOADER (BOT TEZLIGINI 10X OSHIRISH) */
+    var lazyLoadedScripts = {};
+    function ensureDataScript(src, checkReadyFn, onOk, onErr) {
+      if (checkReadyFn()) {
+        onOk();
+        return;
+      }
+      if (lazyLoadedScripts[src] === "done") {
+        if (checkReadyFn()) onOk();
+        else if (onErr) onErr();
+        return;
+      }
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = function() {
+        lazyLoadedScripts[src] = "done";
+        if (checkReadyFn()) onOk();
+        else if (onErr) onErr();
+      };
+      s.onerror = function() {
+        if (onErr) onErr();
+      };
+      document.body.appendChild(s);
+    }
+
+    /* QO'LLANMALAR -> SINFLAR PAPKALARI (LAZY LOADING + qollanma PAKETI) */
     var currentGradeKey = "6_sinf";
     var currentGradeTitle = "6-sinf. Qadimgi dunyo tarixi";
 
@@ -1950,7 +1832,7 @@
       document.getElementById("guideGradesTitle").textContent = currentSubjectShort + " — 1. Qoʻllanmalar";
       var html = "";
       gradesConfig.forEach(function(g) {
-        if (g.active && QOLLANMALAR[g.key]) {
+        if (g.active) {
           html += '<div class="row-card featured" onclick="openGradeTopics(\'' + g.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + g.icon + '</div><div><div class="row-title">' + g.title + '</div><div class="row-sub">' + g.sub + '</div></div></div>' +
             '<span class="pill pill-main">Ochish</span></div>';
@@ -1966,44 +1848,49 @@
 
     function openGradeTopics(gradeKey) {
       currentGradeKey = gradeKey;
-      var gradeObj = QOLLANMALAR[gradeKey];
-      if (!gradeObj) {
-        alert("Fayl topilmadi: tarix/qollanmalar/" + gradeKey + ".js");
-        return;
-      }
-      currentGradeTitle = gradeObj.gradeTitle;
-      document.getElementById("gradeTopicsTitle").textContent = gradeObj.gradeTitle;
+      var gMeta = gradesConfig.find(function(x) { return x.key === gradeKey; });
+      currentGradeTitle = gMeta ? gMeta.title : gradeKey;
+      document.getElementById("gradeTopicsTitle").textContent = currentGradeTitle;
+      document.getElementById("gradeTopicsList").innerHTML = '<div class="loading-box">⏳ Qo‘llanma yuklanmoqda...</div>';
+      openSub("sub-grade-topics", currentGradeTitle);
 
-      var html = "";
-      gradeObj.topics.forEach(function(it) {
-        var safeTitle = it.title.replace(/'/g, "\\'");
-        if (it.free || hasSubjectVip(currentSubjectId)) {
-          var badgeText = it.free ? "Ochiq" : (isAdmin ? "👑 Admin" : "💎 VIP");
-          html += '<div class="row-card featured" onclick="openGuide(\'' + gradeKey + '\',\'' + it.key + '\')">' +
-            '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
-            '<span class="pill pill-free">' + badgeText + '</span></div>';
-        } else {
-          html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\')">' +
-            '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
-            '<span class="pill pill-vip">🔒 VIP</span></div>';
-        }
+      var src = "tarix/qollanmalar/" + gradeKey + ".js?v=10";
+      ensureDataScript(src, function() {
+        return Boolean(window.TARIX_QOLLANMALAR && window.TARIX_QOLLANMALAR[gradeKey]);
+      }, function() {
+        var gradeObj = window.TARIX_QOLLANMALAR[gradeKey];
+        currentGradeTitle = gradeObj.gradeTitle;
+        document.getElementById("gradeTopicsTitle").textContent = gradeObj.gradeTitle;
+        var hasAccess = hasPackageVip(currentSubjectId, "qollanma");
+        var html = "";
+        gradeObj.topics.forEach(function(it) {
+          var safeTitle = it.title.replace(/'/g, "\\'");
+          if (it.free || hasAccess) {
+            var badgeText = it.free ? "Ochiq" : (isAdmin ? "👑 Admin" : "💎 Ochiq");
+            html += '<div class="row-card featured" onclick="openGuide(\'' + gradeKey + '\',\'' + it.key + '\')">' +
+              '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
+              '<span class="pill pill-free">' + badgeText + '</span></div>';
+          } else {
+            html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\',\'qollanma\',\'sub-grade-topics\')">' +
+              '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
+              '<span class="pill pill-vip">🔒 Paket</span></div>';
+          }
+        });
+        document.getElementById("gradeTopicsList").innerHTML = html;
+      }, function() {
+        document.getElementById("gradeTopicsList").innerHTML = '<div class="info-box"><h4>⚠️ Yuklashda xatolik</h4><p>Fayl topilmadi yoki internet sekin: ' + src + '</p></div>';
       });
-      document.getElementById("gradeTopicsList").innerHTML = html;
-      openSub("sub-grade-topics", gradeObj.gradeTitle);
     }
 
     function openGuide(gradeKey, topicKey) {
-      var g = QOLLANMALAR[gradeKey].content[topicKey];
+      var g = window.TARIX_QOLLANMALAR[gradeKey].content[topicKey];
       document.getElementById("readerTitle").textContent = g.title;
       document.getElementById("readerContent").innerHTML = g.html;
       fillWatermark();
       openSub("sub-reader", "Qoʻllanma");
     }
 
-
-
-    /* SAVOL-JAVOBLAR -> SINFLAR PAPKALARI VA O'QISH OYNASI */
-    var SAVOL_JAVOBLAR = window.TARIX_SAVOL_JAVOBLAR || {};
+    /* SAVOL-JAVOBLAR -> SINFLAR PAPKALARI (LAZY LOADING + mashq PAKETI) */
     var currentQaGradeKey = "6_sinf";
     var currentQaGradeTitle = "6-sinf. Qadimgi dunyo tarixi";
     var qaAnswersHidden = false;
@@ -2026,7 +1913,7 @@
       document.getElementById("qaGradesTitle").textContent = currentSubjectShort + " — 2. Mavzulashtirilgan savol-javoblar";
       var html = "";
       qaGradesConfig.forEach(function(g) {
-        if (g.active && SAVOL_JAVOBLAR[g.key]) {
+        if (g.active) {
           html += '<div class="row-card featured" onclick="openQaTopics(\'' + g.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + g.icon + '</div><div><div class="row-title">' + g.title + '</div><div class="row-sub">' + g.sub + '</div></div></div>' +
             '<span class="pill pill-main">Ochish</span></div>';
@@ -2042,34 +1929,42 @@
 
     function openQaTopics(gradeKey) {
       currentQaGradeKey = gradeKey;
-      var gradeObj = SAVOL_JAVOBLAR[gradeKey];
-      if (!gradeObj) {
-        alert("Fayl topilmadi: tarix/savol_javoblar/" + gradeKey + ".js");
-        return;
-      }
-      currentQaGradeTitle = gradeObj.gradeTitle;
-      document.getElementById("qaTopicsTitle").textContent = gradeObj.gradeTitle + " — Savol-javoblar";
+      var gMeta = qaGradesConfig.find(function(x) { return x.key === gradeKey; });
+      currentQaGradeTitle = gMeta ? gMeta.title : gradeKey;
+      document.getElementById("qaTopicsTitle").textContent = currentQaGradeTitle + " — Savol-javoblar";
+      document.getElementById("qaTopicsList").innerHTML = '<div class="loading-box">⏳ Savol-javoblar yuklanmoqda...</div>';
+      openSub("sub-qa-topics", currentQaGradeTitle);
 
-      var html = "";
-      gradeObj.topics.forEach(function(it) {
-        var safeTitle = it.title.replace(/'/g, "\\'");
-        if (it.free || hasSubjectVip(currentSubjectId)) {
-          var badgeText = it.free ? "Ochiq" : (isAdmin ? "👑 Admin" : "💎 VIP");
-          html += '<div class="row-card featured" onclick="openQaReader(\'' + gradeKey + '\',\'' + it.key + '\')">' +
-            '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
-            '<span class="pill pill-free">' + badgeText + '</span></div>';
-        } else {
-          html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\')">' +
-            '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
-            '<span class="pill pill-vip">🔒 VIP</span></div>';
-        }
+      var src = "tarix/savol_javoblar/" + gradeKey + ".js?v=15";
+      ensureDataScript(src, function() {
+        return Boolean(window.TARIX_SAVOL_JAVOBLAR && window.TARIX_SAVOL_JAVOBLAR[gradeKey]);
+      }, function() {
+        var gradeObj = window.TARIX_SAVOL_JAVOBLAR[gradeKey];
+        currentQaGradeTitle = gradeObj.gradeTitle;
+        document.getElementById("qaTopicsTitle").textContent = gradeObj.gradeTitle + " — Savol-javoblar";
+        var hasAccess = hasPackageVip(currentSubjectId, "mashq");
+        var html = "";
+        gradeObj.topics.forEach(function(it) {
+          var safeTitle = it.title.replace(/'/g, "\\'");
+          if (it.free || hasAccess) {
+            var badgeText = it.free ? "Ochiq" : (isAdmin ? "👑 Admin" : "💎 Ochiq");
+            html += '<div class="row-card featured" onclick="openQaReader(\'' + gradeKey + '\',\'' + it.key + '\')">' +
+              '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
+              '<span class="pill pill-free">' + badgeText + '</span></div>';
+          } else {
+            html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\',\'mashq\',\'sub-qa-topics\')">' +
+              '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
+              '<span class="pill pill-vip">🔒 Paket</span></div>';
+          }
+        });
+        document.getElementById("qaTopicsList").innerHTML = html;
+      }, function() {
+        document.getElementById("qaTopicsList").innerHTML = '<div class="info-box"><h4>⚠️ Yuklashda xatolik</h4><p>Fayl topilmadi yoki internet sekin: ' + src + '</p></div>';
       });
-      document.getElementById("qaTopicsList").innerHTML = html;
-      openSub("sub-qa-topics", gradeObj.gradeTitle);
     }
 
     function openQaReader(gradeKey, topicKey) {
-      var obj = SAVOL_JAVOBLAR[gradeKey].content[topicKey];
+      var obj = window.TARIX_SAVOL_JAVOBLAR[gradeKey].content[topicKey];
       document.getElementById("qaReaderTitle").textContent = obj.title;
       qaAnswersHidden = false;
       document.getElementById("qaToggleBtn").textContent = "🙈 Yashirish";
@@ -2102,8 +1997,7 @@
       });
     }
 
-    /* TESTLAR -> SINFLAR PAPKALARI VA INTERAKTIV TEST */
-    var TESTLAR = window.TARIX_TESTLAR || {};
+    /* TESTLAR -> SINFLAR PAPKALARI (LAZY LOADING + mashq PAKETI) */
     var currentTestGradeKey = "6_sinf";
     var currentTestGradeTitle = "6-sinf. Qadimgi dunyo tarixi";
     var activeQuiz = { topicTitle: "", questions: [], idx: 0, right: 0, wrong: 0 };
@@ -2126,7 +2020,7 @@
       document.getElementById("testGradesTitle").textContent = currentSubjectShort + " — 3. Mavzulashtirilgan testlar";
       var html = "";
       testGradesConfig.forEach(function(g) {
-        if (g.active && TESTLAR[g.key]) {
+        if (g.active) {
           html += '<div class="row-card featured" onclick="openTestTopics(\'' + g.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + g.icon + '</div><div><div class="row-title">' + g.title + '</div><div class="row-sub">' + g.sub + '</div></div></div>' +
             '<span class="pill pill-main">Ochish</span></div>';
@@ -2142,50 +2036,65 @@
 
     function openTestTopics(gradeKey) {
       currentTestGradeKey = gradeKey;
-      var gradeObj = TESTLAR[gradeKey];
-      if (!gradeObj) {
-        alert("Fayl topilmadi: tarix/testlar/" + gradeKey + ".js");
-        return;
-      }
-      currentTestGradeTitle = gradeObj.gradeTitle;
-      document.getElementById("testTopicsTitle").textContent = gradeObj.gradeTitle + " — Testlar";
+      var gMeta = testGradesConfig.find(function(x) { return x.key === gradeKey; });
+      currentTestGradeTitle = gMeta ? gMeta.title : gradeKey;
+      document.getElementById("testTopicsTitle").textContent = currentTestGradeTitle + " — Testlar";
+      document.getElementById("testTopicsList").innerHTML = '<div class="loading-box">⏳ Testlar yuklanmoqda...</div>';
+      openSub("sub-test-topics", currentTestGradeTitle);
 
-      var html = "";
-      gradeObj.topics.forEach(function(it) {
-        var safeTitle = it.title.replace(/'/g, "\\'");
-        if (it.free || hasSubjectVip(currentSubjectId)) {
-          var badgeText = it.free ? "Ochiq" : (isAdmin ? "👑 Admin" : "💎 VIP");
-          html += '<div class="row-card featured" onclick="startQuiz(\'' + gradeKey + '\',\'' + it.key + '\')">' +
-            '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
-            '<span class="pill pill-free">' + badgeText + '</span></div>';
-        } else {
-          html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\')">' +
-            '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
-            '<span class="pill pill-vip">🔒 VIP</span></div>';
-        }
+      var src = "tarix/testlar/" + gradeKey + ".js?v=13";
+      ensureDataScript(src, function() {
+        return Boolean(window.TARIX_TESTLAR && window.TARIX_TESTLAR[gradeKey]);
+      }, function() {
+        var gradeObj = window.TARIX_TESTLAR[gradeKey];
+        currentTestGradeTitle = gradeObj.gradeTitle;
+        document.getElementById("testTopicsTitle").textContent = gradeObj.gradeTitle + " — Testlar";
+        var hasAccess = hasPackageVip(currentSubjectId, "mashq");
+        var html = "";
+        gradeObj.topics.forEach(function(it) {
+          var safeTitle = it.title.replace(/'/g, "\\'");
+          if (it.free || hasAccess) {
+            var badgeText = it.free ? "Ochiq" : (isAdmin ? "👑 Admin" : "💎 Ochiq");
+            html += '<div class="row-card featured" onclick="startQuiz(\'' + gradeKey + '\',\'' + it.key + '\')">' +
+              '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
+              '<span class="pill pill-free">' + badgeText + '</span></div>';
+          } else {
+            html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\',\'mashq\',\'sub-test-topics\')">' +
+              '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
+              '<span class="pill pill-vip">🔒 Paket</span></div>';
+          }
+        });
+        document.getElementById("testTopicsList").innerHTML = html;
+      }, function() {
+        document.getElementById("testTopicsList").innerHTML = '<div class="info-box"><h4>⚠️ Yuklashda xatolik</h4><p>Fayl topilmadi yoki internet sekin: ' + src + '</p></div>';
       });
-      document.getElementById("testTopicsList").innerHTML = html;
-      openSub("sub-test-topics", gradeObj.gradeTitle);
     }
 
     function startQuiz(gradeKey, topicKey, resumeState) {
-      var tObj = TESTLAR[gradeKey].tests[topicKey];
-      activeQuiz = {
-        gradeKey: gradeKey,
-        topicKey: topicKey,
-        topicTitle: tObj.title,
-        questions: tObj.questions,
-        idx: resumeState ? resumeState.idx : 0,
-        right: resumeState ? resumeState.right : 0,
-        wrong: resumeState ? resumeState.wrong : 0
-      };
-      document.getElementById("quizTopicTitle").textContent = tObj.title;
-      document.getElementById("quizBody").style.display = "block";
-      document.getElementById("quizResult").style.display = "none";
-      document.getElementById("quizFinishBtn").style.display = "inline-flex";
-      saveResumeQuiz();
-      renderQuizQuestion();
-      openSub("sub-quiz", "Test");
+      var src = "tarix/testlar/" + gradeKey + ".js?v=13";
+      ensureDataScript(src, function() {
+        return Boolean(window.TARIX_TESTLAR && window.TARIX_TESTLAR[gradeKey] && window.TARIX_TESTLAR[gradeKey].tests[topicKey]);
+      }, function() {
+        var tObj = window.TARIX_TESTLAR[gradeKey].tests[topicKey];
+        activeQuiz = {
+          gradeKey: gradeKey,
+          topicKey: topicKey,
+          topicTitle: tObj.title,
+          questions: tObj.questions,
+          idx: resumeState ? resumeState.idx : 0,
+          right: resumeState ? resumeState.right : 0,
+          wrong: resumeState ? resumeState.wrong : 0
+        };
+        document.getElementById("quizTopicTitle").textContent = tObj.title;
+        document.getElementById("quizBody").style.display = "block";
+        document.getElementById("quizResult").style.display = "none";
+        document.getElementById("quizFinishBtn").style.display = "inline-flex";
+        saveResumeQuiz();
+        renderQuizQuestion();
+        openSub("sub-quiz", "Test");
+      }, function() {
+        alert("Test fayli yuklanmadi: " + src);
+      });
     }
 
     function saveResumeQuiz() {
@@ -2211,7 +2120,7 @@
       var pillEl = document.getElementById("homeResumePill");
       card.style.display = "flex";
 
-      if (state.savedQuiz && TESTLAR[state.savedQuiz.gradeKey] && TESTLAR[state.savedQuiz.gradeKey].tests[state.savedQuiz.topicKey]) {
+      if (state.savedQuiz && state.savedQuiz.gradeKey && state.savedQuiz.topicKey) {
         card.style.background = "#e7f7ed";
         card.style.borderColor = "#86efac";
         if (iconEl) iconEl.textContent = "▶️";
@@ -2229,7 +2138,7 @@
     }
 
     function resumeSavedQuiz() {
-      if (state.savedQuiz && TESTLAR[state.savedQuiz.gradeKey] && TESTLAR[state.savedQuiz.gradeKey].tests[state.savedQuiz.topicKey]) {
+      if (state.savedQuiz && state.savedQuiz.gradeKey && state.savedQuiz.topicKey) {
         openPage("subjects");
         startQuiz(state.savedQuiz.gradeKey, state.savedQuiz.topicKey, state.savedQuiz);
       } else {
@@ -2336,7 +2245,6 @@
       }
     }
 
-
     /* MILLIY SERTIFIKAT NAMUNASIDAGI TESTLAR (QISMLAR -> 10 TADAN VARIANT, 45 SAVOL, 90 DAQIQA) */
     var msPartsConfig = [
       {
@@ -2425,17 +2333,17 @@
       document.getElementById("msVariantsTitle").textContent = currentSubjectShort + " — " + part.title;
       var html = "";
       part.variants.forEach(function(v) {
-        var canOpen = v.free || hasSubjectVip(currentSubjectId);
+        var canOpen = v.free || hasPackageVip(currentSubjectId, "milliy");
         if (canOpen) {
-          var badge = v.free ? "Bepul" : (isAdmin ? "👑 Admin" : "💎 VIP");
+          var badge = v.free ? "Bepul" : (isAdmin ? "👑 Admin" : "💎 Ochiq");
           html += '<div class="row-card featured" onclick="loadAndStartMsExam(\'' + part.id + '\',\'' + v.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + v.icon + '</div><div><div class="row-title">' + v.title + '</div><div class="row-sub">' + v.sub + '</div></div></div>' +
             '<span class="pill pill-free">' + badge + '</span></div>';
         } else {
           var safeTitle = v.title.replace(/'/g, "\\'");
-          html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\')">' +
+          html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\',\'milliy\',\'sub-ms-variants\')">' +
             '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + v.title + '</div><div class="row-sub">' + v.sub + '</div></div></div>' +
-            '<span class="pill pill-vip">🔒 VIP</span></div>';
+            '<span class="pill pill-vip">🔒 Paket</span></div>';
         }
       });
       document.getElementById("msVariantsList").innerHTML = html;
@@ -2836,9 +2744,34 @@
       document.getElementById("readerWatermark").innerHTML = wmHtml;
     }
 
-    function openVipLock(title) {
+    var vipLockReturnSub = "sub-subject-menu";
+    function goBackFromVipLock() {
+      var titles = {
+        "sub-grade-topics": currentGradeTitle,
+        "sub-qa-topics": currentQaGradeTitle,
+        "sub-test-topics": currentTestGradeTitle,
+        "sub-ms-variants": currentMsPartTitle,
+        "sub-subject-menu": currentSubjectShort
+      };
+      openSub(vipLockReturnSub || "sub-subject-menu", titles[vipLockReturnSub] || currentSubjectShort);
+    }
+
+    function openVipLock(title, pkgKey, returnSub) {
+      vipLockReturnSub = returnSub || "sub-subject-menu";
       document.getElementById("secBoxTitle").textContent = title;
-      openSub("sub-section-box", "🔒 VIP");
+      var descEl = document.getElementById("vipLockDesc");
+      if (descEl) {
+        if (pkgKey === "qollanma") {
+          descEl.innerHTML = "Ushbu bo‘limni ochish uchun <b>📘 Qo‘llanmalar paketi (40 000 so‘m / 30 kun)</b> yoki barcha bo‘limlarni o‘z ichiga oluvchi <b>💎 To‘liq VIP (80 000 so‘m)</b> tarifini faollashtiring.";
+        } else if (pkgKey === "mashq") {
+          descEl.innerHTML = "Ushbu bo‘limni ochish uchun <b>📝 Savol-javob + Testlar paketi (30 000 so‘m / 30 kun)</b> yoki barcha bo‘limlarni o‘z ichiga oluvchi <b>💎 To‘liq VIP (80 000 so‘m)</b> tarifini faollashtiring.";
+        } else if (pkgKey === "milliy") {
+          descEl.innerHTML = "Ushbu variantni ochish uchun <b>✅ Milliy sertifikat paketi (40 000 so‘m / 30 kun)</b> yoki barcha bo‘limlarni o‘z ichiga oluvchi <b>💎 To‘liq VIP (80 000 so‘m)</b> tarifini faollashtiring.";
+        } else {
+          descEl.innerHTML = "Kerakli bo‘lim paketini alohida yoki barcha bo‘limlarni jamlagan <b>💎 To‘liq VIP (80 000 so‘m)</b> tarifini faollashtirib darhol foydalanishingiz mumkin.";
+        }
+      }
+      openSub("sub-section-box", "🔒 Obuna");
     }
 
     function copyCardNumber(rawNum, formattedNum) {
@@ -2942,15 +2875,13 @@
     /* FANLAR RO'YXATI: BARCHA FANLAR OCHIQ, VIP OCHILGAN FAN(LAR) AVTOMATIK ENG YUQORIGA CHIQADI */
     function getActiveUserVipSubjectIds() {
       if (isAdmin) return [];
-      var uObj = registry.users[userTgId];
-      if (uObj && isVipDateExpired(uObj.vipUntil)) return [];
-      var list = [];
-      if (Array.isArray(userVipSubjects) && userVipSubjects.length) {
-        list = userVipSubjects.slice();
-      } else if (uObj && Array.isArray(uObj.vipSubjects) && uObj.vipSubjects.length) {
-        list = uObj.vipSubjects.slice();
-      }
-      return list;
+      var tokens = getUserVipTokens();
+      var baseList = [];
+      tokens.forEach(function(t) {
+        var b = String(t).split(":")[0];
+        if (b && baseList.indexOf(b) === -1) baseList.push(b);
+      });
+      return baseList;
     }
 
     function renderSubjectsCatalog() {
