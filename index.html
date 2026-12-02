@@ -418,7 +418,7 @@
           </div>
           <div class="row-card" onclick="openPage('profile')">
             <div class="row-left"><div class="icon-sq">💎</div><div class="row-title">VIP obuna va barcha kurslar</div></div>
-            <span class="pill pill-vip">50 000 so'm</span>
+            <span class="pill pill-vip">80 000 so'm</span>
           </div>
           <div class="row-card" onclick="openTelegramChannel('https://t.me/ulugbekabdulboqiyev')">
             <div class="row-left">
@@ -623,7 +623,7 @@
         <div class="vip-box">
           <h4 style="font-size:17px; font-weight:800; color:#182d49; margin-bottom:6px;">💳 VIP obunani faollashtirish</h4>
           <p style="font-size:14px; color:#452a05;">
-            1 oylik to'liq kirish narxi: <b>50 000 so'm</b>.<br>
+            1 oylik to'liq kirish narxi: <b>80 000 so'm</b>.<br>
             Quyidagi karta raqamiga to'lov qiling va chekni adminga yuboring:
           </p>
           <div class="card-num-row">
@@ -1673,7 +1673,7 @@
       }
     }
 
-    /* HAMMA 18 TA FAN UCHUN UMUMIY 7 TA BO'LIM (6 VA 7 ALMASHTIRILGAN) */
+    /* FAN BO'LIMLARI: MATERIALLAR JOYLANGAN FANLARDA BO'LIMLAR OCHILADI */
     function selectSubject(subjId) {
       var found = subjectsList.find(function(s) { return s.id === subjId; });
       if (!found) return;
@@ -1684,58 +1684,68 @@
       saveStore(state);
       updateHomeSubjectCard();
 
+      if (subjId !== "tarix") {
+        document.getElementById("subjectMenuTitle").textContent = found.shortName;
+        document.getElementById("subjectMenuList").innerHTML =
+          '<div class="info-box">' +
+          '<h4>⏳ Materiallar tayyorlanmoqda</h4>' +
+          '<p>Ushbu fan boʻyicha qoʻllanmalar, savol-javoblar va testlar navbat bilan joylab boriladi. Materiallar yuklanishi bilan tegishli boʻlimlar ochiladi.</p>' +
+          '</div>';
+        openSub("sub-subject-menu", found.shortName);
+        return;
+      }
+
       document.getElementById("subjectMenuTitle").textContent = found.shortName + " (7 ta bo'lim)";
 
-      var isTarix = (subjId === "tarix");
       var sections = [
         {
           icon: "📘",
           title: "1. Qoʻllanmalar",
-          sub: isTarix ? "11 ta alohida sinf papkasi • 6–11-sinflar toʻliq tayyor" : "Sinflar bo'yicha • Tez orada yuklanadi",
-          ready: isTarix,
-          action: isTarix ? "openGuideGrades()" : "openComingSoon('" + found.shortName + " — 1. Qoʻllanmalar')"
+          sub: "11 ta alohida sinf papkasi • 6–11-sinflar toʻliq tayyor",
+          ready: true,
+          action: "openGuideGrades()"
         },
         {
           icon: "💬",
           title: "2. Mavzulashtirilgan savol-javoblar",
-          sub: isTarix ? "11 ta sinf papkasi • 6–11-sinflar (333 mavzu, 12867 savol-javob) toʻliq tayyor" : "Sinflar bo'yicha • Tez orada yuklanadi",
-          ready: isTarix,
-          action: isTarix ? "openQaGrades()" : "openComingSoon('" + found.shortName + " — 2. Mavzulashtirilgan savol-javoblar')"
+          sub: "11 ta sinf papkasi • 6–11-sinflar (333 mavzu, 12867 savol-javob) toʻliq tayyor",
+          ready: true,
+          action: "openQaGrades()"
         },
         {
           icon: "📝",
           title: "3. Mavzulashtirilgan testlar",
-          sub: isTarix ? "11 ta sinf papkasi • 6–11-sinflar (13404 ta test) toʻliq tayyor" : "Sinflar bo'yicha • Tez orada yuklanadi",
-          ready: isTarix,
-          action: isTarix ? "openTestGrades()" : "openComingSoon('" + found.shortName + " — 3. Mavzulashtirilgan testlar')"
+          sub: "11 ta sinf papkasi • 6–11-sinflar (13404 ta test) toʻliq tayyor",
+          ready: true,
+          action: "openTestGrades()"
         },
         {
           icon: "✅",
-          title: "4. Milliy sertifikat testlar",
+          title: "4. Milliy sertifikat namunasidagi testlar",
           sub: "Tez orada yuklanadi",
           ready: false,
-          action: "openComingSoon('" + found.shortName + " — 4. Milliy sertifikat testlar')"
+          action: "openComingSoon('" + found.shortName + " — 4. Milliy sertifikat namunasidagi testlar')"
         },
         {
           icon: "🏅",
-          title: "5. Attestatsiya testlar",
+          title: "5. Attestatsiya namunasidagi testlar",
           sub: "Tez orada yuklanadi",
           ready: false,
-          action: "openComingSoon('" + found.shortName + " — 5. Attestatsiya testlar')"
+          action: "openComingSoon('" + found.shortName + " — 5. Attestatsiya namunasidagi testlar')"
         },
         {
           icon: "📋",
-          title: "6. Attestatsiya boʻyicha kasbiy standard testlar",
+          title: "6. Kasbiy standart namunasidagi testlar",
           sub: "Tez orada yuklanadi",
           ready: false,
-          action: "openComingSoon('" + found.shortName + " — 6. Kasbiy standard testlar')"
+          action: "openComingSoon('" + found.shortName + " — 6. Kasbiy standart namunasidagi testlar')"
         },
         {
           icon: "🎓",
-          title: "7. Attestatsiya boʻyicha pedagogik mahorat testlar",
+          title: "7. Pedagogik mahorat namunasidagi testlar",
           sub: "Tez orada yuklanadi",
           ready: false,
-          action: "openComingSoon('" + found.shortName + " — 7. Pedagogik mahorat testlar')"
+          action: "openComingSoon('" + found.shortName + " — 7. Pedagogik mahorat namunasidagi testlar')"
         }
       ];
 
@@ -1756,7 +1766,7 @@
     (subjectsList || []).forEach(function(s) {
       var cardClass = s.hasContent ? "row-card featured" : "row-card";
       var pillClass = s.hasContent ? "pill pill-main" : "pill pill-muted";
-      var pillText = s.hasContent ? "Ochish" : "7 bo'lim";
+      var pillText = s.hasContent ? "Ochish" : "Tez kunda";
       subjHtml += '<div class="' + cardClass + '" onclick="selectSubject(\'' + s.id + '\')">' +
         '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + s.name + '</div></div>' +
         '<span class="' + pillClass + '">' + pillText + '</span></div>';
@@ -2331,7 +2341,7 @@
 
         var cardClass = (isVipSubj || s.hasContent) ? "row-card featured" : "row-card";
         var pillClass = isVipSubj ? "pill pill-free" : (s.hasContent ? "pill pill-main" : "pill pill-muted");
-        var pillText = isVipSubj ? "💎 VIP ochiq" : (s.hasContent ? "Ochish" : "7 bo'lim");
+        var pillText = isVipSubj ? "💎 VIP ochiq" : (s.hasContent ? "Ochish" : "Tez kunda");
 
         card.className = cardClass;
         card.innerHTML = '<div class="row-left"><div class="icon-sq">' + s.icon + '</div><div class="row-title">' + cleanTitle + '</div></div>' +
