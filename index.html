@@ -399,7 +399,8 @@
     }
     .ms-open-input {
       width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1;
-      font-size: 14.5px; background: #ffffff; color: #111827;
+      font-size: 14.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+      background: #ffffff; color: #111827;
     }
     .ms-open-input:focus { outline: none; border-color: #182d49; }
     .ms-pager {
@@ -627,18 +628,26 @@
       </div>
 
 
-      <!-- 2.5d Milliy sertifikat -> Variantlar ro'yxati -->
-      <div class="box subpage" id="sub-ms-variants">
+      <!-- 2.5d Milliy sertifikat -> Qismlar ro'yxati (har bir qismda 10 tadan variant) -->
+      <div class="box subpage" id="sub-ms-parts">
         <button class="back-btn" type="button" onclick="openSub('sub-subject-menu', currentSubjectShort)">⬅️ Bo'limlarga qaytish</button>
-        <div class="box-title" id="msVariantsTitle">4. Milliy sertifikat namunasidagi testlar</div>
+        <div class="box-title" id="msPartsTitle">4. Milliy sertifikat namunasidagi testlar</div>
         <div class="info-box">
           <h4>⏱️ Imtihon tartibi</h4>
-          <p>Har bir variant BMBA rasmiy standarti asosida <b>45 ta topshiriqdan</b> (1–32 yopiq test, 33–35 moslashtirish, 36–45 yozma ochiq test) iborat. Vaqt chegarasi: <b>90 daqiqa</b>. Yakunda barcha 45 savolning to‘g‘ri/xato tahlili va izohi ko‘rsatiladi.</p>
+          <p>Har bir qismda <b>10 tadan variant</b> jamlanadi. Har bir variant BMBA rasmiy standarti asosida <b>45 ta topshiriqdan</b> (1–32 yopiq test, 33–35 moslashtirish, 36–45 yozma ochiq test — javoblar <b>KATTA HARFDA</b> yoziladi) iborat. Vaqt chegarasi: <b>90 daqiqa</b>. Yakunda barcha 45 savolning to‘g‘ri/xato tahlili va izohi ko‘rsatiladi.</p>
         </div>
-        <div class="list" id="msVariantsList"></div>
+        <div class="list" id="msPartsList"></div>
       </div>
 
-      <!-- 2.5e Milliy sertifikat -> Imtihon oynasi -->
+      <!-- 2.5e Milliy sertifikat -> Tanlangan qism ichidagi variantlar -->
+      <div class="box subpage" id="sub-ms-variants">
+        <button class="back-btn" type="button" onclick="openSub('sub-ms-parts', 'Milliy sertifikat')">⬅️ Qismlarga qaytish</button>
+        <div class="box-title" id="msVariantsTitle">1-qism (1–10-variantlar)</div>
+        <div class="list" id="msVariantsList"></div>
+        <button class="back-btn bottom-back" type="button" onclick="openSub('sub-ms-parts', 'Milliy sertifikat')">⬅️ Qismlarga qaytish</button>
+      </div>
+
+      <!-- 2.5f Milliy sertifikat -> Imtihon oynasi -->
       <div class="box subpage" id="sub-ms-exam">
         <div class="quiz-top-bar">
           <button class="back-btn" type="button" onclick="exitMsExam()">⬅️ Variantlarga qaytish</button>
@@ -848,7 +857,7 @@
   <script src="tarix/testlar/11_uzb.js?v=13"></script>
   <script src="tarix/testlar/11_jahon.js?v=13"></script>
   <!-- TARIX -> MILLIY SERTIFIKAT NAMUNASIDAGI TESTLAR -->
-  <script src="tarix/milliy_sertifikat/variant_1.js?v=2"></script>
+  <script src="tarix/milliy_sertifikat/qism_1/variant_1.js?v=4"></script>
 
   <script>
     var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -1867,9 +1876,9 @@
         {
           icon: "✅",
           title: "4. Milliy sertifikat namunasidagi testlar",
-          sub: "45 talik diagnostik imtihon • 90 daqiqa • 1-variant bepul",
+          sub: "Qismlar (har qismda 10 ta variant) • 45 savol • 90 daqiqa",
           ready: true,
-          action: "openMsVariants()"
+          action: "openMsParts()"
         },
         {
           icon: "🏅",
@@ -2328,11 +2337,28 @@
     }
 
 
-    /* MILLIY SERTIFIKAT NAMUNASIDAGI TESTLAR (45 TA SAVOL, 90 DAQIQA, TAHLIL + IZOH) */
-    var MS_VARIANTS = window.TARIX_MILLIY_SERTIFIKAT || {};
-    var msVariantsConfig = [
-      { key: "v1", icon: "✅", title: "1-variant. Milliy sertifikat namunasidagi test", sub: "45 ta topshiriq • 90 daqiqa • Bepul namuna", free: true }
+    /* MILLIY SERTIFIKAT NAMUNASIDAGI TESTLAR (QISMLAR -> 10 TADAN VARIANT, 45 SAVOL, 90 DAQIQA) */
+    var msPartsConfig = [
+      {
+        id: "qism_1",
+        icon: "📂",
+        title: "1-qism (1–10-variantlar)",
+        sub: "1-variant tayyor (Bepul namuna) • 45 ta savol • 90 daqiqa",
+        variants: [
+          {
+            key: "v1",
+            icon: "✅",
+            title: "1-variant. Milliy sertifikat namunasidagi test",
+            sub: "45 ta topshiriq • Xarita + chuqurlashtirilgan • 90 daqiqa • Bepul",
+            src: "tarix/milliy_sertifikat/qism_1/variant_1.js?v=4",
+            fallbackSrc: "tarix/milliy_sertifikat/variant_1.js?v=4",
+            free: true
+          }
+        ]
+      }
     ];
+    var currentMsPartId = "qism_1";
+    var currentMsPartTitle = "1-qism (1–10-variantlar)";
     var msState = {
       key: null,
       data: null,
@@ -2346,16 +2372,31 @@
       lastResults: null
     };
 
-    function openMsVariants() {
-      document.getElementById("msVariantsTitle").textContent = currentSubjectShort + " — 4. Milliy sertifikat namunasidagi testlar";
+    function openMsParts() {
+      document.getElementById("msPartsTitle").textContent = currentSubjectShort + " — 4. Milliy sertifikat namunasidagi testlar";
       var html = "";
-      msVariantsConfig.forEach(function(v) {
-        var exists = Boolean(MS_VARIANTS[v.key]);
-        if (!exists) return;
+      msPartsConfig.forEach(function(part) {
+        if (!part.variants || part.variants.length === 0) return;
+        html += '<div class="row-card featured" onclick="openMsPartVariants(\'' + part.id + '\')">' +
+          '<div class="row-left"><div class="icon-sq">' + part.icon + '</div><div><div class="row-title">' + part.title + '</div><div class="row-sub">' + part.sub + '</div></div></div>' +
+          '<span class="pill pill-main">Ochish</span></div>';
+      });
+      document.getElementById("msPartsList").innerHTML = html;
+      openSub("sub-ms-parts", "Milliy sertifikat");
+    }
+
+    function openMsPartVariants(partId) {
+      var part = msPartsConfig.find(function(p) { return p.id === partId; });
+      if (!part) return;
+      currentMsPartId = part.id;
+      currentMsPartTitle = part.title;
+      document.getElementById("msVariantsTitle").textContent = currentSubjectShort + " — " + part.title;
+      var html = "";
+      part.variants.forEach(function(v) {
         var canOpen = v.free || hasSubjectVip(currentSubjectId);
         if (canOpen) {
           var badge = v.free ? "Bepul" : (isAdmin ? "👑 Admin" : "💎 VIP");
-          html += '<div class="row-card featured" onclick="startMsExam(\'' + v.key + '\')">' +
+          html += '<div class="row-card featured" onclick="loadAndStartMsExam(\'' + part.id + '\',\'' + v.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + v.icon + '</div><div><div class="row-title">' + v.title + '</div><div class="row-sub">' + v.sub + '</div></div></div>' +
             '<span class="pill pill-free">' + badge + '</span></div>';
         } else {
@@ -2366,7 +2407,50 @@
         }
       });
       document.getElementById("msVariantsList").innerHTML = html;
-      openSub("sub-ms-variants", "Milliy sertifikat");
+      openSub("sub-ms-variants", part.title);
+    }
+
+    function loadScriptOnce(src, onOk, onErr) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = onOk;
+      s.onerror = onErr;
+      document.body.appendChild(s);
+    }
+
+    function loadAndStartMsExam(partId, vKey) {
+      window.TARIX_MILLIY_SERTIFIKAT = window.TARIX_MILLIY_SERTIFIKAT || {};
+      if (window.TARIX_MILLIY_SERTIFIKAT[vKey]) {
+        startMsExam(vKey);
+        return;
+      }
+      var part = msPartsConfig.find(function(p) { return p.id === partId; });
+      var vObj = part ? part.variants.find(function(x) { return x.key === vKey; }) : null;
+      if (!vObj || !vObj.src) {
+        alert("Variant fayli topilmadi.");
+        return;
+      }
+      loadScriptOnce(vObj.src, function() {
+        if (window.TARIX_MILLIY_SERTIFIKAT[vKey]) {
+          startMsExam(vKey);
+        } else {
+          alert("Variant ma’lumotlari yuklanmadi.");
+        }
+      }, function() {
+        if (vObj.fallbackSrc) {
+          loadScriptOnce(vObj.fallbackSrc, function() {
+            if (window.TARIX_MILLIY_SERTIFIKAT[vKey]) {
+              startMsExam(vKey);
+            } else {
+              alert("Variant fayli topilmadi: " + vObj.src);
+            }
+          }, function() {
+            alert("Variant fayli topilmadi: " + vObj.src);
+          });
+        } else {
+          alert("Variant fayli topilmadi: " + vObj.src);
+        }
+      });
     }
 
     function stopMsTimer() {
@@ -2392,7 +2476,8 @@
     }
 
     function startMsExam(vKey) {
-      var vData = MS_VARIANTS[vKey];
+      var storeMs = window.TARIX_MILLIY_SERTIFIKAT || {};
+      var vData = storeMs[vKey];
       if (!vData) {
         alert("Variant fayli topilmadi.");
         return;
@@ -2435,7 +2520,7 @@
         if (!confirm("Imtihondan chiqmoqchimisiz? Hozirgi javoblaringiz saqlanmaydi.")) return;
       }
       stopMsTimer();
-      openSub("sub-ms-variants", "Milliy sertifikat");
+      openSub("sub-ms-variants", currentMsPartTitle);
     }
 
     function isMsQuestionAnswered(q) {
@@ -2531,7 +2616,7 @@
           var val = (curO[p.label] || "").replace(/"/g, "&quot;");
           html += '<div class="ms-open-part">' +
             '<label for="ms_in_' + q.num + '_' + p.label + '">' + p.label + ') ' + p.q + '</label>' +
-            '<input id="ms_in_' + q.num + '_' + p.label + '" class="ms-open-input" type="text" placeholder="Javobingizni yozing..." value="' + val + '" oninput="msInputOpen(' + q.num + ',\'' + p.label + '\', this.value)" />' +
+            '<input id="ms_in_' + q.num + '_' + p.label + '" class="ms-open-input" type="text" placeholder="JAVOBNI KATTA HARFDA YOZING..." value="' + val + '" oninput="msInputOpen(' + q.num + ',\'' + p.label + '\', this.value)" />' +
             '</div>';
         });
       }
@@ -2548,7 +2633,7 @@
 
     function msInputOpen(qNum, partLabel, val) {
       if (!msState.answers[qNum]) msState.answers[qNum] = { a: "", b: "" };
-      msState.answers[qNum][partLabel] = val;
+      msState.answers[qNum][partLabel] = String(val || "").toUpperCase();
       updateMsNav();
     }
 
@@ -2620,7 +2705,7 @@
 
       var spentSec = msState.startedSec - msState.remainingSec;
       var totalPoints = closedRight + openPartsRight;
-      var maxPoints = 35 + 20; // 35 yopiq + 20 ochiq kichik javob
+      var maxPoints = 35 + 20;
       var pct = Math.round((totalPoints / maxPoints) * 100);
 
       msState.lastResults = {
@@ -2702,6 +2787,7 @@
         html += '</div>';
       });
 
+      html += '<button class="back-btn bottom-back" type="button" onclick="exitMsExam()">⬅️ Variantlarga qaytish</button>';
       document.getElementById("msResultArea").innerHTML = html;
     }
 
