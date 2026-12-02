@@ -914,8 +914,21 @@
       return h;
     }
 
+    function fetchContinuousRank(dbSeqId) {
+      var fallback = Number(dbSeqId) || userSeqNumber || 1;
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !dbSeqId) return Promise.resolve(fallback);
+      var url = SUPABASE_URL + "/rest/v1/mizon_users?select=seq_id&seq_id=lte." + encodeURIComponent(String(dbSeqId));
+      return fetch(url, { headers: sbHeaders() })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(rows) {
+          return (Array.isArray(rows) && rows.length > 0) ? rows.length : fallback;
+        })
+        .catch(function() { return fallback; });
+    }
+
     function syncUserPrefToSupabase() {
       if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      if (String(userTgId).indexOf("guest_") === 0) return;
       var chosenSubjs = Array.isArray(state.allowedSubjects) && state.allowedSubjects.length ? state.allowedSubjects : ["tarix"];
       var payload = {
         tg_id: String(userTgId),
@@ -943,55 +956,63 @@
         .then(function(rows) {
           if (rows && rows[0]) {
             var row = rows[0];
-            userSeqNumber = row.seq_id || userSeqNumber;
-            userVipSubjects = parseVipSubjectsFromRow(row);
-            isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(row.is_vip);
-            registry.users[userTgId] = {
-              seq: userSeqNumber,
-              tg_id: String(row.tg_id),
-              name: row.first_name || userFirstName,
-              vip: Boolean(row.is_vip) || userVipSubjects.length > 0,
-              vipSubjects: userVipSubjects,
-              vipUntil: row.vip_until || "",
-              role: row.role || payload.role,
-              subjects: row.allowed_subjects || payload.allowed_subjects
-            };
-            saveRegistry(registry);
-            refreshUserUiState();
+            var dbSid = Number(row.seq_id) || userSeqNumber;
+            return fetchContinuousRank(dbSid).then(function(rank) {
+              userSeqNumber = rank;
+              userVipSubjects = parseVipSubjectsFromRow(row);
+              isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(row.is_vip);
+              registry.users[userTgId] = {
+                seq: rank,
+                dbSeq: dbSid,
+                tg_id: String(row.tg_id),
+                name: row.first_name || userFirstName,
+                vip: Boolean(row.is_vip) || userVipSubjects.length > 0,
+                vipSubjects: userVipSubjects,
+                vipUntil: row.vip_until || "",
+                role: row.role || payload.role,
+                subjects: row.allowed_subjects || payload.allowed_subjects
+              };
+              saveRegistry(registry);
+              refreshUserUiState();
+            });
           }
         }).catch(function() {});
     }
 
     function syncWithSupabase(showToast) {
       if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      if (String(userTgId).indexOf("guest_") === 0) return;
       var checkUrl = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(String(userTgId)) + "&select=*";
       fetch(checkUrl, { headers: sbHeaders() })
         .then(function(r) { return r.ok ? r.json() : []; })
         .then(function(found) {
           if (Array.isArray(found) && found.length > 0) {
             var me = found[0];
-            userSeqNumber = me.seq_id || userSeqNumber;
-            userVipSubjects = parseVipSubjectsFromRow(me);
-            isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(me.is_vip);
-            if (!isAdmin && Array.isArray(me.allowed_subjects) && me.allowed_subjects.length > 0) {
-              state.allowedSubjects = me.allowed_subjects.slice();
-              if (me.role) state.userRole = me.role;
-              saveStore(state);
-            }
-            registry.users[userTgId] = {
-              seq: userSeqNumber,
-              tg_id: String(me.tg_id),
-              name: (userFirstName && userFirstName !== "Foydalanuvchi") ? userFirstName : (me.first_name || "Foydalanuvchi"),
-              vip: Boolean(me.is_vip) || userVipSubjects.length > 0,
-              vipSubjects: userVipSubjects,
-              vipUntil: me.vip_until || "",
-              role: me.role || "abiturient",
-              subjects: me.allowed_subjects || ["tarix"]
-            };
-            saveRegistry(registry);
-            refreshUserUiState();
-            if (typeof renderSubjectsCatalog === "function") renderSubjectsCatalog();
-            return Promise.resolve();
+            var dbSid = Number(me.seq_id) || userSeqNumber;
+            return fetchContinuousRank(dbSid).then(function(rank) {
+              userSeqNumber = rank;
+              userVipSubjects = parseVipSubjectsFromRow(me);
+              isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(me.is_vip);
+              if (!isAdmin && Array.isArray(me.allowed_subjects) && me.allowed_subjects.length > 0) {
+                state.allowedSubjects = me.allowed_subjects.slice();
+                if (me.role) state.userRole = me.role;
+                saveStore(state);
+              }
+              registry.users[userTgId] = {
+                seq: rank,
+                dbSeq: dbSid,
+                tg_id: String(me.tg_id),
+                name: (userFirstName && userFirstName !== "Foydalanuvchi") ? userFirstName : (me.first_name || "Foydalanuvchi"),
+                vip: Boolean(me.is_vip) || userVipSubjects.length > 0,
+                vipSubjects: userVipSubjects,
+                vipUntil: me.vip_until || "",
+                role: me.role || "abiturient",
+                subjects: me.allowed_subjects || ["tarix"]
+              };
+              saveRegistry(registry);
+              refreshUserUiState();
+              if (typeof renderSubjectsCatalog === "function") renderSubjectsCatalog();
+            });
           } else {
             var insPayload = {
               tg_id: String(userTgId),
@@ -1009,22 +1030,26 @@
               .then(function(created) {
                 if (created && created[0]) {
                   var c = created[0];
-                  userSeqNumber = c.seq_id || userSeqNumber;
-                  userVipSubjects = parseVipSubjectsFromRow(c);
-                  isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(c.is_vip);
-                  registry.users[userTgId] = {
-                    seq: userSeqNumber,
-                    tg_id: String(c.tg_id),
-                    name: c.first_name || userFirstName,
-                    vip: Boolean(c.is_vip) || userVipSubjects.length > 0,
-                    vipSubjects: userVipSubjects,
-                    vipUntil: c.vip_until || "",
-                    role: c.role || "abiturient",
-                    subjects: c.allowed_subjects || ["tarix"]
-                  };
-                  saveRegistry(registry);
-                  refreshUserUiState();
-                  if (typeof renderSubjectsCatalog === "function") renderSubjectsCatalog();
+                  var dbSid = Number(c.seq_id) || userSeqNumber;
+                  return fetchContinuousRank(dbSid).then(function(rank) {
+                    userSeqNumber = rank;
+                    userVipSubjects = parseVipSubjectsFromRow(c);
+                    isVipActive = isAdmin || userVipSubjects.length > 0 || Boolean(c.is_vip);
+                    registry.users[userTgId] = {
+                      seq: rank,
+                      dbSeq: dbSid,
+                      tg_id: String(c.tg_id),
+                      name: c.first_name || userFirstName,
+                      vip: Boolean(c.is_vip) || userVipSubjects.length > 0,
+                      vipSubjects: userVipSubjects,
+                      vipUntil: c.vip_until || "",
+                      role: c.role || "abiturient",
+                      subjects: c.allowed_subjects || ["tarix"]
+                    };
+                    saveRegistry(registry);
+                    refreshUserUiState();
+                    if (typeof renderSubjectsCatalog === "function") renderSubjectsCatalog();
+                  });
                 }
               });
           }
@@ -1053,13 +1078,13 @@
         .then(function(rows) {
           if (!Array.isArray(rows)) return;
           var newUsers = {};
-          var maxSeq = 1;
-          rows.forEach(function(row) {
-            var sid = Number(row.seq_id) || 1;
-            if (sid > maxSeq) maxSeq = sid;
+          rows.forEach(function(row, idx) {
+            var continuousSeq = idx + 1;
+            var dbSid = Number(row.seq_id) || continuousSeq;
             var vSubjs = parseVipSubjectsFromRow(row);
             newUsers[String(row.tg_id)] = {
-              seq: sid,
+              seq: continuousSeq,
+              dbSeq: dbSid,
               tg_id: String(row.tg_id),
               name: row.first_name || "Foydalanuvchi",
               vip: Boolean(row.is_vip) || vSubjs.length > 0,
@@ -1069,10 +1094,13 @@
               subjects: row.allowed_subjects || ["tarix"]
             };
           });
-          registry.lastSeq = maxSeq;
+          if (newUsers[userTgId]) {
+            userSeqNumber = newUsers[userTgId].seq;
+          }
+          registry.lastSeq = rows.length || 1;
           registry.users = newUsers;
           saveRegistry(registry);
-          renderAdminMembersList();
+          refreshUserUiState();
           if (showToast) alert("✅ Bazadagi a’zolar ro‘yxati yangilandi (" + rows.length + " ta).");
         }).catch(function(err) {
           if (showToast) alert("⚠️ A’zolarni yuklashda xato: " + (err && err.message ? err.message : "baza xatosi"));
@@ -1526,7 +1554,12 @@
       panel.style.display = "block";
 
       var list = Object.keys(registry.users).map(function(k) { return registry.users[k]; });
-      list.sort(function(a, b) { return (Number(a.seq) || 0) - (Number(b.seq) || 0); });
+      list.sort(function(a, b) {
+        var av = Number(a.dbSeq || a.seq) || 0;
+        var bv = Number(b.dbSeq || b.seq) || 0;
+        return av - bv;
+      });
+      list.forEach(function(u, idx) { u.seq = idx + 1; });
 
       var totalCnt = list.length;
       var vipCnt = list.filter(function(u) {
