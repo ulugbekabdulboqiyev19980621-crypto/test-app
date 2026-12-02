@@ -713,8 +713,14 @@
   <script src="tarix/qollanmalar/10_jahon.js?v=10"></script>
   <script src="tarix/qollanmalar/11_uzb.js?v=10"></script>
   <script src="tarix/qollanmalar/11_jahon.js?v=10"></script>
-  <!-- TARIX -> SAVOL-JAVOBLAR -> 6-SINF PAPKASI -->
-  <script src="tarix/savol_javoblar/6_sinf.js"></script>
+  <!-- TARIX -> SAVOL-JAVOBLAR -> 6-9-SINF PAPKALARI -->
+  <script src="tarix/savol_javoblar/6_sinf.js?v=14"></script>
+  <script src="tarix/savol_javoblar/7_uzb.js?v=14"></script>
+  <script src="tarix/savol_javoblar/7_jahon.js?v=14"></script>
+  <script src="tarix/savol_javoblar/8_uzb.js?v=14"></script>
+  <script src="tarix/savol_javoblar/8_jahon.js?v=14"></script>
+  <script src="tarix/savol_javoblar/9_uzb.js?v=14"></script>
+  <script src="tarix/savol_javoblar/9_jahon.js?v=14"></script>
   <!-- TARIX -> TESTLAR -> 6-11-SINF PAPKALARI -->
   <script src="tarix/testlar/6_sinf.js?v=13"></script>
   <script src="tarix/testlar/7_uzb.js?v=13"></script>
@@ -1688,7 +1694,7 @@
         {
           icon: "💬",
           title: "2. Mavzulashtirilgan savol-javoblar",
-          sub: isTarix ? "11 ta sinf papkasi • 6-sinf (44 mavzu, 1248 savol-javob) tayyor" : "Sinflar bo'yicha • Tez orada yuklanadi",
+          sub: isTarix ? "11 ta sinf papkasi • 6–9-sinflar (218 mavzu, 8245 savol-javob) tayyor" : "Sinflar bo'yicha • Tez orada yuklanadi",
           ready: isTarix,
           action: isTarix ? "openQaGrades()" : "openComingSoon('" + found.shortName + " — 2. Mavzulashtirilgan savol-javoblar')"
         },
@@ -1835,13 +1841,13 @@
     var qaAnswersHidden = false;
 
     var qaGradesConfig = [
-      { key: "6_sinf", icon: "💬", title: "6-sinf. Qadimgi dunyo tarixi", sub: "44 ta mavzu • 1248 ta savol-javob • 1-mavzu bepul", active: true },
-      { key: "7_uzb", icon: "📁", title: "7-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
-      { key: "7_jahon", icon: "📁", title: "7-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
-      { key: "8_uzb", icon: "📁", title: "8-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
-      { key: "8_jahon", icon: "📁", title: "8-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
-      { key: "9_uzb", icon: "📁", title: "9-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
-      { key: "9_jahon", icon: "📁", title: "9-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
+      { key: "6_sinf", icon: "💬", title: "6-sinf. Qadimgi dunyo tarixi", sub: "44 ta mavzu • 1238 ta savol-javob • 1-mavzu bepul", active: true },
+      { key: "7_uzb", icon: "💬", title: "7-sinf. Oʻzbekiston tarixi", sub: "30 ta mavzu • 1261 ta savol-javob • 1-mavzu bepul", active: true },
+      { key: "7_jahon", icon: "💬", title: "7-sinf. Jahon tarixi", sub: "23 ta mavzu • 890 ta savol-javob • 1-mavzu bepul", active: true },
+      { key: "8_uzb", icon: "💬", title: "8-sinf. Oʻzbekiston tarixi", sub: "27 ta mavzu • 1110 ta savol-javob • 1-mavzu bepul", active: true },
+      { key: "8_jahon", icon: "💬", title: "8-sinf. Jahon tarixi", sub: "26 ta mavzu • 1161 ta savol-javob • 1-mavzu bepul", active: true },
+      { key: "9_uzb", icon: "💬", title: "9-sinf. Oʻzbekiston tarixi", sub: "36 ta mavzu • 1348 ta savol-javob • 1-mavzu bepul", active: true },
+      { key: "9_jahon", icon: "💬", title: "9-sinf. Jahon tarixi", sub: "32 ta mavzu • 1237 ta savol-javob • 1-mavzu bepul", active: true },
       { key: "10_uzb", icon: "📁", title: "10-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
       { key: "10_jahon", icon: "📁", title: "10-sinf. Jahon tarixi", sub: "Tez orada yuklanadi", active: false },
       { key: "11_uzb", icon: "📁", title: "11-sinf. Oʻzbekiston tarixi", sub: "Tez orada yuklanadi", active: false },
