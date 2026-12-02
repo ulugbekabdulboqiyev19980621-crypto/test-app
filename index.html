@@ -848,7 +848,7 @@
   <script src="tarix/testlar/11_uzb.js?v=13"></script>
   <script src="tarix/testlar/11_jahon.js?v=13"></script>
   <!-- TARIX -> MILLIY SERTIFIKAT NAMUNASIDAGI TESTLAR -->
-  <script src="tarix/milliy_sertifikat/variant_1.js?v=1"></script>
+  <script src="tarix/milliy_sertifikat/variant_1.js?v=2"></script>
 
   <script>
     var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -2355,12 +2355,12 @@
         var canOpen = v.free || hasSubjectVip(currentSubjectId);
         if (canOpen) {
           var badge = v.free ? "Bepul" : (isAdmin ? "👑 Admin" : "💎 VIP");
-          html += '<div class="row-card featured" onclick="startMsExam('' + v.key + '')">' +
+          html += '<div class="row-card featured" onclick="startMsExam(\'' + v.key + '\')">' +
             '<div class="row-left"><div class="icon-sq">' + v.icon + '</div><div><div class="row-title">' + v.title + '</div><div class="row-sub">' + v.sub + '</div></div></div>' +
             '<span class="pill pill-free">' + badge + '</span></div>';
         } else {
           var safeTitle = v.title.replace(/'/g, "\\'");
-          html += '<div class="row-card locked" onclick="openVipLock('' + safeTitle + '')">' +
+          html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\')">' +
             '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + v.title + '</div><div class="row-sub">' + v.sub + '</div></div></div>' +
             '<span class="pill pill-vip">🔒 VIP</span></div>';
         }
@@ -2531,7 +2531,7 @@
           var val = (curO[p.label] || "").replace(/"/g, "&quot;");
           html += '<div class="ms-open-part">' +
             '<label for="ms_in_' + q.num + '_' + p.label + '">' + p.label + ') ' + p.q + '</label>' +
-            '<input id="ms_in_' + q.num + '_' + p.label + '" class="ms-open-input" type="text" placeholder="Javobingizni yozing..." value="' + val + '" oninput="msInputOpen(' + q.num + ','' + p.label + '', this.value)" />' +
+            '<input id="ms_in_' + q.num + '_' + p.label + '" class="ms-open-input" type="text" placeholder="Javobingizni yozing..." value="' + val + '" oninput="msInputOpen(' + q.num + ',\'' + p.label + '\', this.value)" />' +
             '</div>';
         });
       }
@@ -2667,14 +2667,14 @@
       html += '<div class="info-box">' +
         '<p>✅ Jami to‘g‘ri javoblar: <b style="color:#166534;">' + res.totalPoints + ' ta</b> (35 yopiq + 20 yozma banddan)<br>' +
         '❌ Jami xato / belgilanmagan: <b style="color:#991b1b;">' + (res.maxPoints - res.totalPoints) + ' ta</b></p>' +
-        '<button class="banner-btn" style="margin-top:10px;" type="button" onclick="startMsExam('' + msState.key + '')">🔄 Qaytadan topshirish</button>' +
+        '<button class="banner-btn" style="margin-top:10px;" type="button" onclick="startMsExam(\'' + msState.key + '\')">🔄 Qaytadan topshirish</button>' +
         '</div>';
 
       var f = msState.reviewFilter;
       html += '<div class="ms-filter-row">' +
-        '<button type="button" class="ms-filter-btn' + (f === "all" ? " active" : "") + '" onclick="setMsReviewFilter('all')">Barchasi (45)</button>' +
-        '<button type="button" class="ms-filter-btn' + (f === "bad" ? " active" : "") + '" onclick="setMsReviewFilter('bad')">Xatolar</button>' +
-        '<button type="button" class="ms-filter-btn' + (f === "ok" ? " active" : "") + '" onclick="setMsReviewFilter('ok')">To‘g‘rilar</button>' +
+        '<button type="button" class="ms-filter-btn' + (f === "all" ? " active" : "") + '" onclick="setMsReviewFilter(\'all\')">Barchasi (45)</button>' +
+        '<button type="button" class="ms-filter-btn' + (f === "bad" ? " active" : "") + '" onclick="setMsReviewFilter(\'bad\')">Xatolar</button>' +
+        '<button type="button" class="ms-filter-btn' + (f === "ok" ? " active" : "") + '" onclick="setMsReviewFilter(\'ok\')">To‘g‘rilar</button>' +
         '</div>';
 
       res.items.forEach(function(it) {
