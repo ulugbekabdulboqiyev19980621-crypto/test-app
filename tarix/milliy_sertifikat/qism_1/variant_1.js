@@ -1,2 +1,751 @@
 window.TARIX_MILLIY_SERTIFIKAT = window.TARIX_MILLIY_SERTIFIKAT || {};
-window.TARIX_MILLIY_SERTIFIKAT["v1"] = {"id":"v1","title":"1-variant. Milliy sertifikat namunasidagi diagnostik test","sub":"45 ta topshiriq (35 yopiq + 10 yozma) • Xarita + chuqurlashtirilgan • 90 daqiqa • Bepul","durationMinutes":90,"free":true,"questions":[{"num":1,"type":"mcq","q":"Quyidagilar orasidan qadimgi dunyo tarixida yuz bergan jangni aniqlang.","o":["Talas jangi","Dandanaqon jangi","Qatvon jangi","Gavgamela jangi"],"a":3,"e":"Gavgamela jangi mil. avv. 331-yilda Makedoniyalik Aleksandr va Doro III qo‘shinlari o‘rtasida bo‘lib o‘tgan (qadimgi dunyo). Talas (751), Dandanaqon (1040) va Qatvon (1141) janglari o‘rta asrlarga oid."},{"num":2,"type":"mcq","q":"Quyidagi qadimgi mualliflar va ularning asarlari mos ravishda berilgan javobni toping.<br><br><b>1)</b> Gerodot; <b>2)</b> Strabon; <b>3)</b> Arrian; <b>4)</b> Kvint Kursiy Ruf.<br><b>a)</b> «Geografiya»; <b>b)</b> «Tarix»; <b>c)</b> «Aleksandrning harbiy yurishlari»; <b>d)</b> «Makedoniyalik Aleksandr tarixi»; <b>e)</b> «Rim tarixi»; <b>f)</b> «Iliada».","o":["1-d, 2-a, 3-b, 4-f","1-b, 2-e, 3-c, 4-a","1-a, 2-b, 3-d, 4-c","1-b, 2-a, 3-c, 4-d"],"a":3,"e":"Gerodot — «Tarix» (1-b), Strabon — «Geografiya» (2-a), Arrian — «Aleksandrning harbiy yurishlari» (3-c), Kvint Kursiy Ruf — «Makedoniyalik Aleksandr tarixi» (4-d)."},{"num":3,"type":"mcq","q":"Quyidagilardan boshqalariga nisbatan <b>ENG AVVAL (a)</b> va <b>ENG KEYIN (b)</b> sodir bo‘lgan voqealarni aniqlang.<br><br>1) Birinchi afyun urushining boshlanishi;<br>2) Taypinlar qo‘zg‘olonining boshlanishi;<br>3) Qrim urushining boshlanishi;<br>4) AQSHda fuqarolar urushining boshlanishi;<br>5) Yaponiyada Meydzi islohotlarining boshlanishi;<br>6) Parij kommunasining e’lon qilinishi.","o":["a-2, b-5","a-3, b-6","a-1, b-5","a-1, b-6"],"a":3,"e":"Sanalar: 1) Birinchi afyun urushi — 1840-yil (eng avval); 2) Taypinlar — 1850-yil; 3) Qrim urushi — 1853-yil; 4) AQSH fuqarolar urushi — 1861-yil; 5) Meydzi — 1868-yil; 6) Parij kommunasi — 1871-yil (eng keyin)."},{"num":4,"type":"mcq","q":"Quyidagilar orasidan <b>TO‘G‘RI</b> ma’lumotlar ko‘rsatilgan javobni aniqlang.<br><br>1) Versalda Germaniya imperiyasi e’lon qilingan yilda Parij kommunasi ham tuzildi;<br>2) Turkiston general-gubernatorligi tashkil etilgan yilda Avstriya-Vengriya imperiyasi tuzildi;<br>3) Gandimiyon shartnomasi imzolangan yilda Qo‘qon xonligi tugatildi;<br>4) Yaponiya Koreyani rasman mustamlakaga aylantirgan yilda Janubiy Afrika Ittifoqi (JAI) tashkil etildi;<br>5) O‘zbekistonda «Vabo isyoni» bo‘lgan yilda Andijon qo‘zg‘oloni ham yuz berdi.","o":["1, 4, 5","2, 3, 4","1, 3, 5","1, 2, 4"],"a":3,"e":"1) 1871-yil — Germaniya imperiyasi va Parij kommunasi (to‘g‘ri); 2) 1867-yil — Turkiston general-gubernatorligi va Avstriya-Vengriya (to‘g‘ri); 3) Gandimiyon 1873-yil, Qo‘qon tugatilishi 1876-yil (noto‘g‘ri); 4) 1910-yil — Koreyaning Yaponiya mustamlakasiga aylanishi va JAI tuzilishi (to‘g‘ri); 5) Vabo isyoni 1892, Andijon qo‘zg‘oloni 1898 (noto‘g‘ri)."},{"num":5,"type":"mcq","q":"Quyida berilgan tarixiy atamalar va ularning izohi to‘g‘ri moslashtirilgan javobni toping.<br><br><b>I)</b> Suyurg‘ol; <b>II)</b> Vaqf; <b>III)</b> Xiroj; <b>IV)</b> Tamg‘a.<br><br><b>a)</b> Savdo-sotiq va hunarmandchilikdan olinadigan soliq;<br><b>b)</b> Diniy muassasalar, masjid va madrasalar foydasiga ajratilgan yer-mulk;<br><b>c)</b> Davlat va harbiy xizmat evaziga in’om etilgan, meros qoldiriladigan yer-mulk;<br><b>d)</b> Hosilning muayyan qismi hisobidan olinadigan asosiy yer solig‘i;<br><b>e)</b> Chorvadorlardan olinadigan soliq;<br><b>f)</b> Xonlikda majburiy mehnat turi.","o":["I-d, II-b, III-c, IV-a","I-c, II-b, III-d, IV-a","I-b, II-c, III-a, IV-d","I-c, II-f, III-d, IV-e"],"a":1,"e":"Suyurg‘ol — xizmat evaziga in’om etilgan yer-mulk (c); Vaqf — masjid-madrasa mulki (b); Xiroj — asosiy yer solig‘i (d); Tamg‘a — savdo-hunarmandchilik solig‘i (a)."},{"num":6,"type":"mcq","q":"Quyida berilgan zamonaviy atamalar va ularning izohi to‘g‘ri moslashtirilgan javobni toping.<br><br><b>I)</b> Proteksionizm; <b>II)</b> Defolt; <b>III)</b> Ekstraditsiya; <b>IV)</b> Diversifikatsiya.<br><br><b>a)</b> Kredit shartnomasi bo‘yicha foiz yoki asosiy qarzni o‘z vaqtida to‘lay olmaslik;<br><b>b)</b> Ichki bozorni boj to‘lovlari va subsidiyalar orqali tashqi raqobatdan himoya qilish siyosati;<br><b>c)</b> Jinoyat sodir etgan shaxsni bir davlatdan ikkinchi davlatga topshirish;<br><b>d)</b> Korxona yoki iqtisodiyot tarmoqlarining faoliyat sohalari va mahsulot turlarini kengaytirish;<br><b>e)</b> Xususiy mulkni davlat mulkiga aylantirish;<br><b>f)</b> Davlatning xalqaro mojarolarga aralashmaslik siyosati.","o":["I-b, II-e, III-c, IV-f","I-b, II-a, III-c, IV-d","I-a, II-b, III-d, IV-c","I-f, II-a, III-c, IV-d"],"a":1,"e":"Proteksionizm — ichki bozorni himoyalash (b); Defolt — qarz majburiyatini bajara olmaslik (a); Ekstraditsiya — jinoyatchini topshirish (c); Diversifikatsiya — tarmoq va mahsulotlarni xilma-xillashtirish (d)."},{"num":7,"type":"mcq","q":"<b>Tarixiy shaxsni aniqlang.</b><br><br>Ushbu hukmdor 1077-yilda saljuqiy Malikshoh tomonidan Xorazmga noib etib tayinlangan turkiy amaldor avlodidan bo‘lib, 1172–1200-yillarda Xorazmshohlar davlatini boshqargan. U Xuroson va G‘arbiy Eronni egallab, saljuqiylar hukmronligiga uzil-kesil barham bergan. Uning davrida Xorazmshohlar davlati Yaqin va O‘rta Sharqdagi eng qudratli saltanatga aylangan.","o":["El-Arslon","Alouddin Takash","Alouddin Muhammad","Otsiz"],"a":1,"e":"Alouddin Takash (1172–1200) Xuroson va G‘arbiy Eronni bo‘ysundirib, 1194-yilda Saljuqiylar hukmronligiga barham bergan."},{"num":8,"type":"mcq","q":"<b>Tarixiy shaxsni aniqlang.</b><br><br>U 1922-yil oktyabrda Turkiyani chet el bosqinchilaridan ozod etish harakatiga rahbarlik qildi. 1923-yil 29-oktyabrda Turkiya Respublikasi e’lon qilingach, mamlakatning birinchi prezidenti etib saylandi. Uning rahbarligida 1924-yilda xalifalik tugatildi, dunyoviy maktablar ochildi, shariat sudlari bekor qilindi va arab yozuvi o‘rniga lotin alifbosi joriy etildi.","o":["Anvar Posho","Ismet Inyonyu","Midhat Posho","Mustafo Kamol Otaturk"],"a":3,"e":"Mustafo Kamol Otaturk Turkiya Respublikasi asoschisi va birinchi prezidenti (1923-yil 29-oktyabr), keng ko‘lamli dunyoviy islohotlar muallifidir."},{"num":9,"type":"mcq","q":"<b>Tarixiy davlatni aniqlang.</b><br><br>Ushbu davlat mil. avv. III asr o‘rtalarida (mil. avv. 250-yil atrofida) Salavkiylar davlatidan ajralib chiqishi natijasida tashkil topgan. Uning asoschisi Diodot bo‘lgan. Poytaxti Baqtra shahri hisoblanib, Demetriy va Yevkratid davrlarida Shimoliy Hindistongacha kengaygan. Mil. avv. II asr o‘rtalarida yuechji qabilalari zarbasi ostida qulagan.","o":["Yunon-Baqtriya davlati","Parfiya podsholigi","Qang‘ davlati","Kushon podsholigi"],"a":0,"e":"Yunon-Baqtriya davlati mil. avv. 250-yilda Diodot tomonidan asos solingan, poytaxti Baqtra bo‘lgan va mil. avv. II asrda yuechjilar tomonidan tugatilgan."},{"num":10,"type":"mcq","q":"<b>Tarixiy davlatni aniqlang.</b><br><br>Ikkinchi jahon urushidan so‘ng general Duglas Makartur shtabi nazorati ostida agrar islohot o‘tkazilgan ushbu mamlakatda 1950-yillar o‘rtalaridan boshlab «iqtisodiy mo‘jiza» yuz berdi. 1960-yillar oxiriga kelib u YaIM hajmi bo‘yicha AQSHdan keyin dunyoda 2-o‘ringa chiqdi, 1980-yillardan esa 26 ta texnopolis barpo etib, sanoat robotlari ishlab chiqarishda jahon yetakchisiga aylandi.","o":["Germaniya Federativ Respublikasi","Janubiy Koreya","Singapur","Yaponiya"],"a":3,"e":"Urushdan keyin D. Makartur agrar islohoti, 1950-yillardagi «iqtisodiy mo‘jiza» va 26 ta texnopolis Yaponiyaga xos."},{"num":11,"type":"mcq","q":"Quyida berilgan ma’lumotlarni o‘qing va ularning yakuniy xulosasi (to‘g‘ri/noto‘g‘ri) to‘g‘ri keltirilgan javobni aniqlang.<br><br><b>I.</b> 1865-yilda Toshkent mudofaasiga Qo‘qon amirlashkari Aliquli boshchilik qilgan.<br><b>II.</b> 1877-yilda Toshkent Shahar Dumasiga Eski shahardan 48, Yangi shahardan 21 deputat saylangan.<br><b>III.</b> 1886-yilgi Nizomga ko‘ra Zarafshon okrugi Samarqand viloyatiga aylantirilgan.<br><b>IV.</b> 1898-yilgi Andijon qo‘zg‘oloniga Yetimxon rahbarlik qilgan.<br><b>V.</b> 1917-yil 27-noyabrda Qo‘qonda Turkiston Muxtoriyati e’lon qilingan.","o":["I-to‘g‘ri; II-to‘g‘ri; III-to‘g‘ri; IV-noto‘g‘ri; V-to‘g‘ri","I-to‘g‘ri; II-noto‘g‘ri; III-to‘g‘ri; IV-noto‘g‘ri; V-to‘g‘ri","I-noto‘g‘ri; II-noto‘g‘ri; III-to‘g‘ri; IV-to‘g‘ri; V-to‘g‘ri","I-to‘g‘ri; II-noto‘g‘ri; III-noto‘g‘ri; IV-noto‘g‘ri; V-to‘g‘ri"],"a":1,"e":"I — to‘g‘ri; II — noto‘g‘ri (aksincha, Eski shahardan 21, Yangi shahardan 48 deputat); III — to‘g‘ri; IV — noto‘g‘ri (1898-yil Andijon qo‘zg‘oloniga Dukchi eshon, 1878-yil Mingtepa qo‘zg‘oloniga Yetimxon rahbarlik qilgan); V — to‘g‘ri."},{"num":12,"type":"mcq","q":"Quyidagilardan XIX asrning birinchi yarmida O‘rta Osiyo tarixida sodir bo‘lgan voqeani aniqlang.","o":["Xiva xoni Muhammad Rahimxon I tomonidan Orolbo‘yi qoraqalpoqlarining bo‘ysundirilishi","Buxoro amirligi hududidan birinchi temiryo‘lning o‘tkazilishi","Qo‘qon xonligining tugatilib, Farg‘ona viloyati tashkil etilishi","Toshkentda Turkiston xalq kutubxonasining ochilishi"],"a":0,"e":"Muhammad Rahimxon I (1806–1825) 1811-yilda Orolbo‘yi qoraqalpoqlarini Xivaga bo‘ysundirgan (XIX asr I yarmi). Qo‘qon tugatilishi — 1876, Buxoro temiryo‘li — 1888, Xalq kutubxonasi — 1870 (barchasi XIX asr II yarmi)."},{"num":13,"type":"mcq","q":"Quyidagilardan Amir Temur davlati tarixiga oid <b>TO‘G‘RI</b> ma’lumotlarni aniqlang.<br><br>1) 1370-yilda Balxda o‘tkazilgan qurultoyda Amir Temur Movarounnahr amiri deb e’lon qilindi;<br>2) 1395-yilda Terek daryosi bo‘yidagi jangda Oltin O‘rda xoni To‘xtamishxon tor-mor etildi;<br>3) 1402-yilda Anqara jangida Usmoniylar sultoni Murod I mag‘lub etildi;<br>4) Amir Temur davlatida devonbegi oliy ijroiya idorasi — devonxona boshlig‘i edi;<br>5) Amir Temur 1405-yil 18-fevralda O‘tror shahrida vafot etdi.","o":["2, 3, 5","1, 2, 3, 4","1, 2, 4, 5","1, 3, 4, 5"],"a":2,"e":"1, 2, 4, 5-bandlar to‘g‘ri. 3-band noto‘g‘ri: 1402-yilgi Anqara jangida Murod I emas, Boyazid I Yildirim mag‘lub etilgan."},{"num":14,"type":"mcq","q":"Quyida berilgan voqealardan qaysilari SSSRda <b>L. Brejnev</b> rahbarlik qilgan davrga (1964–1982) oid?<br><br>1) «Rivojlangan sotsializm» konstitutsiyasining qabul qilinishi;<br>2) Toshkent metropolitenining birinchi navbati (9 bekat) ishga tushirilishi;<br>3) Sovet qo‘shinlarining Afg‘onistonga kiritilishi;<br>4) KPSS XX syezdida shaxsga sig‘inishning qoralanishi;<br>5) «Qayta qurish» va oshkoralik kursining e’lon qilinishi;<br>6) Toshkentda kuchli zilzila yuz berishi.","o":["2, 3, 5, 6","1, 2, 4, 6","1, 2, 3, 6","1, 3, 4, 5"],"a":2,"e":"L. Brejnev davri (1964–1982): 1) 1977-yil Konstitutsiya; 2) 1977-yil Toshkent metrosi; 3) 1979-yil dekabr Afg‘onistonga qo‘shin kiritilishi; 6) 1966-yil Toshkent zilzilasi. 4) 1956 (Xrushchyov), 5) 1985–1987 (Gorbachyov)."},{"num":15,"type":"mcq","q":"O‘zbekistonning qaysi uchta hujjatli meros obyekti YUNESKOning <b>«Jahon xotirasi»</b> dasturi ro‘yxatiga kiritilgan?","o":["Shashmaqom, Katta ashula va Askiya","Usmon mus’hafi, O‘zRFA Sharqshunoslik instituti qo‘lyozmalari va Buxoro amiri qushbegi devonxonasi arxiv fondi","Ichan qal’a, Samarqand Registon majmuasi va Shahrisabz tarixiy markazi","Navro‘z, O‘zbek palovi va Lazgi"],"a":1,"e":"«Jahon xotirasi» — hujjatli meros ro‘yxati bo‘lib, unga Usmon mus’hafi, Sharqshunoslik instituti qo‘lyozmalari va Buxoro qushbegi devonxonasi arxivi kiritilgan (qolganlari nomoddiy yoki moddiy meros)."},{"num":16,"type":"mcq","q":"1920-yil 4-iyunda Versal saroyining Trianon zalida Antanta davlatlari va Vengriya o‘rtasida imzolangan <b>Trianon shartnomasi</b>ga ko‘ra, Vengriya hududining qariyb 2/3 qismi qaysi davlatlarga bo‘lib berildi?<br><br>1) Chexoslovakiya; 2) Germaniya; 3) Ruminiya; 4) Polsha; 5) Yugoslaviya; 6) Avstriya; 7) Shveytsariya.","o":["1, 3, 5, 6","2, 4, 5, 7","1, 3, 4, 6","1, 2, 3, 4"],"a":0,"e":"1920-yil 4-iyundagi Trianon shartnomasiga ko‘ra Vengriya hududining katta qismi Chexoslovakiya (Slovakiya va Karpatorti), Ruminiya (Transilvaniya), Yugoslaviya (Xorvatiya-Slavoniya, Voyevodina) va Avstriya (Burgenland) o‘rtasida taqsimlandi."},{"num":17,"type":"mcq","q":"1949-yil 4-aprelda G‘arb davlatlari tomonidan Shimoliy Atlantika shartnomasi tashkiloti (NATO) tuzildi. Xaritada raqamlar bilan belgilangan Yevropa davlatlaridan qaysilari <b>1949-yilda NATOning ta’sischi a’zolari</b> bo‘lgan?<div style=\"text-align:center;margin:10px 0;\"><svg viewBox=\"0 0 360 406\" style=\"max-width:360px;width:100%;height:auto;border:1.5px solid #cbd5e1;border-radius:10px;background:#e0f2fe;\"><path d=\"M354.0,206.0L355.3,199.7L350.3,192.7L335.1,195.6L331.4,183.6L342.1,180.2L334.7,174.8L327.2,162.2L328.1,153.1L316.4,151.7L307.2,145.5L304.0,132.3L300.3,129.5L303.6,125.6L301.3,114.1L306.8,107.0L305.7,104.9L314.5,98.1L306.3,92.2L330.1,69.4L333.0,63.1L321.6,54.7L324.7,46.7L317.8,37.5L323.0,27.0L314.0,13.0L321.1,3.7L315.7,0.0L360.0,0.0L360.0,17.5L345.9,16.8L358.6,25.8L360.0,44.3L360.0,206.6L354.0,206.0Z M241.2,167.0L243.0,161.6L253.7,157.6L265.2,161.7L265.0,168.2L241.2,167.0Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M218.8,0.0L194.0,39.5L196.8,43.7L194.1,48.6L186.4,48.4L181.4,59.9L181.9,76.3L186.8,82.5L184.3,97.0L174.4,112.5L169.2,104.9L153.9,119.2L143.6,122.1L132.9,115.8L127.7,74.2L134.8,66.3L155.3,55.9L170.5,43.2L203.3,2.3L218.8,0.0Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M140.6,231.3L151.7,233.5L146.8,250.7L141.2,251.7L135.8,261.7L135.7,267.3L139.4,265.4L142.0,270.8L144.0,278.8L141.3,282.6L143.3,292.1L147.5,293.7L146.6,299.0L139.6,306.0L124.3,302.6L113.0,306.6L112.1,314.0L103.2,315.6L94.5,310.1L91.6,312.7L77.4,307.1L74.3,302.4L78.3,295.0L79.8,270.5L66.1,251.3L54.3,246.6L53.5,237.6L63.5,234.9L76.5,238.1L74.1,224.2L81.4,229.5L99.4,219.9L101.7,209.8L108.5,207.3L109.6,211.6L113.2,211.8L122.2,222.6L126.2,221.6L140.6,231.3Z M161.7,307.4L163.0,318.0L160.5,327.5L157.0,325.0L155.2,316.7L161.7,307.4Z\" fill=\"#fef3c7\" stroke=\"#334155\" stroke-width=\"1.1\"/><path d=\"M152.8,406.0L154.2,382.0L162.7,377.1L168.1,378.5L167.9,384.8L174.4,380.2L171.1,388.6L171.0,394.3L173.7,397.4L172.9,406.0L152.8,406.0Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M72.2,403.9L100.4,386.2L130.2,384.9L137.5,380.0L154.2,382.0L152.8,406.0L72.2,403.9Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M174.4,112.5L184.3,97.0L186.8,82.5L181.9,76.3L181.4,59.9L186.4,48.4L194.1,48.6L196.8,43.7L194.0,39.5L218.8,0.0L271.3,0.8L271.5,19.7L274.1,24.5L260.8,28.0L253.3,36.6L254.5,44.1L227.2,64.6L221.6,81.9L234.5,97.4L227.4,111.3L219.3,114.2L216.4,134.8L212.0,146.3L202.6,145.2L198.2,154.9L189.2,155.5L174.4,112.5Z\" fill=\"#fef3c7\" stroke=\"#334155\" stroke-width=\"1.1\"/><path d=\"M307.2,145.5L316.4,151.7L328.1,153.1L327.2,162.2L334.7,174.8L342.1,180.2L331.4,183.6L335.1,195.6L328.5,196.3L325.6,205.2L285.1,197.9L271.2,202.0L268.6,190.8L273.3,188.3L270.8,173.3L286.7,168.8L288.5,161.8L294.9,157.9L294.1,152.4L307.2,145.5Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M328.5,196.3L350.3,192.7L355.3,199.7L354.0,206.0L360.0,206.6L360.0,284.9L351.3,290.8L347.0,288.3L348.8,282.5L340.3,278.9L349.1,272.5L334.8,266.5L334.3,262.0L327.1,263.5L318.2,279.3L307.6,276.9L312.5,265.3L321.5,265.4L311.0,244.6L302.1,240.3L281.5,249.3L268.2,244.9L264.9,247.5L260.0,240.8L265.4,233.4L263.4,227.9L274.2,216.2L271.2,202.0L285.1,197.9L325.6,205.2L328.5,196.3Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M269.0,169.5L273.3,188.3L268.6,190.8L275.1,212.8L263.4,227.9L265.4,233.4L256.3,228.0L242.5,231.1L238.6,226.7L235.4,228.4L231.4,221.6L225.7,220.8L224.9,217.0L214.3,216.2L214.8,212.9L205.3,207.8L198.0,184.8L200.2,181.5L198.3,175.2L225.5,161.8L233.2,163.8L233.8,166.8L269.0,169.5Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M219.9,249.5L215.5,249.6L217.0,252.2L213.0,262.2L202.3,265.3L184.9,261.2L183.1,256.9L174.6,261.4L162.4,257.1L165.6,251.2L169.6,254.6L170.7,251.4L183.0,249.7L189.2,252.6L188.8,242.5L194.3,235.3L200.0,239.2L207.1,233.3L220.3,238.7L219.9,249.5Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M264.3,244.2L264.9,247.5L260.1,250.1L251.8,266.8L231.9,273.6L214.5,260.2L217.0,252.2L215.5,249.6L219.9,249.5L220.5,244.5L227.3,249.0L250.1,238.4L264.3,244.2Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M295.1,243.3L302.1,240.3L314.5,247.9L313.9,252.1L321.5,265.4L312.5,265.3L307.6,276.9L306.8,260.7L295.1,243.3Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M311.1,279.2L314.7,277.2L318.4,282.5L312.3,284.0L310.1,298.8L299.9,293.1L287.0,299.1L266.7,297.4L263.0,290.2L264.8,288.1L256.0,285.8L255.4,280.7L245.6,269.1L251.8,266.8L260.1,250.1L268.2,244.9L281.5,249.3L295.1,243.3L306.8,260.7L306.2,271.3L311.1,279.2Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M294.9,157.9L288.5,161.8L286.7,168.8L270.8,173.3L265.0,168.2L265.2,161.7L253.7,157.6L252.0,147.2L260.9,143.5L281.5,143.0L294.1,152.4L294.9,157.9Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M304.0,132.3L307.2,145.5L294.1,152.4L281.5,143.0L260.9,143.5L252.0,147.2L252.3,138.0L256.1,130.3L263.4,126.1L269.6,135.2L275.8,135.0L277.3,125.6L283.9,123.4L304.0,132.3Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M289.3,103.2L306.8,107.0L301.3,114.1L303.6,125.6L300.3,129.5L283.9,123.4L277.3,125.6L278.2,118.3L275.3,119.9L270.4,115.5L269.7,108.4L289.3,103.2Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M200.2,181.5L198.0,184.8L205.3,207.8L199.8,207.7L183.8,218.2L186.0,227.0L194.3,235.3L188.8,242.5L189.2,252.6L183.0,249.7L170.7,251.4L169.6,254.6L155.0,248.1L146.8,250.7L151.7,233.5L136.9,228.0L135.4,198.7L140.0,198.7L142.0,194.0L144.0,176.0L151.9,178.0L157.2,172.0L155.0,160.4L165.8,160.1L166.0,164.9L173.8,167.8L173.7,172.1L185.9,166.4L194.7,171.3L200.2,181.5Z\" fill=\"#fef3c7\" stroke=\"#334155\" stroke-width=\"1.1\"/><path d=\"M266.7,297.4L287.0,299.1L299.9,293.1L310.1,298.8L303.3,312.7L305.8,319.8L299.1,318.1L291.2,322.0L291.1,328.1L284.1,329.3L278.7,325.0L266.7,328.0L266.2,319.9L262.3,315.9L267.0,305.0L262.5,295.2L264.4,292.4L266.7,297.4Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M291.6,405.9L280.5,406.0L271.1,402.5L272.5,397.3L276.7,401.4L292.6,402.3L291.6,405.9Z M251.8,334.1L278.7,325.0L284.1,329.3L291.1,328.1L291.2,322.0L295.0,325.2L290.8,334.3L272.6,336.0L278.0,342.9L269.8,344.9L265.7,338.6L264.2,341.3L269.8,354.4L266.9,357.1L275.0,366.4L275.1,373.3L268.0,370.0L270.3,376.3L265.4,377.6L268.3,388.5L263.1,388.6L256.8,383.3L252.5,365.2L245.0,349.1L251.8,334.1Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M360.0,384.8L352.5,391.0L340.7,392.3L334.4,385.7L326.1,385.3L324.3,390.4L319.0,391.9L311.5,385.3L303.0,385.6L292.8,366.5L296.6,356.9L291.6,351.1L300.2,339.3L312.2,338.8L315.4,329.4L330.2,331.1L339.5,323.1L360.0,319.4L360.0,384.8Z M299.1,318.1L305.8,319.8L306.7,324.5L313.5,328.5L312.0,331.5L302.9,332.2L293.1,342.6L290.8,334.3L295.0,325.2L291.2,322.0L299.1,318.1Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M251.6,337.3L245.0,349.1L239.3,341.4L240.3,323.3L238.5,317.4L241.8,311.4L247.9,317.2L247.5,325.8L251.6,337.3Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M219.7,266.0L225.5,271.2L234.8,271.8L239.2,280.0L236.2,284.7L212.6,280.1L211.0,285.2L225.9,307.2L232.7,311.9L231.9,313.9L213.0,301.3L206.5,292.3L208.1,291.3L204.4,282.0L199.4,280.1L197.0,285.4L194.8,281.3L195.2,276.8L207.7,277.4L211.1,267.7L219.7,266.0Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M163.6,254.1L162.4,257.1L169.9,259.7L169.3,264.7L160.1,265.2L158.4,270.2L153.4,268.6L145.3,273.4L139.4,265.4L135.7,267.3L135.8,261.7L141.2,251.7L155.0,248.1L163.6,254.1Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M137.4,222.6L136.9,228.0L133.0,227.2L133.8,220.3L137.4,222.6Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M135.8,219.9L133.8,220.3L133.0,227.2L126.2,221.6L122.2,222.6L113.2,211.8L109.6,211.6L108.5,207.3L127.5,203.3L136.7,211.5L135.8,219.9Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M143.9,182.8L140.0,198.7L135.4,198.7L136.7,211.5L127.5,203.3L114.7,204.9L118.7,201.5L125.5,183.4L136.1,178.3L142.5,178.6L143.9,182.8Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M19.1,321.3L25.1,316.4L27.0,322.4L37.4,321.3L39.6,327.5L36.0,330.8L34.3,348.0L31.0,349.0L34.1,356.4L31.9,364.5L34.6,368.1L28.2,383.4L20.1,383.0L20.6,365.8L15.3,360.0L21.1,335.1L19.1,321.3Z\" fill=\"#fef3c7\" stroke=\"#334155\" stroke-width=\"1.1\"/><path d=\"M30.7,376.1L34.6,368.1L31.9,364.5L34.1,356.4L31.0,349.0L34.3,348.0L36.0,330.8L39.6,327.5L37.4,321.3L27.0,322.4L25.1,316.4L19.1,321.3L19.5,312.6L16.3,307.2L27.3,298.3L74.3,302.4L77.4,307.1L91.6,312.7L94.5,310.1L103.2,315.6L112.1,314.0L112.6,321.2L105.2,329.4L95.3,332.0L86.9,352.9L89.9,360.0L85.4,365.5L83.7,373.5L77.9,375.9L72.4,385.4L55.2,385.3L47.4,394.3L43.6,393.3L38.6,382.1L31.3,380.2L30.7,376.1Z\" fill=\"#fef3c7\" stroke=\"#334155\" stroke-width=\"1.1\"/><path d=\"M42.3,182.6L36.5,193.6L22.7,200.9L11.8,199.0L18.1,186.2L14.0,173.7L30.4,158.3L32.0,164.9L30.4,171.5L41.0,173.9L42.3,182.6Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M174.6,261.4L183.1,256.9L184.9,261.2L195.9,264.4L196.9,275.7L190.8,273.9L184.5,278.3L184.0,287.9L186.5,294.1L193.8,300.3L197.7,310.5L206.3,320.4L212.3,320.3L214.2,323.0L212.0,325.5L231.3,340.1L230.7,346.8L226.4,341.0L219.6,339.0L216.4,347.0L222.0,351.5L221.1,358.0L217.8,358.7L213.7,369.2L210.5,370.2L213.7,357.2L208.4,343.9L175.7,315.5L170.4,308.4L168.0,296.2L157.8,290.7L146.6,299.0L147.5,293.7L143.3,292.1L142.0,270.8L145.3,273.4L153.4,268.6L158.4,270.2L160.1,265.2L169.3,264.7L169.9,259.7L174.6,261.4Z M209.2,366.2L205.9,386.0L185.3,373.8L186.4,367.5L209.2,366.2Z M160.3,329.6L165.0,338.3L163.9,354.6L157.2,357.9L154.3,354.6L152.2,332.8L160.3,329.6Z\" fill=\"#fef3c7\" stroke=\"#334155\" stroke-width=\"1.1\"/><path d=\"M165.8,160.1L155.0,160.4L151.9,153.6L151.7,141.0L155.2,134.0L170.9,126.3L168.4,136.7L173.5,142.0L163.7,154.1L165.8,160.1Z M187.3,152.4L182.6,162.4L174.5,155.4L173.4,150.3L184.8,146.3L187.3,152.4Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M41.0,173.9L30.4,171.5L32.0,164.9L30.4,158.3L36.9,157.8L45.2,165.4L41.0,173.9Z M65.1,179.6L66.2,172.4L60.9,164.7L49.7,159.2L52.5,153.7L50.0,150.3L45.8,156.1L45.3,144.2L41.4,138.0L44.2,125.2L50.2,115.3L65.8,115.2L57.5,128.5L73.9,126.9L71.8,136.9L64.9,147.9L72.9,148.7L80.4,164.5L85.7,166.5L92.7,185.4L102.1,187.7L101.1,195.6L97.2,199.2L100.3,205.6L93.3,212.0L69.8,215.3L66.1,212.9L61.0,218.6L53.9,217.2L48.4,221.9L44.3,219.5L55.7,206.6L62.6,203.9L50.4,201.8L48.3,196.9L56.3,193.1L52.1,186.5L53.6,178.4L65.1,179.6Z\" fill=\"#fef3c7\" stroke=\"#334155\" stroke-width=\"1.1\"/><path d=\"M195.9,264.4L214.5,260.2L217.3,264.4L211.1,267.7L207.7,277.4L195.2,276.8L196.9,275.7L195.9,264.4Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M321.1,3.7L314.0,13.0L323.0,27.0L317.8,37.5L324.7,46.7L321.6,54.7L333.0,63.1L330.1,69.4L306.3,92.2L266.1,100.3L254.1,89.6L255.8,77.4L252.1,66.3L255.8,59.2L285.7,35.5L284.9,30.3L271.5,19.7L270.1,0.0L315.7,0.0L321.1,3.7Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M263.7,232.7L258.4,242.1L250.1,238.4L227.3,249.0L220.5,244.5L219.7,240.3L232.7,227.6L238.6,226.7L242.5,231.1L256.3,228.0L263.7,232.7Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M199.8,207.7L214.8,212.9L214.3,216.2L218.5,218.8L219.6,215.6L224.9,217.0L225.7,220.8L231.4,221.6L235.0,227.6L220.3,238.7L207.1,233.3L200.0,239.2L186.0,227.0L183.8,218.2L199.8,207.7Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M343.0,404.2L344.1,401.2L356.7,397.7L352.1,405.2L343.0,404.2Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M338.8,404.7L347.5,404.0L352.2,406.0L338.8,404.7Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M73.0,406.0L40.0,406.0L43.1,396.6L73.0,406.0Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M225.9,307.2L211.0,285.2L212.6,280.1L239.0,284.6L237.0,290.0L240.8,294.8L239.6,300.6L233.9,305.1L232.7,311.9L225.9,307.2Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M266.2,319.9L266.7,328.0L256.8,333.0L251.8,334.1L247.5,325.8L249.8,319.2L254.3,317.3L262.3,315.9L266.2,319.9Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M234.8,271.8L245.6,269.1L255.4,280.7L256.0,285.8L264.8,288.1L262.5,295.2L267.0,305.0L263.6,314.2L256.1,316.8L257.6,311.5L250.2,304.2L245.9,309.9L237.8,301.1L240.8,294.8L237.0,290.0L239.0,284.6L236.2,284.7L239.2,280.0L234.8,271.8Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M246.5,308.8L238.5,317.4L239.0,321.4L231.9,313.9L233.9,305.1L237.8,301.1L246.5,308.8Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><path d=\"M249.4,321.7L244.4,312.6L248.8,304.9L257.6,311.5L256.1,316.8L249.4,321.7Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/><circle cx=\"73.5\" cy=\"174.7\" r=\"9.5\" fill=\"#182d49\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"73.5\" y=\"178.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#ffffff\">1</text><circle cx=\"107.6\" cy=\"260.8\" r=\"9.5\" fill=\"#182d49\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"107.6\" y=\"264.6\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#ffffff\">2</text><circle cx=\"59.6\" cy=\"340.8\" r=\"9.5\" fill=\"#182d49\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"59.6\" y=\"344.6\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#ffffff\">3</text><circle cx=\"26.3\" cy=\"349.4\" r=\"9.5\" fill=\"#182d49\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"26.3\" y=\"353.2\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#ffffff\">4</text><circle cx=\"186.6\" cy=\"310.0\" r=\"9.5\" fill=\"#182d49\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"186.6\" y=\"313.8\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#ffffff\">5</text><circle cx=\"209.8\" cy=\"80.0\" r=\"9.5\" fill=\"#182d49\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"209.8\" y=\"83.8\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#ffffff\">6</text><circle cx=\"169.5\" cy=\"206.7\" r=\"9.5\" fill=\"#182d49\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"169.5\" y=\"210.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#ffffff\">7</text></svg></div>","o":["1, 3, 5, 7","1, 2, 4, 5","1, 2, 3, 7","2, 4, 5, 6"],"a":1,"e":"Xaritada: 1 — Buyuk Britaniya, 2 — Fransiya, 3 — Ispaniya, 4 — Portugaliya, 5 — Italiya, 6 — Shvetsiya, 7 — Germaniya. 1949-yilda NATO ta’sischilari: Buyuk Britaniya (1), Fransiya (2), Portugaliya (4) va Italiya (5). GFR (7) 1955-yilda, Ispaniya (3) 1982-yilda, Shvetsiya (6) esa 2024-yilda a’zo bo‘lgan."},{"num":18,"type":"mcq","q":"Quyidagi jadvalda tarixiy voqea va uning natijasi <b>o‘zaro TO‘G‘RI</b> mos berilgan qatorlarni aniqlang.<table class=\"info-table multi-col\" style=\"margin:8px 0;\"><tr><th>№</th><th>Voqea</th><th>Natija</th></tr><tr><td>1</td><td>1507-yilda Shayboniyxonning Hirotni egallashi</td><td>Xurosonda Temuriylar hukmronligining tugashi</td></tr><tr><td>2</td><td>1648-yilda Vestfaliya tinchlik shartnomasi imzolanishi</td><td>Yetti yillik urushning yakunlanishi</td></tr><tr><td>3</td><td>1868-yilda Zirabuloq shartnomasi imzolanishi</td><td>Buxoro amirligining Rossiya imperiyasi vassaliga aylanishi</td></tr><tr><td>4</td><td>1905–1907-yillardagi Birinchi rus inqilobi</td><td>Rossiyada Davlat Dumasining ta’sis etilishi</td></tr><tr><td>5</td><td>1873-yilda Gandimiyon shartnomasi imzolanishi</td><td>Qo‘qon xonligining tugatilishi</td></tr><tr><td>6</td><td>1945-yilda San-Fransisko konferensiyasi o‘tkazilishi</td><td>BMT Ustavining tasdiqlanishi</td></tr></table>","o":["1, 3, 4, 6","1, 2, 4, 6","2, 3, 5, 6","1, 3, 5, 6"],"a":0,"e":"1, 3, 4, 6-qatorlar to‘g‘ri. 2-qator noto‘g‘ri: 1648-yil Vestfaliya sulhi O‘ttiz yillik urushni yakunlagan. 5-qator noto‘g‘ri: 1873-yil Gandimiyon shartnomasi Xiva xonligini Rossiya vassaliga aylantirgan."},{"num":19,"type":"mcq","q":"Jadvalda harflar bilan belgilangan kataklarga mos ma’lumotlarni qo‘yib, to‘g‘ri javobni toping.<table class=\"info-table multi-col\" style=\"margin:8px 0;\"><tr><th>Asr</th><th>O‘zbekiston tarixidagi voqea</th><th>Jahon tarixidagi voqea</th></tr><tr><td><b>a</b></td><td>Amir Temurning Anqara jangidagi g‘alabasi</td><td><b>b</b></td></tr><tr><td>XVI</td><td><b>c</b></td><td><b>d</b></td></tr><tr><td><b>e</b></td><td>Qo‘qon xonligiga asos solinishi</td><td><b>f</b></td></tr><tr><td>XIX</td><td><b>g</b></td><td>Germaniya imperiyasining e’lon qilinishi</td></tr></table><br><b>Ma’lumotlar:</b> 1) XV asr; 2) XVII asr; 3) XVIII asr; 4) «Yuz yillik urush»ning yakunlanishi; 5) Shayboniyxonning Movarounnahrni egallashi; 6) F. Magellan dunyo bo‘ylab sayohatining boshlanishi; 7) AQSH Mustaqillik deklaratsiyasining qabul qilinishi; 8) Toshkentning Rossiya imperiyasi tomonidan bosib olinishi; 9) Yevropada O‘ttiz yillik urushning boshlanishi.","o":["a-2, b-4, c-5, d-9, e-3, f-6, g-8","a-1, b-9, c-5, d-6, e-2, f-7, g-8","a-1, b-4, c-8, d-6, e-3, f-7, g-5","a-1, b-4, c-5, d-6, e-3, f-7, g-8"],"a":3,"e":"XV asr (a-1): Anqara jangi (1402) va Yuz yillik urush yakuni (1453, b-4); XVI asr: Shayboniyxonning Movarounnahrni egallashi (1500–1501, c-5) va Magellan sayohati (1519, d-6); XVIII asr (e-3): Qo‘qon xonligi (1709) va AQSH Mustaqillik deklaratsiyasi (1776, f-7); XIX asr: Toshkent bosib olinishi (1865, g-8) va Germaniya imperiyasi (1871)."},{"num":20,"type":"mcq","q":"Quyida berilgan ma’lumotlarni tahlil qilib, Eyler-Venn diagrammasiga mos keladigan javobni aniqlang.<div style=\"text-align:center;margin:10px 0;\"><svg viewBox=\"0 0 360 155\" style=\"max-width:340px;width:100%;height:auto;\"><text x=\"95\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#182d49\">Somoniylar</text><text x=\"265\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#182d49\">Qoraxoniylar</text><circle cx=\"125\" cy=\"90\" r=\"56\" fill=\"rgba(29,78,216,0.10)\" stroke=\"#182d49\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"90\" r=\"56\" fill=\"rgba(16,185,129,0.12)\" stroke=\"#182d49\" stroke-width=\"2\"/><text x=\"102\" y=\"95\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#182d49\">I</text><text x=\"180\" y=\"95\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#182d49\">III</text><text x=\"258\" y=\"95\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#182d49\">II</text></svg></div><b>a)</b> Asoschisi Ismoil Somoniyning bobosi Somonxudot bo‘lib, davlatni amirlar boshqargan;<br><b>b)</b> Asoschisi Abdulkarim Sotuq Bug‘roxon bo‘lgan;<br><b>c)</b> Movarounnahr hududida hukmronlik qilgan;<br><b>d)</b> Islom dini davlat dini bo‘lgan va madaniyat gullab-yashnagan;<br><b>e)</b> 10 ta devon orqali markazlashgan boshqaruv tizimi yaratilgan;<br><b>f)</b> Mamlakat Sharqiy va G‘arbiy xoqonliklarga bo‘linib ketgan.","o":["I-b, e; II-a, f; III-c, d","I-a, f; II-b, e; III-c, d","I-a, c; II-b, d; III-e, f","I-a, e; II-b, f; III-c, d"],"a":3,"e":"Faqat Somoniylarga xos (I): Somonxudot/amirlar (a), 10 ta devon (e). Faqat Qoraxoniylarga xos (II): Abdulkarim Sotuq Bug‘roxon (b), Sharqiy va G‘arbiy xoqonlikka bo‘linish (f). Ikkalasiga umumiy (III): Movarounnahrda hukmronlik (c) va islom madaniyati rivoji (d)."},{"num":21,"type":"mcq","q":"Muqaddas Rim imperiyasida 1356-yilda imperator Karl IV tomonidan qabul qilinib, imperatorni 7 nafar kurfyurst (saylovchi knyaz) tomonidan saylash tartibini va knyazlarning siyosiy mustaqilligini qonunlashtirgan tarixiy hujjat qanday nomlanadi?","o":["«Buyuk ozodlik xartiyasi»","«Vorms konkordati»","«Oltin bulla»","«Nant edikti»"],"a":2,"e":"1356-yilda Karl IV tomonidan e’lon qilingan «Oltin bulla» Muqaddas Rim imperiyasida imperatorni 7 kurfyurst saylashini va Germaniyaning siyosiy tarqoqligini mustahkamlagan."},{"num":22,"type":"mcq","q":"Buxoro xonligida 1557–1598-yillarda (dastlab amalda, 1583-yildan rasman xon sifatida) hukmronlik qilib, markazlashgan davlatni mustahkamlagan va «Abdullaxon bandi» suv omborini qurdirgan hukmdor kim?","o":["Abdullaxon II","Imomqulixon","Ubaydullaxon","Subhonqulixon"],"a":0,"e":"Shayboniy Abdullaxon II (1557–1598) markazlashgan Buxoro xonligini kuchaytirib, pul islohoti o‘tkazgan, «Abdullaxon bandi» va ko‘plab rabot-madrasalar qurdirgan."},{"num":23,"type":"mcq","q":"Quyidagi ilmiy-texnik kashfiyotlardan qaysilari <b>Jahon urushlari oralig‘ida (1918–1939)</b> amalga oshirilgan?<br><br>1) Insulinning kashf etilishi (F. Banting, J. Makleod);<br>2) Penitsillinning kashf etilishi (A. Fleming);<br>3) Toshkentda B. Grabovskiy va I. Belyanskiy tomonidan elektron televideniye tajribasining o‘tkazilishi;<br>4) Yarimo‘tkazgichli integral mikrosxemaning yaratilishi (D. Kilbi, R. Noys);<br>5) Lazerning kashf etilishi (N. Basov, A. Proxorov, Ch. Tauns).","o":["2, 3, 5","1, 2, 3","1, 3, 4","1, 2, 4"],"a":1,"e":"Insulin (1921), penitsillin (1928) va Toshkentdagi elektron televideniye tajribasi (1928) jahon urushlari oralig‘ida yaratilgan. Integral mikrosxema (1959) va lazer (1960) esa Ikkinchi jahon urushidan keyin kashf etilgan."},{"num":24,"type":"mcq","q":"O‘zbekiston Respublikasi Bosh vaziri lavozimida faoliyat yuritgan rahbarlarning to‘g‘ri xronologik ketma-ketligini aniqlang.<br><br>1) Shavkat Mirziyoyev; 2) Abdulhoshim Mutalov; 3) Abdulla Aripov; 4) O‘tkir Sultonov.","o":["4, 2, 1, 3","2, 1, 4, 3","2, 4, 1, 3","2, 4, 3, 1"],"a":2,"e":"O‘zbekiston Bosh vazirlari: Abdulhoshim Mutalov (1992–1995) → O‘tkir Sultonov (1995–2003) → Shavkat Mirziyoyev (2003–2016) → Abdulla Aripov (2016-yildan)."},{"num":25,"type":"mcq","q":"Tarixiy-mantiqiy bog‘liqlik (davlat — voqea — hukmdor) <b>TO‘G‘RI</b> berilgan javobni toping.","o":["Afg‘oniston — Dyurand chizig‘i bitimining imzolanishi — amir Abdurahmonxon","Xitoy — Simonoseki sulhining imzolanishi — Sun Yatsen","Usmoniylar imperiyasi — San-Stefano sulhining imzolanishi — Sulton Abdulaziz","Rossiya — Birinchi rus inqilobining boshlanishi — Aleksandr III"],"a":0,"e":"1893-yilgi Dyurand chizig‘i bitimi Afg‘oniston amiri Abdurahmonxon (1880–1901) davrida imzolangan. Simonoseki (1895) — Sin sulolasi; San-Stefano (1878) — Sulton Abdulhamid II; Birinchi rus inqilobi (1905) — Nikolay II."},{"num":26,"type":"mcq","q":"Quyida berilgan ma’lumotlarni o‘qing va to‘g‘ri yakuniy xulosani toping.<br><br><b>I.</b> 1989-yil 9-noyabrda Berlin devori quladi.<br><b>II.</b> 1993-yil 1-yanvardan Chexiya va Slovakiya mustaqil davlatlari vujudga keldi.<br><b>III.</b> 2002-yilda Buyuk Britaniya yevro valyutasiga o‘tgan birinchi davlat bo‘ldi.<br><b>IV.</b> 2009-yilda tashkil topgan BRIKSning dastlabki besh a’zosidan biri Braziliya edi.<br><b>V.</b> 2020-yil 31-yanvarda Buyuk Britaniya rasman Yevropa Ittifoqidan chiqdi (Breksit).","o":["I-to‘g‘ri; II-noto‘g‘ri; III-noto‘g‘ri; IV-to‘g‘ri; V-to‘g‘ri","I-to‘g‘ri; II-to‘g‘ri; III-to‘g‘ri; IV-to‘g‘ri; V-noto‘g‘ri","I-to‘g‘ri; II-to‘g‘ri; III-noto‘g‘ri; IV-to‘g‘ri; V-to‘g‘ri","I-noto‘g‘ri; II-to‘g‘ri; III-noto‘g‘ri; IV-to‘g‘ri; V-to‘g‘ri"],"a":2,"e":"I, II, IV, V — to‘g‘ri. III — noto‘g‘ri: 2002-yilda yevro joriy etilganda Buyuk Britaniya unga qo‘shilmay, funt sterlingni saqlab qolgan."},{"num":27,"type":"mcq","q":"1938-yil 4-oktyabrda Toshkent atrofida bir kunda otib tashlangan o‘zbek adabiyoti va madaniyatining uch yorqin namoyandasi kimlar edi?","o":["Abdurauf Fitrat, Abdulhamid Cho‘lpon va Abdulla Qodiriy","Munavvarqori, Mahmudxo‘ja Behbudiy va Abdulla Avloniy","Oybek, Maqsud Shayxzoda va Shukrullo","Usmon Nosir, Hamza va G‘afur G‘ulom"],"a":0,"e":"Abdurauf Fitrat, Abdulhamid Cho‘lpon va Abdulla Qodiriy 1938-yil 4-oktyabrda bir kunda otib tashlanganlar."},{"num":28,"type":"mcq","q":"Ikkinchi jahon urushi yillarida O‘zbekistonlik jangchilar va front orti fidoyilari haqidagi <b>TO‘G‘RI</b> ma’lumotlarni belgilang.<br><br>1) 1942-yil 27-martda Qo‘chqor Turdiyev birinchi o‘zbek Sovet Ittifoqi Qahramoni bo‘ldi;<br>2) Snayper Zebo G‘aniyeva 129 nafar fashistni yo‘q qildi;<br>3) General-mayor Sobir Rahimov 1945-yil martda Dansig ostonasida halok bo‘ldi;<br>4) O‘zbekiston SSR Fanlar akademiyasi 1945-yilda tashkil etildi;<br>5) Birinchi o‘zbek uchuvchisi Abdusamat Taymetov 1945-yil 9-mayda Kapitulyatsiya Aktini Moskvaga olib kelgan ekipaj safida edi.","o":["1, 2, 3, 5","1, 2, 4, 5","2, 3, 4, 5","1, 3, 4"],"a":0,"e":"1, 2, 3, 5 — to‘g‘ri. 4-band noto‘g‘ri: O‘zbekiston SSR Fanlar akademiyasi 1945-yilda emas, 1943-yil 4-noyabrda tashkil etilgan (birinchi prezidenti — T. Qori-Niyoziy)."},{"num":29,"type":"mcq","q":"1498-yilda Afrikaning janubini aylanib o‘tib, Hindistonning Kalikut portiga yetib borgan va Yevropadan Hindistonga dengiz yo‘lini ochgan portugaliyalik dengizchi kim?","o":["Xristofor Kolumb","Fernando Magellan","Vasko da Gama","Bartolomeu Diash"],"a":2,"e":"Vasko da Gama 1498-yilda Afrikani aylanib o‘tib Hindistonning Kalikut shahriga yetib borgan."},{"num":30,"type":"mcq","q":"Tarixiy asarlar va ularning mualliflari to‘g‘ri moslashtirilgan javobni toping.<br><br><b>1)</b> «Buxoro tarixi»; <b>2)</b> «Zafarnoma»; <b>3)</b> «Boburnoma»; <b>4)</b> «Shajarayi turk».<br><br><b>a)</b> Sharafiddin Ali Yazdiy; <b>b)</b> Abu Bakr Narshaxiy; <b>c)</b> Abulg‘oziy Bahodirxon; <b>d)</b> Zahiriddin Muhammad Bobur; <b>e)</b> Hofiz Tanish al-Buxoriy; <b>f)</b> Ahmad Donish.","o":["1-b, 2-c, 3-d, 4-f","1-b, 2-a, 3-e, 4-c","1-b, 2-a, 3-d, 4-c","1-e, 2-a, 3-d, 4-c"],"a":2,"e":"«Buxoro tarixi» — Abu Bakr Narshaxiy (1-b); «Zafarnoma» — Sharafiddin Ali Yazdiy (2-a); «Boburnoma» — Z. M. Bobur (3-d); «Shajarayi turk» — Abulg‘oziy Bahodirxon (4-c)."},{"num":31,"type":"mcq","q":"Olimlar va ularning ilmiy kashfiyotlari to‘g‘ri moslashtirilgan javobni toping.<br><br><b>1)</b> Dmitriy Mendeleyev; <b>2)</b> Maks Plank; <b>3)</b> Albert Eynshteyn; <b>4)</b> Jon Keyns.<br><br><b>a)</b> Nisbiylik nazariyasi;<br><b>b)</b> Kimyoviy elementlar davriy jadvali;<br><b>c)</b> Kvant nazariyasi;<br><b>d)</b> Makroiqtisodiyot nazariyasi;<br><b>e)</b> Pasterizatsiya usuli;<br><b>f)</b> Bug‘ mashinasi.","o":["1-e, 2-c, 3-a, 4-f","1-b, 2-c, 3-a, 4-d","1-b, 2-a, 3-c, 4-d","1-b, 2-d, 3-a, 4-c"],"a":1,"e":"D. Mendeleyev — davriy jadval (1869, 1-b); M. Plank — kvant nazariyasi (2-c); A. Eynshteyn — nisbiylik nazariyasi (3-a); J. Keyns — makroiqtisodiyot nazariyasi (4-d)."},{"num":32,"type":"mcq","q":"1920-yilda Fayzulla Xo‘jayev raisligida tuzilgan <b>BXSR Xalq Nozirlar Sho‘rosi</b> a’zolari va ular egallagan lavozimlar to‘g‘ri moslashtirilgan javobni toping.<br><br><b>1)</b> Qori Yo‘ldosh Po‘latov; <b>2)</b> Muxtorjon Saidjonov; <b>3)</b> Mukammal Burhonov; <b>4)</b> Mirzo Muhiddin Mansurov.<br><br><b>a)</b> Ichki ishlar noziri;<br><b>b)</b> Maorif noziri;<br><b>c)</b> Savdo va sanoat noziri;<br><b>d)</b> Adliya noziri;<br><b>e)</b> Harbiy ishlar noziri;<br><b>f)</b> Moliya noziri.","o":["1-e, 2-a, 3-d, 4-f","1-b, 2-a, 3-f, 4-c","1-b, 2-a, 3-d, 4-c","1-b, 2-d, 3-a, 4-c"],"a":2,"e":"1920-yilgi BXSR Xalq Nozirlar Sho‘rosida: Qori Yo‘ldosh Po‘latov — maorif noziri (1-b), Muxtorjon Saidjonov — ichki ishlar noziri (2-a), Mukammal Burhonov — adliya noziri (3-d), Mirzo Muhiddin Mansurov — savdo va sanoat noziri (4-c)."},{"num":33,"type":"match","groupIntro":"<b>33–35-test topshiriqlariga mos keluvchi javoblarni (A–F) variantlaridan tanlang.</b>","sharedOptions":["A) «Turkiy guliston yoxud axloq» asari va «Turon» teatr truppasi asoschisi","B) «O‘rta Osiyo jadidlarining otasi», «Padarkush» pyesasi muallifi","C) «Adibi avval», «Adibi soniy» darsliklari muallifi, «Sho‘royi islomiya» rahbari","D) Xiva jadidchiligining so‘l oqimi rahbari, qozikalon","E) Birinchi oliy ma’lumotli o‘zbek advokati","F) Qrim-tatar ma’rifatparvari, «Tarjimon» gazetasi noshiri"],"q":"Mahmudxo‘ja Behbudiy","a":1,"e":"Mahmudxo‘ja Behbudiy (1875–1919) — «O‘rta Osiyo jadidlarining otasi» va ilk o‘zbek dramasi «Padarkush» muallifi (B)."},{"num":34,"type":"match","q":"Munavvarqori Abdurashidxonov","a":2,"e":"Munavvarqori Abdurashidxonov (1878–1931) — «Adibi avval», «Adibi soniy», «Yer yuzi» darsliklari muallifi va 1917-yil martida tuzilgan «Sho‘royi islomiya» rahbari (C)."},{"num":35,"type":"match","q":"Abdulla Avloniy","a":0,"e":"Abdulla Avloniy (1878-yil Toshkentda tug‘ilgan) — «Turkiy guliston yoxud axloq» asari, «Shuhrat» gazetasi va «Turon» teatr truppasi asoschisi (A)."},{"num":36,"type":"open","context":"Qadimgi O‘rta Osiyo xalqlari Ahamoniylar va Makedoniyalik Aleksandr bosqiniga qarshi mardona kurash olib borganlar.","parts":[{"label":"a","q":"Mil. avv. 530-yilda Ahamoniylar shohi Kir II qo‘shinini tor-mor etgan massagetlar malikasining ismini yozing.","answers":["TO‘MARIS","TOMARIS","TUMARIS"],"display":"TO‘MARIS"},{"label":"b","q":"Mil. avv. 329–327-yillarda Makedoniyalik Aleksandrga qarshi Sug‘diyonada ozodlik kurashiga boshchilik qilgan xalq qahramonining ismini yozing.","answers":["SPITAMEN","SPITAMAN"],"display":"SPITAMEN"}],"e":"a) Massagetlar malikasi To‘maris mil. avv. 530-yilda Kir II ni yenggan. b) Spitamen mil. avv. 329–327-yillarda Makedoniyalik Aleksandrga qarshi kurashgan."},{"num":37,"type":"open","context":"IX–X asrlarda Movarounnahr va Xurosonda ilm-fan, madaniyat hamda davlatchilik yuksak darajada rivojlangan Birinchi Renessans davri kechdi.","parts":[{"label":"a","q":"«Al-jabr val-muqobala» asari bilan algebra faniga asos solgan va «Bayt ul-hikma»ga rahbarlik qilgan buyuk alloma nomini yozing.","answers":["MUHAMMAD AL-XORAZMIY","AL-XORAZMIY","XORAZMIY","MUHAMMAD IBN MUSO AL-XORAZMIY","MUSO AL-XORAZMIY"],"display":"MUHAMMAD AL-XORAZMIY"},{"label":"b","q":"«Tib qonunlari» asarini yaratib, Yevropada Avitsenna nomi bilan tanilgan buyuk tabib va faylasuf nomini yozing.","answers":["ABU ALI IBN SINO","IBN SINO"],"display":"ABU ALI IBN SINO"}],"e":"a) Muhammad al-Xorazmiy algebra faniga asos solgan. b) Abu Ali ibn Sino (980–1037) besh jildli «Tib qonunlari» asari muallifidir."},{"num":38,"type":"open","context":"Dehli sultonligi (1206–1526) Shimoliy Hindistonda turkiy sulolalar tomonidan barpo etilgan qudratli davlat bo‘lgan.","parts":[{"label":"a","q":"Panjob, Sind va Bengaliyani Dehli sultonligi tarkibiga qo‘shgan hamda sultonlik shuhratini Hindiston chegaralaridan tashqariga chiqargan hukmdor nomini yozing.","answers":["SHAMSIDDIN ELTUTMISH","ELTUTMISH","SHAMSIDDIN ILTUTMISH","ILTUTMISH"],"display":"SHAMSIDDIN ELTUTMISH"},{"label":"b","q":"Ushbu hukmdorni mustaqil sulton sifatida rasman e’tirof etib yorliq yuborgan Bag‘dod xalifasi nomini yozing.","answers":["AL-MUSTANSIR","MUSTANSIR","AL MUSTANSIR","AL-MUSTANSIR BILLOH"],"display":"AL-MUSTANSIR"}],"e":"a) SHAMSIDDIN ELTUTMISH (1211–1236) Panjob, Sind va Bengaliyani bo‘ysundirgan. b) Bag‘dod xalifasi AL-MUSTANSIR 1229-yilda uni mustaqil sulton sifatida e’tirof etgan."},{"num":39,"type":"open","context":"XV asrda Temuriylar davlati hududida ilm-fan va madaniyat yuksak cho‘qqiga ko‘tarildi.","parts":[{"label":"a","q":"1409–1449-yillarda Movarounnahrni boshqarib, Samarqandda rasadxona qurdirgan va «Ziji jadidi Ko‘ragoniy» asarini yaratgan alloma hukmdor nomini yozing.","answers":["MIRZO ULUG‘BEK","ULUG‘BEK","MUHAMMAD TARAG‘AY"],"display":"MIRZO ULUG‘BEK"},{"label":"b","q":"Mirzo Ulug‘bekning eng sodiq shogirdi bo‘lib, uning vafotidan so‘ng «Zij» asarini va kutubxonasini saqlab qolgan mashhur astronom olim nomini yozing.","answers":["ALI QUSHCHI","ALOUDDIN ALI QUSHCHI"],"display":"ALI QUSHCHI"}],"e":"a) Mirzo Ulug‘bek 1424–1429-yillarda Samarqand rasadxonasini qurdirib, 1018 yulduz jadvalini («Zij») tuzgan. b) Uning shogirdi Ali Qushchi «Zij»ni saqlab qolib, Istanbulda targ‘ib qilgan."},{"num":40,"type":"open","context":"XVIII asr o‘rtalarida O‘rta Osiyodagi Buxoro va Qo‘qon xonliklarida yangi sulolalar mustahkamlandi.","parts":[{"label":"a","q":"1756-yilda Buxoroda o‘zini amir deb e’lon qilib, Mang‘itlar sulolasi hukmronligini rasman boshlab bergan hukmdor nomini yozing.","answers":["MUHAMMAD RAHIMBIY","MUHAMMAD RAHIMXON","MUHAMMAD RAHIM"],"display":"MUHAMMAD RAHIMBIY (MUHAMMAD RAHIMXON)"},{"label":"b","q":"1709-yilda Farg‘ona vodiysida Buxoro xonligidan ajralib chiqib, Qo‘qon xonligiga (Minglar sulolasi) asos solgan hukmdor nomini yozing.","answers":["SHOHRUXBIY","SHOHRUX"],"display":"SHOHRUXBIY"}],"e":"a) Muhammad Rahimbiy 1756-yilda Buxoro amirligida Mang‘itlar sulolasini rasman o‘rnatgan. b) Shohruxbiy 1709-yilda Qo‘qon xonligiga asos solgan."},{"num":41,"type":"open","context":"Amir Temur saltanatida moliya va soliq tizimi qat’iy tartibga solinib, urush va tinchlik davrlari uchun alohida soliq turlari belgilangan.","parts":[{"label":"a","q":"Harbiy yurishlar davomida mag‘lub etilgan aholidan olingan soliq nomini yozing.","answers":["MOL-U OMON","MOLI OMON","MOLU OMON","MOL OMON"],"display":"MOL-U OMON"},{"label":"b","q":"Favqulodda safarbarlik vaqtida aholidan olingan soliq nomini yozing.","answers":["AVORIZOT","AVORIZ"],"display":"AVORIZOT"}],"e":"a) MOL-U OMON — harbiy yurishlarda mag‘lub bo‘lgan hudud aholisidan olinadigan soliq. b) AVORIZOT — favqulodda safarbarlik vaqtida yig‘iladigan soliq turi."},{"num":42,"type":"open","context":"1920-yilda Buxoro amirligi va Xiva xonligi tugatilib, ularning o‘rnida Xalq Sovet Respublikalari (BXSR va XXSR) tuzildi.","parts":[{"label":"a","q":"1920-yil 6-oktyabrda tuzilgan Buxoro Xalq Sovet Respublikasi (BXSR) Xalq Nozirlar Kengashining birinchi raisi kim bo‘lgan?","answers":["FAYZULLA XO‘JAYEV","F. XO‘JAYEV"],"display":"FAYZULLA XO‘JAYEV"},{"label":"b","q":"1920-yil 27–30-aprelda tuzilgan Xorazm Xalq Sovet Respublikasi (XXSR) Xalq Nozirlar Kengashining birinchi raisi kim bo‘lgan?","answers":["POLVONNIYOZ HOJI YUSUPOV","POLVONNIYOZ YUSUPOV","P. YUSUPOV"],"display":"POLVONNIYOZ HOJI YUSUPOV"}],"e":"a) BXSR XNK birinchi raisi — Fayzulla Xo‘jayev. b) XXSR XNK birinchi raisi — Polvonniyoz hoji Yusupov."},{"num":43,"type":"open","context":"XX asr ikkinchi yarmida mustamlaka tizimi qulab, yangi mustaqil davlatlar vujudga keldi hamda fan-texnika inqilobi jadallashdi.","parts":[{"label":"a","q":"1980-yilda Afrikadagi sobiq Janubiy Rodeziya o‘rnida tashkil topgan yangi mustaqil davlat nomini yozing.","answers":["ZIMBABVE","ZIMBABVE RESPUBLIKASI"],"display":"ZIMBABVE"},{"label":"b","q":"1954-yilda dunyodagi ilk atom elektr stansiyasi (AES) ishga tushirilgan shahar nomini yozing.","answers":["OBNINSK","OBNINSK SHAHRI"],"display":"OBNINSK"}],"e":"a) 1980-yilda Rodeziya o‘rnida mustaqil ZIMBABVE davlati tashkil topgan. b) 1954-yilda dunyodagi ilk AES OBNINSK shahrida ishga tushirilgan."},{"num":44,"type":"open","context":"XX asr ikkinchi yarmida Yevropa va Osiyoda iqtisodiy tiklanish hamda siyosiy integratsiya jarayonlari jadal kechdi.","parts":[{"label":"a","q":"1963-yilda K. Adenauer o‘rniga GFR kansleri bo‘lgan va «nemis iqtisodiy mo‘jizasining otasi» deb e’tirof etilgan arbob nomini yozing.","answers":["LYUDVIG ERHARD","ERHARD","L. ERHARD"],"display":"LYUDVIG ERHARD"},{"label":"b","q":"Mao Szedun vafotidan so‘ng Xitoyda «to‘rtta modernizatsiya» konsepsiyasini ishlab chiqqan va islohotlar «otasi» deb atalgan davlat arbobi nomini yozing.","answers":["DEN SYAOPIN","DENG SYAOPIN"],"display":"DEN SYAOPIN"}],"e":"a) Lyudvig Erhard — «nemis iqtisodiy mo‘jizasining otasi». b) Den Syaopin — Xitoyda «to‘rtta modernizatsiya» va bozor islohotlarining muallifi."},{"num":45,"type":"open","context":"Mustaqil O‘zbekiston Respublikasi 1991-yil 31-avgustdan boshlab o‘z milliy davlatchiligini mustahkamlash va islohotlar yo‘lidan bormoqda.","parts":[{"label":"a","q":"1992-yil 10-dekabrda qabul qilingan O‘zbekiston Respublikasi Davlat madhiyasi matni (1) va musiqasi (2) mualliflarini yozing (vergul bilan).","answers":["ABDULLA ORIPOV, MUTAL BURHONOV","ABDULLA ORIPOV VA MUTAL BURHONOV","A. ORIPOV, M. BURHONOV","ABDULLA ORIPOV, MUTAVAKKIL BURHONOV"],"display":"ABDULLA ORIPOV, MUTAL BURHONOV"},{"label":"b","q":"2023-yil 30-aprel referendumida qabul qilingan yangi tahrirdagi O‘zbekiston Respublikasi Konstitutsiyasi qaysi sanadan (kun, oy, yil) kuchga kirgan?","answers":["2023-YIL 1-MAY","1-MAY 2023","1-MAY 2023-YIL","01.05.2023","1.05.2023"],"display":"2023-YIL 1-MAY"}],"e":"a) Davlat madhiyasi matnini Abdulla Oripov, musiqasini Mutal Burhonov yaratgan (1992-yil 10-dekabr). b) Yangi tahrirdagi Konstitutsiya 2023-yil 1-maydan kuchga kirgan."}]};
+window.TARIX_MILLIY_SERTIFIKAT["v1"] = {
+  "title": "1-variant. Milliy sertifikat namunasidagi test",
+  "durationMinutes": 90,
+  "questions": [
+    {
+      "num": 1,
+      "type": "mcq",
+      "q": "Qadimgi dunyo tarixiga oid hukmdor va uning faoliyati oʻrtasidagi <b>NOMUVOFIQLIKNI</b> (xato juftlikni) aniqlang.",
+      "o": [
+        "Doro I — Behistun qoyatosh bitiklarini yozdirgan Ahamoniylar shohi",
+        "Ashoka — Mauriya davlatida buddizm dinini keng yoyishga homiylik qilgan hukmdor",
+        "Sin Shixuandi — Xitoyda yagona pul, oʻlchov va yozuv tizimini joriy etgan imperator",
+        "Xammurapi — Ossuriya davlatida ilk yozma qonunlar toʻplamini tuzdirgan podsho"
+      ],
+      "a": 3,
+      "e": "Xammurapi (mil. avv. 1792–1750) Ossuriya emas, Qadimgi Bobil podshosi boʻlgan va mashhur qonunlar toʻplamini Bobil davlatida tuzdirgan."
+    },
+    {
+      "num": 2,
+      "type": "mcq",
+      "q": "Qadimgi Oʻrta Osiyo davlatlari tarixiga oid toʻgʻri hukmlarni aniqlang.<br><i>1) Davan davlati Xitoy manbalarida «samoviy otlar» yetishtiruvchi oʻlka sifatida mashhur boʻlgan.<br>2) Qangʻ davlati dastlab Toshkent vohasi va Sirdaryoning oʻrta oqimi hududlarida shakllangan.<br>3) Kushon podsholigi hukmdori Kanishka davrida poytaxt Peshovarga koʻchirilib, buddizm keng tarqalgan.<br>4) Yunon-Baqtriya davlati milodiy III asrda Sosoniylar tomonidan tugatilgan.</i>",
+      "o": [
+        "1, 2, 3",
+        "1, 2, 4",
+        "2, 3, 4",
+        "1, 3, 4"
+      ],
+      "a": 0,
+      "e": "1, 2 va 3-hukmlar toʻgʻri. 4-hukm xato: Yunon-Baqtriya davlati mil. avv. II asrda koʻchmanchi yuechji qabilalari hujumi oqibatida barham topgan."
+    },
+    {
+      "num": 3,
+      "type": "mcq",
+      "q": "Miloddan avvalgi 216-yilda Kanna jangida Rim qoʻshinlarini tor-mor etgan karfagenlik sarkarda va miloddan avvalgi 202-yilda Zama jangida unga hal qiluvchi magʻlubiyat yetkazgan Rim qoʻmondoni toʻgʻri koʻrsatilgan javobni toping.",
+      "o": [
+        "Gamilkar Barka — Yuliy Sezar",
+        "Gannibal — Ssipion Afrikanskiy",
+        "Spartak — Mark Krass",
+        "Pirr — Gney Pompey"
+      ],
+      "a": 1,
+      "e": "Ikkinchi Puni urushi davrida karfagenlik Gannibal mil. avv. 216-yilda Kanna jangida zafar quchgan, mil. avv. 202-yilda esa Zama jangida Rim sarkardasi Ssipion Afrikanskiydan yengilgan."
+    },
+    {
+      "num": 4,
+      "type": "mcq",
+      "q": "VI asrning 60-yillarida (563–567) Eftaliylar davlatining qulashiga bevosita sabab boʻlgan harbiy-siyosiy ittifoq qaysi ikki davlat oʻrtasida tuzilgan edi?",
+      "o": [
+        "Turk xoqonligi va Sosoniylar Eroni",
+        "Turk xoqonligi va Vizantiya imperiyasi",
+        "Sosoniylar Eroni va Arab xalifaligi",
+        "Gʻarbiy Turk xoqonligi va Tan imperiyasi"
+      ],
+      "a": 0,
+      "e": "563–567-yillarda Turk xoqonligi (Istami yabgʻu) va Sosoniylar Eroni (Xusrav I Anushirvon) oʻrtasidagi harbiy ittifoq Eftaliylar davlatini magʻlub etib, uning hududlarini Amudaryo boʻylab taqsimlab olgan."
+    },
+    {
+      "num": 5,
+      "type": "mcq",
+      "q": "843-yilda imzolangan Verden shartnomasining Yevropa tarixidagi asosiy oqibati nima boʻldi?",
+      "o": [
+        "Gʻarbiy Rim imperiyasi rasman barham topdi",
+        "Buyuk Karl imperiyasi uch qismga boʻlinib, boʻlajak Fransiya, Germaniya va Italiya davlatlariga asos solindi",
+        "Angliya va Fransiya oʻrtasida Yuz yillik urush boshlandi",
+        "Muqaddas Rim imperiyasi tashkil topdi"
+      ],
+      "a": 1,
+      "e": "843-yilgi Verden shartnomasiga koʻra Buyuk Karl imperiyasi uning nabiralari (Lotar, Lyudovik va Karl) oʻrtasida uch qismga boʻlinib, boʻlajak Fransiya, Germaniya va Italiya davlatlariga zamin yaratildi."
+    },
+    {
+      "num": 6,
+      "type": "mcq",
+      "q": "Somoniylar davlati markaziy boshqaruv tizimidagi devonlar va ularning vazifalari toʻgʻri moslashtirilgan javobni aniqlang.<br><i>1) Mustavfiy devoni; 2) Sohibi shurat devoni; 3) Amid ul-mulk devoni.<br>a) moliya va xazina kirim-chiqim ishlari;<br>b) harbiy qoʻshin va shahar tartibotini nazorat qilish;<br>c) davlat hujjatlari va elchilik aloqalarini yuritish.</i>",
+      "o": [
+        "1-a, 2-b, 3-c",
+        "1-b, 2-a, 3-c",
+        "1-c, 2-b, 3-a",
+        "1-a, 2-c, 3-b"
+      ],
+      "a": 0,
+      "e": "Somoniylarda mustavfiy devoni moliya va xazinani, sohibi shurat harbiy qism va tartibotni, amid ul-mulk esa davlat hujjatlari hamda elchilik ishlarini boshqargan."
+    },
+    {
+      "num": 7,
+      "type": "mcq",
+      "q": "1215-yilda Angliya qiroli Ioann Yersiz baronlar, ritsarlar va shaharliklar bosimi ostida imzolashga majbur boʻlgan tarixiy hujjat qanday nomlanadi?",
+      "o": [
+        "«Verden shartnomasi»",
+        "«Buyuk ozodlik xartiyasi»",
+        "«Oltin bulla»",
+        "«Nant edikti»"
+      ],
+      "a": 1,
+      "e": "1215-yil 15-iyunda qirol Ioann Yersiz «Buyuk ozodlik xartiyasi»ni (Magna Carta) imzolab, qirol hokimiyatini maʼlum darajada cheklashga majbur boʻlgan."
+    },
+    {
+      "num": 8,
+      "type": "mcq",
+      "q": "Quyidagi voqealardan qaysi biri Amir Temur hukmronligi davriga (1370–1405) tegishli <b>EMAS</b>?",
+      "o": [
+        "1395-yilda Tarak (Terek) daryosi boʻyida Oltin Oʻrda xoni Toʻxtamishxonning magʻlub etilishi",
+        "1398–1399-yillarda Hindistonga yurish qilinib, Dehli sultonligining boʻysundirilishi",
+        "1402-yilda Anqara jangida Usmoniy sultoni Boyazid Yildirim ustidan gʻalaba qozonilishi",
+        "1428-yilda Movarounnahrda mis chaqa pullar islohotining oʻtkazilishi"
+      ],
+      "a": 3,
+      "e": "1428-yildagi mis chaqa pullar islohoti Amir Temur davrida emas, balki uning nabirasi Mirzo Ulugʻbek hukmronligi (1409–1449) davrida amalga oshirilgan."
+    },
+    {
+      "num": 9,
+      "type": "mcq",
+      "q": "XVI asrning ikkinchi yarmida Buxoro xonligida hukmronlik qilgan Abdullaxon II ning davlatni markazlashtirish va iqtisodiyotni mustahkamlash yoʻlidagi faoliyatiga xos boʻlgan bandlarni belgilang.<br><i>1) Kumush va mis tangalarning sofligi hamda qiymatini tartibga soluvchi pul islohoti oʻtkazdi.<br>2) Nurota togʻlari etagida yirik sugʻorish inshooti — Abdullaxon bandini qurdirdi.<br>3) Xonlik poytaxtini Samarqanddan Toshkentga koʻchirdi.<br>4) 1583-yilda rasman butun oʻzbeklar xoni deb eʼlon qilindi.</i>",
+      "o": [
+        "1, 2, 4",
+        "1, 3, 4",
+        "2, 3, 4",
+        "1, 2, 3"
+      ],
+      "a": 0,
+      "e": "Abdullaxon II davrida poytaxt Buxoro boʻlgan (Toshkentga koʻchirilmagan). Pul islohoti, Abdullaxon bandi qurilishi va 1583-yilda rasman xon deb eʼlon qilinishi uning faoliyatiga xos."
+    },
+    {
+      "num": 10,
+      "type": "mcq",
+      "q": "1648-yilda imzolangan Vestfaliya sulhi qaysi urushga yakun yasadi va qanday geosiyosiy natija berdi?",
+      "o": [
+        "Yuz yillik urushni tugatib, Fransiyani yagona davlatga birlashtirdi",
+        "Oʻttiz yillik urushga yakun yasab, Germaniyaning siyosiy tarqoqligini mustahkamladi va Shveysariya hamda Niderlandiya mustaqilligini tan oldi",
+        "Shimoliy urushni yakunlab, Rossiyaning Boltiq dengiziga chiqishini taʼminladi",
+        "Yetti yillik urushni tugatib, Kanadani Buyuk Britaniyaga oʻtkazdi"
+      ],
+      "a": 1,
+      "e": "1648-yilgi Vestfaliya sulhi Oʻttiz yillik urushga (1618–1648) yakun yasadi, Germaniyadagi 300 dan ortiq knyazlikning mustaqilligini tan oldi hamda Shveysariya va Niderlandiya mustaqilligini rasmiylashtirdi."
+    },
+    {
+      "num": 11,
+      "type": "mcq",
+      "q": "Oʻzbek xonliklarida hokimiyat tepasiga kelgan sulolalar va ularning hukmdorlari toʻgʻri juftlashtirilgan qatorni toping.",
+      "o": [
+        "Mangʻitlar — Eltuzarxon; Qoʻngʻirotlar — Muhammad Rahimbiy; Minglar — Shohruxbiy",
+        "Mangʻitlar — Muhammad Rahimbiy; Qoʻngʻirotlar — Eltuzarxon; Minglar — Shohruxbiy",
+        "Ashtarxoniylar — Amir Shohmurod; Mangʻitlar — Olimxon; Qoʻngʻirotlar — Abulgʻozixon",
+        "Minglar — Muhammad Rahimxon I; Mangʻitlar — Umarxon; Qoʻngʻirotlar — Amir Haydar"
+      ],
+      "a": 1,
+      "e": "Buxoroda Mangʻitlar sulolasiga Muhammad Rahimbiy (1756), Xivada Qoʻngʻirotlar sulolasiga Eltuzarxon (1804), Qoʻqonda Minglar sulolasiga Shohruxbiy (1709) asos solgan."
+    },
+    {
+      "num": 12,
+      "type": "mcq",
+      "q": "1789-yil 26-avgustda Fransiyada Taʼsis majlisi tomonidan qabul qilingan «Inson va fuqaro huquqlari deklaratsiyasi»ning asosiy gʻoyasi nimadan iborat edi?",
+      "o": [
+        "Mutlaq monarxiya va feodal imtiyozlarni saqlab qolish",
+        "Barcha fuqarolarning qonun oldida tengligi, xalq suvereniteti va xususiy mulkning daxlsizligi",
+        "Fransiyada Uchinchi respublikani eʼlon qilish",
+        "Cherkovga mamlakatning barcha yerlarini qaytarib berish"
+      ],
+      "a": 1,
+      "e": "1789-yil 26-avgustda qabul qilingan Deklaratsiya insonlarning tugʻilgandan ozod va tengligi, xalq suvereniteti hamda xususiy mulkning muqaddas va daxlsizligini eʼlon qilgan."
+    },
+    {
+      "num": 13,
+      "type": "mcq",
+      "q": "XIX asrning birinchi yarmida Qoʻqon xoni Umarxon (1810–1822) va Xiva xoni Muhammad Rahimxon I (1806–1825) faoliyatidagi umumiy jihatni aniqlang.",
+      "o": [
+        "Ikkalasi ham Rossiya imperiyasi bilan vassallik shartnomasini imzolagan",
+        "Ikkalasi ham davlat boshqaruvini mustahkamlab, soliq va pul tizimini tartibga solishga qaratilgan islohotlar oʻtkazgan",
+        "Ikkalasi ham poytaxtni boshqa shaharga koʻchirgan",
+        "Ikkalasi ham «Amiriy» taxallusi bilan devon tuzgan"
+      ],
+      "a": 1,
+      "e": "Umarxon ham, Muhammad Rahimxon I ham oʻz xonliklarida markaziy hokimiyatni kuchaytirib, moliya, soliq va pul tizimini tartibga solgan (vassallik keyinroq yuz bergan; «Amiriy» faqat Umarxonning taxallusi)."
+    },
+    {
+      "num": 14,
+      "type": "mcq",
+      "q": "1814–1815-yillardagi Vena kongressi va 1861-yilgi Italiya birlashuvi oʻrtasidagi asosiy tarixiy farq nimada?",
+      "o": [
+        "Vena kongressi Yevropada eski monarxiyalarni tiklashga qaratilgan boʻlsa, 1861-yilgi Italiya qirolligi milliy-ozodlik va birlashuv harakati (Risorjimento) natijasida vujudga keldi",
+        "Vena kongressida Germaniya birlashtirildi, 1861-yilda esa Avstriya-Vengriya tuzildi",
+        "Vena kongressini Napoleon Bonapart chaqirgan, 1861-yilgi birlashuvga esa Otto fon Bismark rahbarlik qilgan",
+        "Har ikkala voqea ham Fransiyada respublika tuzumini oʻrnatishga olib kelgan"
+      ],
+      "a": 0,
+      "e": "Vena kongressi (1814–1815) Napoleon urushlaridan soʻng Yevropada eski monarxik tartib va tarqoqlikni tikladi; 1861-yilgi Italiya qirolligi esa Risorjimento milliy birlashuv harakati mahsuli boʻldi."
+    },
+    {
+      "num": 15,
+      "type": "mcq",
+      "q": "XIX asr oʻrtalarida (Rossiya bosqini arafasida) uch oʻzbek xonligidagi maʼmuriy boʻlinish va bosh qoʻmondon unvonlari toʻgʻri koʻrsatilgan javobni aniqlang.",
+      "o": [
+        "Buxoro — 15 beklik, amirlashkar; Xiva — 40 viloyat, toʻpchiboshi; Qoʻqon — 18 beklik, yasovulboshi",
+        "Buxoro — 40 viloyat, toʻpchiboshi; Xiva — 18 beklik va 2 noiblik, yasovulboshi; Qoʻqon — 15 beklik, amirlashkar",
+        "Buxoro — 40 viloyat, qoʻshbegi; Xiva — 20 beklik, devonbegi; Qoʻqon — 15 viloyat, mingboshi",
+        "Buxoro — 27 beklik, yasovulboshi; Xiva — 18 viloyat, toʻpchiboshi; Qoʻqon — 15 beklik, amirlashkar"
+      ],
+      "a": 1,
+      "e": "10-sinf Oʻzbekiston tarixi (2022) darsligiga koʻra: Buxoroda 40 viloyat (bosh qoʻmondon — toʻpchiboshi), Xivada 18 beklik va 2 noiblik (yasovulboshi), Qoʻqonda 15 beklik (amirlashkar) mavjud boʻlgan."
+    },
+    {
+      "num": 16,
+      "type": "mcq",
+      "q": "Rossiya imperiyasining Oʻrta Osiyoga bosqini davrida imzolangan shartnomalar va ularning shartlari toʻgʻri moslashtirilgan javobni toping.<br><i>1) Zirabuloq shartnomasi (1868-yil 23-iyun)<br>2) Gandimiyon shartnomasi (1873-yil 12-avgust)<br>3) Nasriddinbek taslim shartnomasi (1875-yil 22-sentyabr)<br>a) Namangan va Chust Rossiyaga oʻtdi, 2 mln rubl tovon;<br>b) Xoʻjand, Oʻratepa, Panjikent, Jizzax, Samarqand, Kattaqoʻrgʻon Rossiyaga oʻtdi;<br>c) Amudaryoning oʻng sohili Rossiyaga oʻtdi, 2 mln 200 ming rubl tovon (20 yilda).</i>",
+      "o": [
+        "1-b, 2-c, 3-a",
+        "1-a, 2-b, 3-c",
+        "1-c, 2-a, 3-b",
+        "1-b, 2-a, 3-c"
+      ],
+      "a": 0,
+      "e": "1868-yil Zirabuloq shartnomasi (Buxoro) — 6 shahar (b); 1873-yil Gandimiyon shartnomasi (Xiva) — Amudaryo oʻng sohili va 2,2 mln rubl (c); 1875-yil Nasriddinbek shartnomasi (Qoʻqon) — Namangan, Chust va 2 mln rubl (a)."
+    },
+    {
+      "num": 17,
+      "type": "mcq",
+      "q": "1886-yilda imperator Aleksandr III tasdiqlagan «Turkiston oʻlkasini boshqarish haqidagi Nizom»ga muvofiq amalga oshirilgan oʻzgarishlarni aniqlang.<br><i>1) Zarafshon okrugi Samarqand viloyatiga aylantirildi.<br>2) Qurama uyezdi nomi Toshkent uyezdi deb oʻzgartirildi.<br>3) Rossiyadan koʻchirib keltirilgan rus aholisi dastlabki 5 yil soliqlardan toʻliq ozod qilindi, keyingi 5 yil esa yarmini toʻlaydigan boʻldi.<br>4) Toshkentda Eski shahardan 48, Yangi shahardan 21 deputat saylanadigan Shahar Dumasi tuzildi.</i>",
+      "o": [
+        "1, 2, 3",
+        "1, 2, 4",
+        "2, 3, 4",
+        "1, 3, 4"
+      ],
+      "a": 0,
+      "e": "1, 2 va 3-bandlar 1886-yilgi Nizomga mos. 4-band xato: Toshkent shahar Dumasi 1877-yilda tuzilib, unda Eski shahardan 21 nafar, Yangi shahardan esa 48 nafar deputat saylangan."
+    },
+    {
+      "num": 18,
+      "type": "mcq",
+      "q": "Turkistonda Rossiya imperiyasiga qarshi milliy-ozodlik harakatlari xronologiyasi va rahbarlari toʻgʻri berilgan qatorni aniqlang.",
+      "o": [
+        "1878-yil Mingtepa — Darvishxon; 1885-yil Andijon — Yetimxon; 1898-yil Andijon — Dukchi eshon",
+        "1878-yil Mingtepa — Yetimxon; 1885-yil Andijon — Darvishxon; 1898-yil Andijon — Dukchi eshon va Ziyovuddin maxsum",
+        "1878-yil Jizzax — Damin kulol; 1892-yil Toshkent — Bobo Goʻklan; 1898-yil Andijon — Poʻlatxon",
+        "1885-yil Baljuvon — Yetimxon; 1892-yil Toshkent — Ziyovuddin maxsum; 1898-yil Andijon — Darvishxon"
+      ],
+      "a": 1,
+      "e": "1878-yilda Mingtepaga Yetimxon, 1885-yilda Andijon (Fargʻona) qoʻzgʻoloniga Darvishxon toʻra, 1898-yil Andijon qoʻzgʻoloniga esa Dukchi eshon (Muhammad Ali) va Ziyovuddin maxsum boshchilik qilgan."
+    },
+    {
+      "num": 19,
+      "type": "mcq",
+      "q": "Jadidchilik harakati va uning namoyandalari haqidagi quyidagi maʼlumotlardan qaysi biri <b>XATO</b>?",
+      "o": [
+        "Xiva jadidchiligining oʻng oqimiga bosh vazir Islomxoʻja, soʻl oqimiga esa qozikalon Bobooxun Salimov rahbarlik qilgan",
+        "1908-yilda Buxoroda tuzilgan «Tarbiyai atfol» jamiyati 1911-yilda 15 nafar, 1912-yilda 30 nafar talabani Turkiyaga oʻqishga yuborgan",
+        "Toshkentning «Qoryogʻdi» mahallasidan chiqqan Ubaydullaxoʻja Asadullaxoʻjayev birinchi oliy maʼlumotli oʻzbek advokati boʻlib, Lev Tolstoy bilan yozishmalar olib borgan",
+        "1917-yil 10-avgustda Toshkentda tuzilgan «Fuqaho jamiyati»ning asosiy bosma nashri «Tarjimon» gazetasi boʻlgan"
+      ],
+      "a": 3,
+      "e": "1917-yil 10-avgustda Toshkentda tuzilgan «Fuqaho jamiyati»ning nashri «Izhor ul-Haq» jurnali boʻlgan. «Tarjimon» gazetasini esa Ismoil Gʻaspirali Boqchasaroyda (1883) nashr etgan."
+    },
+    {
+      "num": 20,
+      "type": "mcq",
+      "q": "Quyidagi tarixiy voqealarni toʻgʻri xronologik ketma-ketlikda joylashtiring.<br><i>1) Xorazm Xalq Sovet Respublikasi (XXSR)ning eʼlon qilinishi<br>2) Toshkentda Munavvarqori Abdurashidxonov rahbarligida «Shoʻroyi islomiya» tuzilishi<br>3) RSFSR tarkibida Turkiston ASSRning tuzilishi<br>4) Buxoro Xalq Sovet Respublikasi (BXSR)ning eʼlon qilinishi<br>5) Qoʻqonda Turkiston Muxtoriyatining eʼlon qilinishi</i>",
+      "o": [
+        "2, 5, 3, 1, 4",
+        "2, 3, 5, 4, 1",
+        "5, 2, 3, 1, 4",
+        "2, 5, 1, 3, 4"
+      ],
+      "a": 0,
+      "e": "Toʻgʻri ketma-ketlik: 1917-yil 14-mart — «Shoʻroyi islomiya» (2) → 1917-yil 27-noyabr — Turkiston Muxtoriyati (5) → 1918-yil 30-aprel — Turkiston ASSR (3) → 1920-yil 27–30-aprel — XXSR (1) → 1920-yil 6-oktyabr — BXSR (4)."
+    },
+    {
+      "num": 21,
+      "type": "mcq",
+      "q": "1925–1938-yillarda Oʻzbekiston SSRda yuz bergan ijtimoiy-siyosiy jarayonlarga oid <b>toʻgʻri</b> hukmni aniqlang.",
+      "o": [
+        "1925-yil martda Bobon Mavlonbekov raisligida «Davlat apparatini mahalliylashtirish Markaziy komissiyasi» tuzildi, ammo 1931-yilda SSSR MIK qarori bilan uning faoliyati toʻxtatildi",
+        "1929-yil 1-dekabrdan oʻzbek yozuvi lotin grafikasidan kirill grafikasiga oʻtkazildi",
+        "1938-yil 4-oktyabrda Mirkomil Mirsharopov va 18 nafar oʻzbek harbiysi, 10-oktyabrda esa Fitrat, Choʻlpon va Abdulla Qodiriy otib tashlandi",
+        "1925–1929-yillardagi ikkinchi yer-suv islohotining birinchi bosqichi Qashqadaryo, Surxondaryo va Xorazm okruglarida oʻtkazildi"
+      ],
+      "a": 0,
+      "e": "A bandi toʻgʻri. Qolganlari xato: 1929-yilda arabdan lotinga (kirillga 1940-yilda) oʻtilgan; 1938-yil 4-oktyabrda Fitrat, Choʻlpon va Qodiriy, 10-oktyabrda esa M. Mirsharopov va harbiylar otilgan; yer-suv islohotining 1-bosqichi Toshkent, Fargʻona va Samarqandda oʻtkazilgan."
+    },
+    {
+      "num": 22,
+      "type": "mcq",
+      "q": "Oʻzbekistonning Ikkinchi jahon urushi yillaridagi (1941–1945) ishtiroki haqidagi yangilangan rasmiy maʼlumotlarga mos keluvchi javobni toping.",
+      "o": [
+        "Frontga 1 mln 951 mingga yaqin kishi safarbar etildi, 151 ta zavod evakuatsiya qilindi, 301 nafar oʻzbekistonlik Sovet Ittifoqi Qahramoni unvoniga sazovor boʻldi",
+        "Frontga 1 mln 200 ming kishi safarbar etildi, 100 ta zavod koʻchirildi, 1943-yil 20-oktyabrda Oʻzbekiston SSR Fanlar akademiyasi tuzildi",
+        "Urushda 250 ming oʻzbekistonlik halok boʻldi, 1944-yilda birinchi bor «Gʻalaba bogʻi» majmuasi barpo etildi",
+        "Urush yillarida Oʻzbekistonda qand lavlagi yetishtirish toʻxtatilib, barcha ekin maydonlariga faqat paxta ekildi"
+      ],
+      "a": 0,
+      "e": "2022-yilgi 10-sinf Oʻzbekiston tarixi darsligidagi yangilangan rasmiy maʼlumotlarga koʻra, frontga 1 mln 951 mingga yaqin kishi safarbar etilgan, 151 ta zavod koʻchirib keltirilgan va 301 nafar oʻzbekistonlik Qahramon unvonini olgan."
+    },
+    {
+      "num": 23,
+      "type": "mcq",
+      "q": "XIX asrning ikkinchi yarmida metallurgiya sanoatida «temir davri»dan «poʻlat davri»ga oʻtilishi (1870–1900-yillarda poʻlat ishlab chiqarishning 56 barobar oʻsishi) qaysi ixtirochilar nomlari bilan bogʻliq?",
+      "o": [
+        "Richard Trevitik, Tomas Edison, Aleksandr Popov",
+        "Pyer Marten, Henri Bessemer, Sidney Tomas",
+        "Guglielmo Markoni, Aleksandr Bell, V. I. Lopushinskiy",
+        "Tomas Nyukomen, Lui Paster, Karl fon Linde"
+      ],
+      "a": 1,
+      "e": "Poʻlat eritishning yangi usullari (Pyer Marten va Henri Bessemer) hamda fosfatli choʻyanni tozalash usuli (Sidney Tomas) tufayli 1870–1900-yillarda poʻlat ishlab chiqarish 56 barobar oshgan."
+    },
+    {
+      "num": 24,
+      "type": "mcq",
+      "q": "XIX asr oxiri – XX asr boshlarida Osiyo va Afrika mamlakatlarida sodir boʻlgan voqealar toʻgʻri moslashtirilgan javobni toping.<br><i>1) 1868–1912-yillar, Yaponiya; 2) 1885-yil dekabr, Hindiston; 3) 1884–1885-yillar, Afrika; 4) 1911–1912-yillar, Xitoy.<br>a) Bombeyda birinchi nodiniy umummilliy tashkilot — HMK tuzildi;<br>b) imperator Mutsuxitoning «Meydzi» islohotlari davri;<br>c) Sinxay inqilobi natijasida manchjurlar sulolasi agʻdarildi;<br>d) 14 davlat ishtirokidagi Berlin konferensiyasida Afrika mustamlaka obyekti deb qaraldi.</i>",
+      "o": [
+        "1-b, 2-a, 3-d, 4-c",
+        "1-c, 2-d, 3-a, 4-b",
+        "1-b, 2-c, 3-d, 4-a",
+        "1-a, 2-b, 3-c, 4-d"
+      ],
+      "a": 0,
+      "e": "Yaponiya 1868–1912 — Meydzi islohotlari (b); Hindiston 1885 — HMK tuzilishi (a); Afrika 1884–1885 — Berlin konferensiyasi (d); Xitoy 1911–1912 — Sinxay inqilobi (c)."
+    },
+    {
+      "num": 25,
+      "type": "mcq",
+      "q": "Ikkinchi jahon urushi arafasi va urush davrida imzolangan xalqaro hujjatlar xronologiyasi toʻgʻri berilgan qatorni aniqlang.",
+      "o": [
+        "Molotov–Ribbentrop pakti (1939) → Myunxen kelishuvi (1938) → Atlantik xartiya (1941) → BMT Ustavi (1945)",
+        "Myunxen kelishuvi (1938-yil 29-sentyabr) → Molotov–Ribbentrop pakti (1939-yil 23-avgust) → Uchlar pakti (1940-yil sentyabr) → Atlantik xartiya (1941-yil avgust)",
+        "Uchlar pakti (1940) → Myunxen kelishuvi (1938) → BMT Ustavi (1945) → Molotov–Ribbentrop pakti (1939)",
+        "Atlantik xartiya (1941) → Uchlar pakti (1940) → Myunxen kelishuvi (1938) → BMT Ustavi (1945)"
+      ],
+      "a": 1,
+      "e": "Toʻgʻri xronologiya: Myunxen kelishuvi (1938.09.29) → Molotov–Ribbentrop pakti (1939.08.23) → Uchlar pakti (1940.09) → Atlantik xartiya (1941.08)."
+    },
+    {
+      "num": 26,
+      "type": "mcq",
+      "q": "1957-yil 25-martda Rim shartnomasini imzolagan Yevropa iqtisodiy hamjamiyati (YIH) bilan unga muqobil sifatida tuzilgan YESA (Yevropa erkin savdo assotsiatsiyasi) oʻrtasidagi asosiy farq nimada edi?",
+      "o": [
+        "YESA yagona armiya va umumiy valyuta joriy etgan, YIH esa bunga qarshi chiqqan",
+        "YIH toʻrtta erkin harakat va qarorlari toʻgʻridan-toʻgʻri kuchga kiruvchi millatlararo organlarni tuzgan boʻlsa, YESA faqat sanoat mahsulotlariga boj toʻlovlarini kamaytirib, millatlararo organ tuzmagan",
+        "YESA tarkibiga faqat Sharqiy Yevropa sotsialistik davlatlari kirgan",
+        "YIH faqat atom energiyasi masalalari bilan shugʻullangan"
+      ],
+      "a": 1,
+      "e": "YIH (Rim shartnomasi, 1957) tovar, xizmat, kapital va ishchi kuchi erkin harakati hamda millatlararo organlar tuzgan; Buyuk Britaniya boshchiligidagi YESA (1960) esa faqat sanoat bojlarini kamaytirib, millatlararo boshqaruv organi tuzmagan."
+    },
+    {
+      "num": 27,
+      "type": "mcq",
+      "q": "«Sovuq urush» davrining (1946–1984) ilm-fan va texnika kashfiyotlari hamda ularning mualliflari/markazlari toʻgʻri koʻrsatilgan javobni toping.",
+      "o": [
+        "1946-yil ENIAC kompyuteri — Pensilvaniya universiteti (AQSH); 1959-yil integral mikrosxema — D. Kilbi va R. Noys; 1960-yil lazer — N. Basov, A. Proxorov va Ch. Tauns",
+        "1954-yil Obninsk AES — AQSH; 1969-yil ARPANET — SSSR; 1973-yil gen muhandisligi — M. Plank va A. Eynshteyn",
+        "1957-yil ilk sunʼiy yoʻldosh — Nil Armstrong; 1961-yil «Vostok» — S. Kohen va H. Boyer",
+        "1960-yil lazer — D. Kilbi va R. Noys; 1959-yil integral mikrosxema — N. Basov va A. Proxorov"
+      ],
+      "a": 0,
+      "e": "1946-yil ENIAC Pensilvaniya universitetida (AQSH), 1959-yil integral mikrosxema D. Kilbi va R. Noys tomonidan, 1960-yil lazer esa N. Basov, A. Proxorov va Ch. Tauns tomonidan yaratilgan."
+    },
+    {
+      "num": 28,
+      "type": "mcq",
+      "q": "Oʻzbekiston Respublikasi Oliy Majlisining tarkibiy rivojlanish bosqichlari va 2023-yilgi konstitutsiyaviy islohot natijalari toʻgʻri koʻrsatilgan javobni aniqlang.",
+      "o": [
+        "1990–1994: 250 deputat; 2005–2023: 150 deputat va 65 senator; 2023-yil 1-mayda referendum oʻtkazildi",
+        "1990–1994: 500 deputat (bir palatali); 1995–2004: 250 deputat (bir palatali); 2005–2023: 150 deputat va 100 senator; 2024-yildan: 150 deputat va 65 senator (ikki palatali)",
+        "1995–2004: 500 deputat; 2005–2023: 250 deputat va 100 senator; 2023-yil 30-aprelda yangi Konstitutsiya kuchga kirdi",
+        "2002-yilgi referendumda bir palatali parlamentga qaytish va davlatning ijtimoiy majburiyatlarini 2 barobar oshirish belgilandi"
+      ],
+      "a": 1,
+      "e": "11-sinf Oʻzbekiston tarixi (2025): 1990–1994 (500 deputat) → 1995–2004 (250 deputat) → 2005–2023 (150 deputat + 100 senator) → 2024-yildan yangi tahrirdagi Konstitutsiya asosida 150 deputat va 65 senator."
+    },
+    {
+      "num": 29,
+      "type": "mcq",
+      "q": "Mustaqil Oʻzbekistonning 2023–2024-yillardagi iqtisodiy va sport sohasidagi rekord natijalari toʻgʻri jamlangan qatorni toping.",
+      "o": [
+        "2023-yilda YaIM ilk bor 100 mlrd dollardan oshdi; 2024-yilda ODIN reytingida 83 ball bilan dunyoda 12-oʻrin (MOda 1-oʻrin) egallandi; Parij-2024 Olimpiadasida 13 medal (8 oltin) va Paralimpiadasida 26 medal (10 oltin) bilan har ikkisida 13-oʻrin olindi",
+        "2023-yilda YaIM 50 mlrd dollarga yetdi; 2024-yilda Parij Olimpiadasida 4 oltin bilan 21-oʻrin, Paralimpiadasida 19 medal bilan 16-oʻrin olindi",
+        "2024-yilda Oʻzbekistonda ilk bor «Uz-DaewooAuto» zavodi ishga tushdi va «Afrosiyob» poyezdi qatnovi boshlandi",
+        "2024-yilda ODIN reytingida 44 ball bilan 58-oʻrin egallandi va Parij Olimpiadasida 90 sportchi 10 ta medal qoʻlga kiritdi"
+      ],
+      "a": 0,
+      "e": "11-sinf Oʻzbekiston tarixi (2025): 2023-yilda YaIM ilk bor 100 mlrd dollardan oshdi; 2024-yilda ODIN reytingida 83 ball (12-oʻrin); Parij-2024 Olimpiadasi (13 medal, 8 oltin) va Paralimpiadasida (26 medal, 10 oltin) umumjamoa hisobida 13-oʻrin egallandi."
+    },
+    {
+      "num": 30,
+      "type": "mcq",
+      "q": "Oʻzbekiston shaharlariga xalqaro tashkilotlar tomonidan berilgan rasmiy maqomlar toʻgʻri moslashtirilgan javobni toping.<br><i>1) Toshkent; 2) Buxoro; 3) Xiva; 4) Samarqand.<br>a) 2020-yilda «Turkiy dunyo madaniyati poytaxti», 2024-yilda IHT tomonidan «Islom dunyosining turizm poytaxti»;<br>b) 2007-yilda ICESCO «Islom madaniyati poytaxti», 2024-yilda ilk «MDH yoshlar poytaxti»;<br>c) 2020-yilda ICESCO «Islom madaniyati poytaxti», 2023-yilda YUNESKO «Ijodkor shaharlar tarmogʻi» aʼzosi;<br>d) 2023-yilda «Turkiy sivilizatsiya poytaxti», 2025-yilda «Islom madaniyati poytaxti».</i>",
+      "o": [
+        "1-b, 2-c, 3-a, 4-d",
+        "1-a, 2-b, 3-c, 4-d",
+        "1-b, 2-d, 3-a, 4-c",
+        "1-c, 2-b, 3-d, 4-a"
+      ],
+      "a": 0,
+      "e": "Toshkent — 2007 ICESCO, 2024 MDH yoshlar poytaxti (b); Buxoro — 2020 ICESCO, 2023 YUNESKO Ijodkor shaharlar (c); Xiva — 2020 Turkiy dunyo, 2024 IHT turizm poytaxti (a); Samarqand — 2023 Turkiy sivilizatsiya, 2025 Islom madaniyati poytaxti (d)."
+    },
+    {
+      "num": 31,
+      "type": "mcq",
+      "q": "2020–2025-yillarda Yevropa va Gʻarb mamlakatlarida sodir boʻlgan voqealar haqidagi toʻgʻri hukmlarni aniqlang.<br><i>1) 2020-yil 31-yanvarda Buyuk Britaniyaning Yevropa Ittifoqidan chiqishi (Breksit) rasman amalga oshdi.<br>2) 2022-yil oktyabrda Jorja Meloni Italiya tarixida Vazirlar Kengashi raisi boʻlgan birinchi ayolga aylandi.<br>3) 2025-yil fevralda Germaniyadagi navbatdan tashqari saylovda Fridrix Mers (XDI/XSI) koʻp ovoz oldi.<br>4) 2025-yil aprel oyida Ostonada birinchi «Yevropa Ittifoqi — Markaziy Osiyo» sammiti boʻlib oʻtdi.</i>",
+      "o": [
+        "1, 2, 3",
+        "1, 2, 4",
+        "2, 3, 4",
+        "1, 3, 4"
+      ],
+      "a": 0,
+      "e": "1, 2 va 3-hukmlar toʻgʻri. 4-hukm xato: 2025-yil aprel oyida birinchi «Yevropa Ittifoqi — Markaziy Osiyo» sammiti Ostonada emas, Samarqandda oʻtkazildi."
+    },
+    {
+      "num": 32,
+      "type": "mcq",
+      "q": "XX asr oxiri – XXI asr boshlaridagi zamonaviy jahon adabiyoti namoyandalari va ularning mashhur romanlari toʻgʻri koʻrsatilgan qatorni aniqlang.",
+      "o": [
+        "Xolid Husayniy (AQSH/Afgʻoniston) — «Alkimyogar»; Paulo Koelyo (Braziliya) — «Yashamoq»; Yuy Xua (Xitoy) — «Shamol ortidan yugurib»",
+        "Xolid Husayniy (AQSH/Afgʻoniston) — «Shamol ortidan yugurib» va «Ming quyosh shuʼlasi»; Paulo Koelyo (Braziliya) — «Alkimyogar»; Yuy Xua (Xitoy) — «Yashamoq»",
+        "Xolid Husayniy — «Yashamoq»; Paulo Koelyo — «Togʻlar ham sado berdi»; Yuy Xua — «Alkimyogar»",
+        "Alvaro Yunke — «Alkimyogar»; Xolid Husayniy — «Muallima uchun atirgul»; Yuy Xua — «Yashamoq»"
+      ],
+      "a": 1,
+      "e": "11-sinf Jahon tarixi (2025): Xolid Husayniy («Shamol ortidan yugurib», «Ming quyosh shuʼlasi»), Paulo Koelyo («Alkimyogar») va Yuy Xua («Yashamoq») zamonaviy jahon adabiyotining yetakchi vakillaridir."
+    },
+    {
+      "num": 33,
+      "type": "match",
+      "groupIntro": "<b>33–35-topshiriqlar uchun umumiy variantlar (xalqaro shartnoma va hujjatlar):</b>",
+      "sharedOptions": [
+        "A) Zirabuloq shartnomasi (1868)",
+        "B) Gandimiyon shartnomasi (1873)",
+        "C) Lozanna shartnomasi (1923)",
+        "D) Rim shartnomasi (1957)",
+        "E) Maastrixt shartnomasi (1992/1993)",
+        "F) Naxichevan bitimi (2009)"
+      ],
+      "q": "Qaysi shartnomaga binoan Amudaryoning oʻng sohili Rossiya imperiyasi ixtiyoriga oʻtib, Xiva xonligiga 20 yil davomida toʻlanadigan 2 million 200 ming rubl tovon yuklangan?",
+      "a": 1,
+      "e": "1873-yil 12-avgustda imzolangan Gandimiyon shartnomasiga koʻra Xiva xonligi Amudaryoning oʻng sohilidan mahrum boʻldi va 2 mln 200 ming rubl tovon toʻlash majburiyatini oldi."
+    },
+    {
+      "num": 34,
+      "type": "match",
+      "q": "Qaysi shartnoma 1993-yilda kuchga kirib, Yevropa Ittifoqi doirasida yagona Yevropa fuqaroligini joriy etgan?",
+      "a": 4,
+      "e": "1992-yilda imzolanib, 1993-yilda kuchga kirgan Maastrixt shartnomasi Yevropa Ittifoqiga asos soldi va yagona Yevropa fuqaroligini joriy etdi."
+    },
+    {
+      "num": 35,
+      "type": "match",
+      "q": "Qaysi xalqaro shartnoma Turkiya suvereniteti va hududiy yaxlitligini tan olib, 1923-yil 29-oktyabrda Turkiya Respublikasi eʼlon qilinishiga yoʻl ochgan?",
+      "a": 2,
+      "e": "1923-yil 24-iyulda imzolangan Lozanna shartnomasi Sevr shartnomasini bekor qilib, Turkiyaning mustaqilligi va hududiy yaxlitligini xalqaro miqyosda tan oldi."
+    },
+    {
+      "num": 36,
+      "type": "open",
+      "context": "Qadimgi Oʻrta Osiyoda yunon-makedon bosqini va ellinistik davr tarixiga oid atamalarni aniqlang.",
+      "parts": [
+        {
+          "label": "a",
+          "q": "Miloddan avvalgi IV asrda Aleksandr Makedonskiy bosqiniga qarshi uch yil kurash olib borgan soʻgʻdiy sarkarda:",
+          "display": "SPITAMEN",
+          "answers": [
+            "spitamen",
+            "spitamen sarkarda"
+          ]
+        },
+        {
+          "label": "b",
+          "q": "Aleksandr vafotidan soʻng Baqtriya va Soʻgʻdiyona tarkibiga kirgan ellinistik davlat:",
+          "display": "SALAVKIYLAR DAVLATI",
+          "answers": [
+            "salavkiylar",
+            "salavkiylar davlati",
+            "salavkiylar imperiyasi",
+            "salavkiy"
+          ]
+        }
+      ],
+      "e": "Spitamen (mil. avv. 329–327) Aleksandr Makedonskiyga qarshi uch yil kurashgan. Aleksandr vafotidan keyin Oʻrta Osiyo hududlari Salavk asos solgan Salavkiylar davlati tarkibiga kirgan."
+    },
+    {
+      "num": 37,
+      "type": "open",
+      "context": "Amir Temur davlatining tashqi siyosati va yirik harbiy yurishlariga oid nomlarni yozing.",
+      "parts": [
+        {
+          "label": "a",
+          "q": "1395-yilda Oltin Oʻrda xoni Toʻxtamishxonga qarshi hal qiluvchi jang boʻlib oʻtgan daryo:",
+          "display": "TARAK (TEREK)",
+          "answers": [
+            "tarak",
+            "terek",
+            "tarak daryosi",
+            "terek daryosi",
+            "tarak terek"
+          ]
+        },
+        {
+          "label": "b",
+          "q": "1402-yilda Usmoniy sultoni Boyazid Yildirim magʻlub etilgan jang:",
+          "display": "ANQARA JANGI",
+          "answers": [
+            "anqara",
+            "anqara jangi",
+            "ankara",
+            "ankara jangi"
+          ]
+        }
+      ],
+      "e": "1395-yilda Shimoliy Kavkazdagi Tarak (Terek) daryosi boʻyida Toʻxtamishxon, 1402-yil 20-iyulda esa Anqara jangida Boyazid Yildirim tor-mor etilgan."
+    },
+    {
+      "num": 38,
+      "type": "open",
+      "context": "XVI asrda Yevropada yuz bergan Reformatsiya harakati tarixiga oid shaxs va hujjatni yozing.",
+      "parts": [
+        {
+          "label": "a",
+          "q": "1517-yilda Vittenbergda «95 tezis»ni eʼlon qilib, Reformatsiyani boshlab bergan nemis ruhoniysi:",
+          "display": "MARTIN LYUTER",
+          "answers": [
+            "martin lyuter",
+            "lyuter",
+            "m lyuter"
+          ]
+        },
+        {
+          "label": "b",
+          "q": "1555-yilda Germaniyada «kimning mulki boʻlsa, oʻshaning dini» tamoyilini belgilagan sulh:",
+          "display": "AUGSBURG DINIY SULHI",
+          "answers": [
+            "augsburg",
+            "augsburg sulhi",
+            "augsburg diniy sulhi",
+            "augsburg tinchlik sulhi"
+          ]
+        }
+      ],
+      "e": "1517-yilda Martin Lyuter Vittenbergda «95 tezis» bilan chiqish qildi; 1555-yilgi Augsburg diniy sulhi Germaniyada protestant knyazlarning diniy huquqlarini tan oldi."
+    },
+    {
+      "num": 39,
+      "type": "open",
+      "context": "Turkistonda Rossiya imperiyasi mustamlakachiligiga qarshi koʻtarilgan milliy-ozodlik qoʻzgʻolonlari yetakchilarini aniqlang.",
+      "parts": [
+        {
+          "label": "a",
+          "q": "1898-yilgi Andijon qoʻzgʻoloniga boshchilik qilgan diniy rahnamo:",
+          "display": "DUKCHI ESHON",
+          "answers": [
+            "dukchi eshon",
+            "muhammad ali",
+            "muhammad ali eshon",
+            "madali eshon",
+            "dukchi eshon muhammad ali"
+          ]
+        },
+        {
+          "label": "b",
+          "q": "1916-yilgi Jizzax qoʻzgʻolonida hunarmandlarni boshlab qishloq oqsoqolidan mardikorlik roʻyxatini talab qilgan yetakchi:",
+          "display": "DAMIN KULOL",
+          "answers": [
+            "damin kulol",
+            "damin",
+            "kulol damin"
+          ]
+        }
+      ],
+      "e": "1898-yilgi Andijon qoʻzgʻoloniga Dukchi eshon (Muhammad Ali), 1916-yilgi Jizzax qoʻzgʻoloni boshlanishida esa hunarmandlar guruhiga Damin kulol yetakchilik qilgan."
+    },
+    {
+      "num": 40,
+      "type": "open",
+      "context": "1917-yil noyabr oyida Turkistonda milliy davlatchilikni tiklash yoʻlidagi tarixiy hodisani aniqlang.",
+      "parts": [
+        {
+          "label": "a",
+          "q": "1917-yil 27-noyabrda Qoʻqon shahrida eʼlon qilinib, 72 kun faoliyat yuritgan milliy demokratik davlat:",
+          "display": "TURKISTON MUXTORIYATI",
+          "answers": [
+            "turkiston muxtoriyati",
+            "qoqon muxtoriyati",
+            "qo'qon muxtoriyati",
+            "turkiston muxtoriyati hukumati"
+          ]
+        },
+        {
+          "label": "b",
+          "q": "Ushbu kun tunini «Hurriyat» gazetasida «Milliy laylatulqadrimiz» deb atagan jadid allomasi:",
+          "display": "ABDURAUF FITRAT",
+          "answers": [
+            "abdurauf fitrat",
+            "fitrat",
+            "a fitrat"
+          ]
+        }
+      ],
+      "e": "1917-yil 27-noyabrda Qoʻqonda Turkiston Muxtoriyati eʼlon qilindi; Abdurauf Fitrat «Hurriyat» gazetasida bu kunni «Milliy laylatulqadrimiz» deb taʼriflagan."
+    },
+    {
+      "num": 41,
+      "type": "open",
+      "context": "Ikkinchi jahon urushi yillarida (1941–1945) Oʻzbekiston farzandlarining jasorati va ilm-fan tarixiga oid shaxslarni yozing.",
+      "parts": [
+        {
+          "label": "a",
+          "q": "1942-yil 27-martda oʻzbeklardan birinchi boʻlib Sovet Ittifoqi Qahramoni unvoniga sazovor boʻlgan jangchi:",
+          "display": "QOʻCHQOR TURDIYEV",
+          "answers": [
+            "qo'chqor turdiyev",
+            "qochqor turdiyev",
+            "turdiyev",
+            "q turdiyev",
+            "qo'chqor turdiev"
+          ]
+        },
+        {
+          "label": "b",
+          "q": "1943-yil 4-noyabrda tashkil etilgan Oʻzbekiston SSR Fanlar akademiyasining birinchi prezidenti:",
+          "display": "TOSHMUHAMMAD QORI-NIYOZIY",
+          "answers": [
+            "toshmuhammad qori niyoziy",
+            "qori niyoziy",
+            "t qori niyoziy",
+            "qoriniyoziy",
+            "toshmuhammad qoriniyoziy"
+          ]
+        }
+      ],
+      "e": "1942-yil 27-martda Qoʻchqor Turdiyev oʻzbeklardan birinchi Sovet Ittifoqi Qahramoni boʻldi. 1943-yil 4-noyabrda ochilgan Oʻzbekiston SSR FAning ilk prezidenti etib Toshmuhammad Qori-Niyoziy saylandi."
+    },
+    {
+      "num": 42,
+      "type": "open",
+      "context": "Ikki jahon urushi oraligʻidagi (1918–1939) xalqaro munosabatlar va AQSH tarixiga oid atamalarni aniqlang.",
+      "parts": [
+        {
+          "label": "a",
+          "q": "1919-yil 28-iyunda Parij tinchlik konferensiyasida Germaniya tomonidan imzolangan tinchlik shartnomasi:",
+          "display": "VERSAL SHARTNOMASI",
+          "answers": [
+            "versal",
+            "versal shartnomasi",
+            "versal tinchlik shartnomasi",
+            "versal sulhi"
+          ]
+        },
+        {
+          "label": "b",
+          "q": "1932-yil noyabrda AQSH prezidenti etib saylanib, «Yangi kurs» islohotlarini amalga oshirgan davlat arbobi:",
+          "display": "FRANKLIN DELANO RUZVELT",
+          "answers": [
+            "franklin delano ruzvelt",
+            "franklin ruzvelt",
+            "ruzvelt",
+            "f ruzvelt",
+            "f d ruzvelt"
+          ]
+        }
+      ],
+      "e": "1919-yil 28-iyunda Germaniya bilan Versal tinchlik shartnomasi imzolandi. 1932-yilda prezident etib saylangan Franklin Ruzvelt «Yangi kurs» siyosati orqali AQSHni Buyuk depressiyadan olib chiqdi."
+    },
+    {
+      "num": 43,
+      "type": "open",
+      "context": "«Sovuq urush» davrida Sharqiy Yevropa mamlakatlaridagi demokratik harakatlar yetakchilarini aniqlang.",
+      "parts": [
+        {
+          "label": "a",
+          "q": "1956-yilda Vengriyada demokratik inqilobga rahbarlik qilib, keyinroq oʻlim jazosiga hukm qilingan davlat arbobi:",
+          "display": "IMRE NAD",
+          "answers": [
+            "imre nad",
+            "nad",
+            "imre nagy",
+            "imre nadj"
+          ]
+        },
+        {
+          "label": "b",
+          "q": "1968-yilda Chexoslovakiyadagi «Praga bahori» islohotlariga boshchilik qilgan lider:",
+          "display": "ALEKSANDR DUBCHEK",
+          "answers": [
+            "aleksandr dubchek",
+            "dubchek",
+            "a dubchek"
+          ]
+        }
+      ],
+      "e": "1956-yilgi Vengriya voqealariga Imre Nad, 1968-yilgi Chexoslovakiyadagi «Praga bahori» islohotlariga esa Aleksandr Dubchek rahbarlik qilgan."
+    },
+    {
+      "num": 44,
+      "type": "open",
+      "context": "Mustaqil Oʻzbekiston davlatchiligining ilk yillaridagi (1991–1994) muhim tarixiy faktlarni yozing.",
+      "parts": [
+        {
+          "label": "a",
+          "q": "1992-yilda vitse-prezidentlik lavozimi tugatilgach, mustaqil Oʻzbekistonning birinchi Bosh vaziri boʻlgan arbob:",
+          "display": "ABDULHOSHIM MUTALOV",
+          "answers": [
+            "abdulhoshim mutalov",
+            "mutalov",
+            "a mutalov"
+          ]
+        },
+        {
+          "label": "b",
+          "q": "1994-yil 1-iyulda muomalaga kiritilgan Oʻzbekiston milliy valyutasi:",
+          "display": "SOʻM",
+          "answers": [
+            "so'm",
+            "som",
+            "o'zbek so'mi",
+            "ozbek somi"
+          ]
+        }
+      ],
+      "e": "1992-yilda Abdulhoshim Mutalov mustaqil Oʻzbekistonning birinchi Bosh vaziri etib tayinlandi. 1994-yil 1-iyulda milliy valyuta — soʻm muomalaga kiritildi."
+    },
+    {
+      "num": 45,
+      "type": "open",
+      "context": "XX asr oxiri – XXI asr boshlaridagi jahon tarixining yirik shaxslari va global tashabbuslarini aniqlang.",
+      "parts": [
+        {
+          "label": "a",
+          "q": "1994-yilgi demokratik saylovlarda gʻolib chiqib, JARda aparteid rejimiga barham bergan birinchi qora tanli prezident:",
+          "display": "NELSON MANDELA",
+          "answers": [
+            "nelson mandela",
+            "mandela",
+            "n mandela"
+          ]
+        },
+        {
+          "label": "b",
+          "q": "2013-yilda Xitoy rahbari Si Szinpin tomonidan ilgari surilgan quruqlik va dengiz Ipak yoʻli global tashabbusi:",
+          "display": "BIR MAKON, BIR YOʻL",
+          "answers": [
+            "bir makon bir yo'l",
+            "bir makon bir yol",
+            "bir makon, bir yo'l",
+            "bir kamar bir yo'l",
+            "bir kamar bir yol"
+          ]
+        }
+      ],
+      "e": "Nelson Mandela 1994-yilda JARning ilk qora tanli prezidenti boʻlib, aparteid tuzumiga chek qoʻydi. 2013-yilda Xitoy rahbari Si Szinpin «Bir makon, bir yoʻl» tashabbusini ilgari surdi."
+    }
+  ]
+};
