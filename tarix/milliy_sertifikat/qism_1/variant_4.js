@@ -6,27 +6,27 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
     {
       "num": 1,
       "type": "mcq",
-      "q": "Qadimgi dunyo tarixida <b>miloddan avvalgi 539-yilda</b> Ahamoniylar shohi Kir II ning Bobilga yurishi qanday natija bilan yakunlandi?",
+      "q": "Qadimgi Xitoyda miloddan avvalgi 221-yilda tarqoq podsholiklarni birlashtirib, yagona oʻlchov-tarozi, pul va yozuv tizimini joriy etgan imperator qaysi sulolaga mansub edi?",
       "o": [
-        "Yangi Bobil podsholigi tugatilib, Ahamoniylar davlati tarkibiga qoʻshib olindi",
-        "Ossuriya imperiyasi qayta tiklandi",
-        "Aleksandr Makedonskiy Bobilni poytaxt qildi",
-        "Rim respublikasi Mesopotamiyani bosib oldi"
+        "Xan sulolasi",
+        "Sin sulolasi",
+        "Chjou sulolasi",
+        "Shan sulolasi"
       ],
-      "a": 0,
-      "e": "Miloddan avvalgi 539-yilda Kir II Bobilni jangsiz egallab, Yangi Bobil podsholigini Ahamoniylar imperiyasiga qoʻshib oldi."
+      "a": 1,
+      "e": "Sin Shixuandi mil. avv. 221-yilda Xitoyni birlashtirib, Sin sulolasiga (mil. avv. 221–207) asos solgan."
     },
     {
       "num": 2,
       "type": "mcq",
       "q": "Quyidagi oʻrta asr Yevropa hukmdorlari (7-sinf Jahon tarixi) va ular bilan bogʻliq maʼlumotlar toʻgʻri moslashtirilgan javobni toping.<br><b>1) Xlodvig; 2) Karl Martell; 3) Buyuk Alfred; 4) Vilgelm I (Bosqinchi).</b><br><i>a) 486-yilda Franklar qirolligiga asos solgan va 496-yilda xristianlikni qabul qilgan;<br>b) 732-yilda Puate jangida arablarni toʻxtatgan va benefitsiy islohotini oʻtkazgan;<br>c) 871–900-yillarda Angliyani daniyaliklarga qarshi mudofaa qilib, flot va maktablar tuzgan;<br>d) 1066-yilda Gastings jangida gʻalaba qozonib, Angliya qiroli boʻlgan;<br>e) 962-yilda Muqaddas Rim imperiyasiga asos solgan;<br>f) 1215-yilda «Buyuk ozodlik xartiyasi»ni imzolagan.</i>",
       "o": [
-        "1-a, 2-b, 3-c, 4-d",
-        "1-a, 2-e, 3-c, 4-d",
+        "1-a, 2-b, 3-d, 4-c",
         "1-b, 2-a, 3-c, 4-f",
-        "1-a, 2-b, 3-d, 4-c"
+        "1-a, 2-e, 3-c, 4-d",
+        "1-a, 2-b, 3-c, 4-d"
       ],
-      "a": 0,
+      "a": 3,
       "e": "7-sinf Jahon tarixi qoʻllanmasi: Xlodvig — 486/496 (a); Karl Martell — 732 Puate va benefitsiy (b); Buyuk Alfred — 871–900 (c); Vilgelm I — 1066 Gastings (d)."
     },
     {
@@ -36,8 +36,8 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "o": [
         "a-3, b-6",
         "a-1, b-6",
-        "a-3, b-2",
-        "a-1, b-2"
+        "a-1, b-2",
+        "a-3, b-2"
       ],
       "a": 0,
       "e": "Sanalar: 3) BXSR — 1920 (ENG AVVAL); 1) OʻzSSR — 1924; 5) Poytaxt Toshkentga — 1930; 4) Kirill alifbosi — 1940; 2) FA ochilishi — 1943; 6) Toshkent zilzilasi — 1966 (ENG KEYIN)."
@@ -47,51 +47,51 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "Quyidagilar orasidan <b>TOʻGʻRI</b> sinxron maʼlumotlar koʻrsatilgan javobni aniqlang.<br><i>1) Xorazmda Afrigʻiylar sulolasiga asos solingan asrda (IV asr) Rim imperiyasi Gʻarbiy va Sharqiy qismlarga boʻlindi;<br>2) Saljuqiylar Dandanaqon jangida gʻalaba qozongan asrda (XI asr) birinchi salib yurishi boshlandi;<br>3) Mirzo Ulugʻbek «fulusi adliya» pul islohotini oʻtkazgan asrda (XV asr) Xristofor Kolumb Amerikani kashf etdi;<br>4) Samarqandda Sherdor madrasasi qurilgan asrda (XVII asr) Fransiyada Buyuk inqilob boshlandi;<br>5) Xivada Muhammad Rahimxon I hukmronlik qilgan yillarda (1806–1825) Yevropada Vena kongressi oʻtkazildi;<br>6) Oʻzbekistonda «Oʻzbek modeli» ilgari surilgan yilda (1993) Ikkinchi jahon urushi yakunlandi;<br>7) Toshkentda ilk jadid maktabi ochilgan yilda (1901) BMT tashkil etildi.</i>",
       "o": [
+        "2, 3, 5, 6",
         "1, 2, 3, 5",
         "1, 2, 4, 5",
-        "2, 3, 5, 6",
         "1, 3, 4, 7"
       ],
-      "a": 0,
+      "a": 1,
       "e": "Toʻgʻri sinxron juftliklar: 1) IV asr (Afrigʻ 305 & Rim boʻlinishi 395); 2) XI asr (Dandanaqon 1040 & 1-salib yurishi 1096); 3) XV asr (1428 & 1492); 5) 1806–1825 (Vena kongressi 1814–1815)."
     },
     {
       "num": 5,
       "type": "mcq",
-      "q": "Quyida berilgan atamalar (10-sinf Oʻzbekiston tarixi) va ularning izohi toʻgʻri moslashtirilgan javobni toping.<br><b>I. Monokultura &nbsp;|&nbsp; II. Natsionalizatsiya &nbsp;|&nbsp; III. Muxtoriyat &nbsp;|&nbsp; IV. Manifest</b><br><i>a) Xususiy yer, korxona, transport va mulklarni davlat ixtiyoriga olish;<br>b) Almashlab ekishga amal qilmagan holda dalada faqat bir xil ekinni (masalan, paxta) muttasil yetishtirish;<br>c) Biror hududning davlat hokimiyatini mustaqil amalga oshirish huquqi;<br>d) Hukumatning muhim voqea munosabati bilan xalqqa yozma murojaati, qonun kuchiga teng hujjat;<br>e) Hukmron kuchga qarshi fikrda boʻlgan siyosiy tomon;<br>f) Insonlarning bilimi va tafakkurini oshirishga qaratilgan taʼlim-tarbiya.</i>",
+      "q": "Quyida berilgan atamalar (10-sinf Oʻzbekiston tarixi) va ularning izohi toʻgʻri moslashtirilgan javobni toping.<br><b>I. Monokultura &nbsp;|&nbsp; II. Natsionalizatsiya &nbsp;|&nbsp; III. Muxtoriyat &nbsp;|&nbsp; IV. Manifest &nbsp;|&nbsp; V. Federatsiya &nbsp;|&nbsp; VI. Evakuatsiya</b><br><i>a) Hukmron kuchga qarshi fikrda boʻlgan siyosiy tomon;<br>b) Davlatlarning oʻz siyosiy mustaqilligini muayyan doirada cheklab yagona ittifoqqa birlashuvi;<br>c) Biror hududning davlat hokimiyatini mustaqil amalga oshirish huquqi;<br>d) Insonlarning bilimi va tafakkurini oshirishga qaratilgan taʼlim-tarbiya;<br>e) Hukumatning muhim voqea munosabati bilan xalqqa yozma murojaati, qonun kuchiga teng hujjat;<br>f) Odamlar, korxona va boyliklarni urush yoki tabiiy ofat xavfidan boshqa joyga koʻchirish;<br>g) Xususiy yer, korxona, transport va mulklarni davlat ixtiyoriga olish;<br>h) Almashlab ekishga amal qilmagan holda dalada faqat bir xil ekinni (masalan, paxta) muttasil yetishtirish.</i>",
       "o": [
-        "I-b, II-a, III-c, IV-d",
-        "I-b, II-c, III-a, IV-d",
-        "I-a, II-b, III-c, IV-d",
-        "I-b, II-a, III-e, IV-d"
+        "I-h, II-g, III-c, IV-e, V-b, VI-f",
+        "I-h, II-g, III-b, IV-e, V-c, VI-a",
+        "I-h, II-d, III-c, IV-b, V-e, VI-f",
+        "I-g, II-h, III-c, IV-e, V-b, VI-f"
       ],
       "a": 0,
-      "e": "10-sinf Oʻzbekiston tarixi qoʻllanmasi: Monokultura (b), Natsionalizatsiya (a), Muxtoriyat (c), Manifest (d)."
+      "e": "10-sinf Oʻzbekiston tarixi atamalari: Monokultura (h); Natsionalizatsiya (g); Muxtoriyat (c); Manifest (e); Federatsiya (b); Evakuatsiya (f)."
     },
     {
       "num": 6,
       "type": "mcq",
-      "q": "Quyida berilgan atamalar (10-sinf Jahon tarixi) va ularning izohi toʻgʻri moslashtirilgan javobni toping.<br><b>I. Intervensiya &nbsp;|&nbsp; II. Izolyatsionizm &nbsp;|&nbsp; III. Mandat &nbsp;|&nbsp; IV. Holokost</b><br><i>a) Boshqa davlatlar, millatlar va xalqlarning ishlariga aralashmaslik gʻoyasiga asoslangan tashqi siyosat;<br>b) Bir yoki bir necha davlatning boshqa davlat ichki ishlariga zoʻrlik bilan aralashuvi;<br>c) Biror davlatning muayyan hududni boshqarish huquqini tasdiqlovchi hujjat (Millatlar Ligasi tizimi);<br>d) Ikkinchi jahon urushi davrida Germaniya va ittifoqchilari tomonidan 6 mln ga yaqin yahudiyning ommaviy qirgʻin qilinishi;<br>e) Urush olib borayotgan tomon qoʻshinlarining boshqa davlat yerlarini vaqtincha egallab turishi;<br>f) Fuqarolarning eng muhim masalalar boʻyicha bevosita ovoz berishi.</i>",
+      "q": "Quyida berilgan atamalar (10-sinf Jahon tarixi) va ularning izohi toʻgʻri moslashtirilgan javobni toping.<br><b>I. Intervensiya &nbsp;|&nbsp; II. Izolyatsionizm &nbsp;|&nbsp; III. Mandat &nbsp;|&nbsp; IV. Holokost &nbsp;|&nbsp; V. Okkupatsiya &nbsp;|&nbsp; VI. Referendum</b><br><i>a) Boshqa davlatlar, millatlar va xalqlarning ishlariga aralashmaslik gʻoyasiga asoslangan tashqi siyosat;<br>b) Bir yoki bir necha davlatning boshqa davlat ichki ishlariga zoʻrlik bilan aralashuvi;<br>c) Fuqarolarning davlat yoki mahalliy koʻlamdagi eng muhim masalalar boʻyicha bevosita ovoz berishi;<br>d) Biror davlatning muayyan hududni boshqarish huquqini tasdiqlovchi hujjat (Millatlar Ligasi tizimi);<br>e) Urush olib borayotgan tomon qurolli kuchlarining boshqa davlat yerlarini bosib olib, vaqtincha egallab turishi;<br>f) 1945–1991-yillarda ochiq harbiy toʻqnashuvsiz AQSH va SSSR oʻrtasidagi global qarama-qarshilik;<br>g) Ikkinchi jahon urushi davrida Germaniya va ittifoqchilari tomonidan 6 mln ga yaqin yahudiyning ommaviy qirgʻini;<br>h) Muayyan gʻoya yoki tamoyilni mutlaqlashtirib, sharoitni hisobga olmay koʻr-koʻrona qoʻllash.</i>",
       "o": [
-        "I-b, II-a, III-c, IV-d",
-        "I-e, II-a, III-c, IV-d",
-        "I-b, II-c, III-a, IV-d",
-        "I-b, II-a, III-f, IV-d"
+        "I-b, II-h, III-d, IV-e, V-g, VI-c",
+        "I-a, II-b, III-d, IV-g, V-e, VI-c",
+        "I-b, II-a, III-e, IV-g, V-d, VI-f",
+        "I-b, II-a, III-d, IV-g, V-e, VI-c"
       ],
-      "a": 0,
-      "e": "10-sinf Jahon tarixi qoʻllanmasi: Intervensiya (b), Izolyatsionizm (a), Mandat (c), Holokost (d)."
+      "a": 3,
+      "e": "10-sinf Jahon tarixi atamalari: Intervensiya (b); Izolyatsionizm (a); Mandat (d); Holokost (g); Okkupatsiya (e); Referendum (c)."
     },
     {
       "num": 7,
       "type": "mcq",
       "q": "<b>Tarixiy shaxsni aniqlang.</b><br>U 1810–1822-yillarda Qoʻqon xonligini boshqargan Minglar sulolasi vakili boʻlib, «Amir ul-muslimin» unvonini qabul qilgan. Uning davrida mingboshi lavozimi bosh vazir va bosh qoʻmondon darajasiga koʻtarilgan. Shuningdek, u «Amiriy» taxallusi bilan sheʼrlar yozib, Qoʻqon adabiy muhitini yuksaltirgan, rafiqasi Nodirabegim bilan birga koʻplab madrasalar va madaniy inshootlar qurdirgan.",
       "o": [
-        "Olimxon",
-        "Umarxon",
+        "Xudoyorxon",
         "Muhammad Alixon",
-        "Xudoyorxon"
+        "Umarxon",
+        "Olimxon"
       ],
-      "a": 1,
+      "a": 2,
       "e": "1810–1822-yillarda Qoʻqonni boshqargan, «Amir ul-muslimin» unvonini olgan va «Amiriy» taxallusi bilan ijod qilgan hukmdor — Umarxon."
     },
     {
@@ -99,12 +99,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "<b>Tarixiy shaxsni aniqlang.</b><br>U 1861–1865-yillarda AQSHning 16-prezidenti sifatida mamlakat tarixidagi eng ogʻir sinov — Fuqarolar urushi davrida Shimoliy shtatlarga rahbarlik qilgan. 1862-yilda «Gomstedlar toʻgʻrisida»gi qonunni va 1863-yilda qullikni bekor qilish toʻgʻrisidagi proklamatsiyani imzolagan. 1865-yil aprel oyida Vashington teatrida suiqasd natijasida halok boʻlgan.",
       "o": [
-        "Jorj Vashington",
         "Avraam Linkoln",
         "Tomas Jefferson",
-        "Teodor Ruzvelt"
+        "Teodor Ruzvelt",
+        "Jorj Vashington"
       ],
-      "a": 1,
+      "a": 0,
       "e": "1861–1865-yillardagi AQSH Fuqarolar urushi davrida qullikni bekor qilgan va «Gomstedlar» qonunini imzolagan AQSH prezidenti — Avraam Linkoln."
     },
     {
@@ -113,9 +113,9 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "q": "<b>Quyida berilgan maʼlumotlar qaysi tarixiy davlat haqida ekanligini aniqlang.</b><br>Ushbu davlat 1709-yilda Fargʻona vodiysida Shohruxbiy tomonidan tashkil etilib, XVIII asr oʻrtalaridan boshlab Oʻrta Osiyodagi uchta yirik oʻzbek xonligidan biriga aylandi. XIX asr boshlarida Olimxon va Umarxon davrida Toshkent, Chimkent va Turkiston shaharlari uning tarkibiga qoʻshildi. 1876-yil fevralda Rossiya imperiyasi tomonidan tugatilib, oʻrnida Fargʻona viloyati tuzildi.",
       "o": [
         "Buxoro amirligi",
-        "Xiva xonligi",
+        "Qoraxoniylar davlati",
         "Qoʻqon xonligi",
-        "Qoraxoniylar davlati"
+        "Xiva xonligi"
       ],
       "a": 2,
       "e": "1709-yilda Shohruxbiy (Minglar) asos solgan, Olimxon va Umarxon davrida kengaygan va 1876-yilda tugatilgan davlat — Qoʻqon xonligi."
@@ -126,11 +126,11 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "q": "<b>Tarixiy davlatni aniqlang.</b><br>962-yilda qirol Otton I ning Rimda imperatorlik tojini kiyishi bilan vujudga kelgan ushbu yirik oʻrta asr davlati Markaziy Yevropadagi nemis knyazliklari va Shimoliy Italiya yerlarini qamrab olgan. XII–XIII asrlarda Shtaufenlar sulolasi (Fridrix I Barbarossa, Fridrix II) salib yurishlarida faol qatnashgan. 1806-yilda Napoleon urushlari oqibatida rasman barham topgan.",
       "o": [
         "Vizantiya imperiyasi",
-        "Muqaddas Rim imperiyasi",
+        "Usmonli imperiyasi",
         "Franklar imperiyasi",
-        "Usmonli imperiyasi"
+        "Muqaddas Rim imperiyasi"
       ],
-      "a": 1,
+      "a": 3,
       "e": "962–1806-yillarda mavjud boʻlgan, Otton I asos solgan va Shtaufenlar hukmronlik qilgan imperiya — Muqaddas Rim imperiyasidir."
     },
     {
@@ -138,12 +138,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "<b>Quyida berilgan maʼlumotlarni oʻqing.</b><br><i>I. 1453-yilda Hirotda tugʻilib, 1512-yilda Qarshida halok boʻlgan Muhammad Kamoliddin Binoiy «Shayboniynoma» asarini yozgan.<br>II. Alisher Navoiy iqtidorli talabalarga oyiga 24 oltin pul va yiliga 5 qop oziq-ovqat bilan moddiy yordam berib turgan.<br>III. Amir Temur Isfahon qamalida mablagʻ tugaganda muvaqqat pul sifatida muhr bosilgan hayvon suyaklaridan foydalangan.<br>IV. 1753–1758-yillarda Amir Muhammad Rahim chiqargan «miri» tangasi 1785-yilgi islohotda yagona qoldirilgan eski tanga edi.<br>V. 1991-yil 29-dekabrda Oʻzbekistonda birinchi Prezident saylovi emas, balki Konstitutsiya qabul qilingan.</i><br>Ushbu maʼlumotlarning yakuniy xulosasi (toʻgʻri/notoʻgʻri) keltirilgan javobni aniqlang.",
       "o": [
-        "I-toʻgʻri; II-toʻgʻri; III-toʻgʻri; IV-toʻgʻri; V-notoʻgʻri",
         "I-toʻgʻri; II-notoʻgʻri; III-toʻgʻri; IV-toʻgʻri; V-notoʻgʻri",
+        "I-toʻgʻri; II-toʻgʻri; III-notoʻgʻri; IV-notoʻgʻri; V-notoʻgʻri",
         "I-notoʻgʻri; II-toʻgʻri; III-toʻgʻri; IV-toʻgʻri; V-toʻgʻri",
-        "I-toʻgʻri; II-toʻgʻri; III-notoʻgʻri; IV-notoʻgʻri; V-notoʻgʻri"
+        "I-toʻgʻri; II-toʻgʻri; III-toʻgʻri; IV-toʻgʻri; V-notoʻgʻri"
       ],
-      "a": 0,
+      "a": 3,
       "e": "8–9-sinf qoʻllanmalari: I, II, III, IV toʻgʻri. V band notoʻgʻri: 1991-yil 29-dekabrda birinchi Prezident saylovi va Mustaqillik referendumi boʻlib oʻtgan (Konstitutsiya 1992-yil 8-dekabrda qabul qilingan)."
     },
     {
@@ -151,12 +151,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "Quyidagilardan <b>XX asrning ikkinchi yarmida</b> Jahon tarixida sodir boʻlgan voqeani belgilang.",
       "o": [
-        "1957-yil 25-martda Rim shartnomasining imzolanishi",
-        "1919-yil 28-iyunda Versal tinchlik shartnomasining imzolanishi",
         "1929-yilda Nyu-York fond birjasining qulashi",
-        "1945-yil 2-sentyabrda Ikkinchi jahon urushining tugashi"
+        "1945-yil 2-sentyabrda Ikkinchi jahon urushining tugashi",
+        "1957-yil 25-martda Rim shartnomasining imzolanishi",
+        "1919-yil 28-iyunda Versal tinchlik shartnomasining imzolanishi"
       ],
-      "a": 0,
+      "a": 2,
       "e": "1957-yil (XX asr 2-yarmi) Rim shartnomasi imzolangan. (1919, 1929 va 1945 — XX asr 1-yarmi)."
     },
     {
@@ -166,8 +166,8 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "o": [
         "1, 2, 3",
         "1, 2, 4",
-        "2, 3, 5",
-        "1, 3, 4"
+        "1, 3, 4",
+        "2, 3, 5"
       ],
       "a": 0,
       "e": "7-sinf Jahon tarixi qoʻllanmasi: 1, 2 va 3-bandlar toʻgʻri. 4-band xato (Verden shartnomasi imperiyani 3 qismga boʻlgan); 5-band xato (1453-yilda Vizantiya qulagan)."
@@ -178,9 +178,9 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "q": "Quyida berilgan voqealardan qaysilari <b>XIX asrda (1801–1900)</b> sodir boʻlgan?<br><i>1) Vena kongressining oʻtkazilishi (1814–1815);<br>2) Italiya qirolligining tashkil topishi (1861);<br>3) AQSH Mustaqillik deklaratsiyasining qabul qilinishi;<br>4) Germaniya imperiyasining eʼlon qilinishi (1871);<br>5) Hindiston Milliy Kongressi (HMK)ning tuzilishi (1885);<br>6) Xitoyda Sinxay inqilobining boshlanishi;<br>7) Afrika boʻyicha Berlin konferensiyasining oʻtkazilishi (1884–1885);<br>8) Birinchi jahon urushining boshlanishi;<br>9) Vestfaliya sulhining imzolanishi.</i>",
       "o": [
         "1, 2, 4, 5, 7",
-        "1, 2, 3, 4, 7",
+        "1, 3, 4, 5, 9",
         "2, 4, 5, 6, 8",
-        "1, 3, 4, 5, 9"
+        "1, 2, 3, 4, 7"
       ],
       "a": 0,
       "e": "XIX asr voqealari: 1) Vena 1814–1815; 2) Italiya 1861; 4) Germaniya 1871; 5) HMK 1885; 7) Berlin konferensiyasi 1884–1885."
@@ -190,12 +190,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "2007-yilda ICESCO tomonidan «Islom madaniyati poytaxti», 2024-yilda esa ilk bor <b>«MDH yoshlar poytaxti»</b> maqomiga sazovor boʻlgan shaharni aniqlang.",
       "o": [
-        "Samarqand",
         "Toshkent",
+        "Xiva",
         "Buxoro",
-        "Xiva"
+        "Samarqand"
       ],
-      "a": 1,
+      "a": 0,
       "e": "11-sinf Oʻzbekiston tarixi (2025): Toshkent 2007-yilda ICESCO «Islom madaniyati poytaxti», 2024-yilda esa ilk «MDH yoshlar poytaxti» boʻldi."
     },
     {
@@ -203,12 +203,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "1993-yilda ilgari surilgan bozor iqtisodiyotiga oʻtishning <b>«Oʻzbek modeli»</b> beshta asosiy tamoyili qatoriga kirgan bandlarni aniqlang.<br><i>1) Iqtisodiyotning siyosatdan ustunligi;<br>2) Davlat — bosh islohotchi;<br>3) Qonun ustuvorligi;<br>4) Kuchli ijtimoiy siyosat (himoya);<br>5) «Shok terapiyasi» orqali bir kunda narxlarni erkinlashtirish;<br>6) Xususiy mulkni toʻliq bekor qilish;<br>7) Tashqi savdoni butunlay yopib qoʻyish.</i>",
       "o": [
+        "1, 3, 5, 7",
         "1, 2, 3, 4",
-        "1, 2, 5, 6",
         "2, 3, 4, 7",
-        "1, 3, 5, 7"
+        "1, 2, 5, 6"
       ],
-      "a": 0,
+      "a": 1,
       "e": "11-sinf Oʻzbekiston tarixi: «Oʻzbek modeli»ning 5 tamoyili — iqtisodiyot ustunligi (1), davlat bosh islohotchi (2), qonun ustuvorligi (3), kuchli ijtimoiy himoya (4) va bosqichma-bosqich oʻtish."
     },
     {
@@ -218,8 +218,8 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "o": [
         "1, 2, 3, 4",
         "1, 3, 5, 6",
-        "2, 4, 5, 6",
-        "1, 2, 5, 6"
+        "1, 2, 5, 6",
+        "2, 4, 5, 6"
       ],
       "a": 0,
       "e": "Xaritadagi davlatlar: 1 — Turkiya, 2 — Ozarbayjon, 3 — Qozogʻiston, 4 — Oʻzbekiston, 5 — Eron, 6 — Afgʻoniston. TDTning 5 ta toʻlaqonli aʼzosi: Turkiya (1), Ozarbayjon (2), Qozogʻiston (3), Oʻzbekiston (4) va Qirgʻiziston."
@@ -229,12 +229,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "Tarixiy voqea va uning natijasi oʻzaro <b>TOʻGʻRI</b> mos berilgan qatorlarni aniqlang.<div style=\"overflow-x:auto;\"><table style=\"width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px;background:#ffffff;\"><tr><th style=\"border:1px solid #cbd5e1;padding:5px 6px;background:#eef2f7;color:#182d49;text-align:left;\">№</th><th style=\"border:1px solid #cbd5e1;padding:5px 6px;background:#eef2f7;color:#182d49;text-align:left;\">Voqea</th><th style=\"border:1px solid #cbd5e1;padding:5px 6px;background:#eef2f7;color:#182d49;text-align:left;\">Natija</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>1</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">751-yildagi Talas (Atlah) jangi</td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">Arablar va qarluqlar Xitoyning Tan qoʻshinlarini magʻlub etib, Oʻrta Osiyoda islom madaniyatini mustahkamladi</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>2</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">1302-yilda Fransiyada General shtatlarning chaqirilishi</td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">Tabaqaviy vakillik monarxiyasiga asos solindi</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>3</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">1517-yilda Martin Lyuterning «95 tezis»ni eʼlon qilishi</td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">Yevropada Reformatsiya va protestantlik harakati boshlandi</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>4</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">1861-yilda Rossiyada krepostnoylik huquqining bekor qilinishi</td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">Germaniya yagona imperiyaga birlashtirildi</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>5</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">1898-yildagi Andijon qoʻzgʻoloni</td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">Rossiya imperiyasi Turkistonda mustamlakachilik nazoratini yanada kuchaytirdi</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>6</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">1938-yilgi Myunxen kelishuvi</td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">Germaniya fashizmi butunlay tor-mor etildi</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>7</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">1962-yilgi Karib inqirozi</td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">AQSH va SSSR oʻrtasida yadroviy urush boshlanib ketdi</td></tr></table></div>",
       "o": [
-        "1, 2, 3, 5",
-        "1, 3, 4, 6",
         "2, 3, 5, 7",
-        "1, 2, 4, 7"
+        "1, 3, 4, 6",
+        "1, 2, 4, 7",
+        "1, 2, 3, 5"
       ],
-      "a": 0,
+      "a": 3,
       "e": "Toʻgʻri juftliklar: 1 (Talas 751), 2 (General shtatlar 1302), 3 (95 tezis 1517), 5 (Andijon 1898)."
     },
     {
@@ -242,12 +242,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "Jadvalda harflar bilan belgilangan kataklarga quyidagi maʼlumotlardan moslarini qoʻyib, toʻgʻri javobni toping.<div style=\"overflow-x:auto;\"><table style=\"width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px;background:#ffffff;\"><tr><th style=\"border:1px solid #cbd5e1;padding:5px 6px;background:#eef2f7;color:#182d49;text-align:left;\">Asr</th><th style=\"border:1px solid #cbd5e1;padding:5px 6px;background:#eef2f7;color:#182d49;text-align:left;\">Oʻzbekiston tarixidagi voqea</th><th style=\"border:1px solid #cbd5e1;padding:5px 6px;background:#eef2f7;color:#182d49;text-align:left;\">Jahon tarixidagi voqea</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>a</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>b</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">Franklar qiroli Buyuk Karl imperator deb eʼlon qilindi (800)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>XII</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>c</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>d</b></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>e</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">Muhammad Shayboniyxon Samarqandni egalladi (1500)</td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>f</b></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>g</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>h</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">AQSHda Fuqarolar urushi boʻlib oʻtdi (1861–1865)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>XX</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>i</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>j</b></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>k</b></td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\">Oʻzbekiston SHHTning taʼsischi aʼzosiga aylandi (2001)</td><td style=\"border:1px solid #cbd5e1;padding:5px 6px;vertical-align:top;\"><b>l</b></td></tr></table></div><i>Maʼlumotlar: 1) VIII asr; 2) Movarounnahrda Muqanna boshchiligidagi «Oq kiyimlilar» qoʻzgʻoloni (776–783); 3) Qatvon choʻlidagi jang (1141); 4) Dehli sultonligiga asos solinishi emas, balki Angliyada Genrix II (1154–1189) islohotlari; 5) XVI asr; 6) Hindistonda Boburiylar saltanatiga asos solinishi (1526); 7) XIX asr; 8) Rossiya qoʻshinlari tomonidan Toshkentning bosib olinishi (1865); 9) Oʻzbekiston SSRning tashkil etilishi (1924); 10) BMTning tashkil etilishi (1945); 11) XXI asr; 12) Xitoyda «Bir makon, bir yoʻl» tashabbusining ilgari surilishi (2013).</i>",
       "o": [
-        "a-1, b-2, c-3, d-4, e-5, f-6, g-7, h-8, i-9, j-10, k-11, l-12",
-        "a-5, b-2, c-3, d-4, e-1, f-6, g-7, h-8, i-9, j-10, k-11, l-12",
         "a-1, b-8, c-3, d-4, e-5, f-6, g-7, h-2, i-9, j-10, k-11, l-12",
-        "a-1, b-2, c-9, d-4, e-5, f-6, g-7, h-8, i-3, j-10, k-11, l-12"
+        "a-5, b-2, c-3, d-4, e-1, f-6, g-7, h-8, i-9, j-10, k-11, l-12",
+        "a-1, b-2, c-9, d-4, e-5, f-6, g-7, h-8, i-3, j-10, k-11, l-12",
+        "a-1, b-2, c-3, d-4, e-5, f-6, g-7, h-8, i-9, j-10, k-11, l-12"
       ],
-      "a": 0,
+      "a": 3,
       "e": "Asrlar: VIII (1) — Muqanna 776–783 (2) & Buyuk Karl 800; XII — Qatvon 1141 (3) & Genrix II 1154–1189 (4); XVI (5) — Shayboniyxon 1500 & Boburiylar 1526 (6); XIX (7) — Toshkent 1865 (8) & AQSH Fuqarolar urushi; XX — OʻzSSR 1924 (9) & BMT 1945 (10); XXI (11) — SHHT 2001 & Bir makon, bir yoʻl 2013 (12)."
     },
     {
@@ -255,12 +255,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "Quyida berilgan maʼlumotlarni tahlil qilib, Eyler–Venn diagrammasiga mos keladigan javobni aniqlang.<div style=\"margin:8px 0;text-align:center;\"><svg viewBox=\"0 0 340 140\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"118\" cy=\"76\" r=\"54\" fill=\"#dbeafe\" fill-opacity=\"0.65\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/><circle cx=\"222\" cy=\"76\" r=\"54\" fill=\"#fef3c7\" fill-opacity=\"0.65\" stroke=\"#92400e\" stroke-width=\"1.8\"/><text x=\"102\" y=\"16\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-size=\"11.5\" font-weight=\"bold\">Somoniylar davlati</text><text x=\"238\" y=\"16\" text-anchor=\"middle\" fill=\"#92400e\" font-size=\"11.5\" font-weight=\"bold\">Qoraxoniylar davlati</text><text x=\"95\" y=\"81\" text-anchor=\"middle\" fill=\"#182d49\" font-size=\"15\" font-weight=\"bold\">I</text><text x=\"170\" y=\"81\" text-anchor=\"middle\" fill=\"#182d49\" font-size=\"15\" font-weight=\"bold\">III</text><text x=\"245\" y=\"81\" text-anchor=\"middle\" fill=\"#182d49\" font-size=\"15\" font-weight=\"bold\">II</text></svg></div><i>a) Markaziy boshqaruv tizimi 10 ta devondan iborat boʻlib, poytaxti Buxoro edi;<br>b) X asr 2-yarmida Yettisuv va Sharqiy Turkistonda tashkil topib, 999-yilda Buxoroni egalladi;<br>c) Ismoil Somoniy (892–907) davrida eng yuksak qudratga erishdi;<br>d) 1141-yilda Qatvon jangidan soʻng qoraxitoylarga qaram boʻlib, 1212-yilda Xorazmshoh Muhammad tomonidan tugatildi;<br>e) Movarounnahr hududida hukmronlik qilgan oʻrta asr musulmon davlati;<br>f) Oʻz davrida kumush dirham va mis fals tangalarini zarb ettirgan;<br>g) 1500-yilda Shayboniyxon tomonidan tugatilgan.</i>",
       "o": [
+        "I-a, c; II-b, g; III-d, f",
         "I-a, c; II-b, d; III-e, f",
-        "I-a, d; II-b, c; III-e, g",
         "I-b, c; II-a, d; III-e, f",
-        "I-a, c; II-b, g; III-d, f"
+        "I-a, d; II-b, c; III-e, g"
       ],
-      "a": 0,
+      "a": 1,
       "e": "Somoniylar (I): 10 ta devon/Buxoro (a), Ismoil Somoniy (c). Qoraxoniylar (II): 999-yil Buxoroni egallash (b), 1141/1212 (d). Umumiy (III): Movarounnahrdagi musulmon davlati (e) va dirham/fals zarb ettirish (f)."
     },
     {
@@ -268,12 +268,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "Quyida keltirilgan maʼlumotlardan qaysi hukm <b>TOʻGʻRI baholangan</b>?",
       "o": [
-        "1962-yilda Daniel Bell «postindustrial jamiyat» atamasini ilm-fanga kiritgan — <b>toʻgʻri</b>",
-        "Gʻarbiy Afrikadagi Jenne shahrida bezgak va murakkab koʻz jarrohligi oʻtkazilgan — <b>notoʻgʻri</b>",
+        "2025-yilda Samarqand «Islom madaniyati poytaxti» deb eʼlon qilingan — <b>notoʻgʻri</b>",
         "1984-yilda ilk uyali telefon (Motorola) emas, balki ENIAC kompyuteri yaratilgan — <b>toʻgʻri</b>",
-        "2025-yilda Samarqand «Islom madaniyati poytaxti» deb eʼlon qilingan — <b>notoʻgʻri</b>"
+        "1962-yilda Daniel Bell «postindustrial jamiyat» atamasini ilm-fanga kiritgan — <b>toʻgʻri</b>",
+        "Gʻarbiy Afrikadagi Jenne shahrida bezgak va murakkab koʻz jarrohligi oʻtkazilgan — <b>notoʻgʻri</b>"
       ],
-      "a": 0,
+      "a": 2,
       "e": "10-sinf Jahon tarixi qoʻllanmasi: A bandi toʻgʻri fakt va «toʻgʻri» deb toʻgʻri baholangan. (B va D aslida toʻgʻri faktlar, ammo «notoʻgʻri» deb baholangan; C aslida xato)."
     },
     {
@@ -281,12 +281,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "Gʻarbiy Afrikada chivinlar tarqatadigan bezgak kasalligiga qarshi muolajalar hamda murakkab koʻz jarrohligi oʻtkazilgan mashhur oʻrta asr tibbiyot markazi qaysi shaharda joylashgan edi?",
       "o": [
+        "Niara",
         "Jenne",
         "Gao",
-        "Niara",
         "Kumbi Sale"
       ],
-      "a": 0,
+      "a": 1,
       "e": "8-sinf Jahon tarixi qoʻllanmasi: Gʻarbiy Afrikadagi Jenne shahri bezgakka qarshi muolajalar va murakkab koʻz jarrohligi bilan mashhur boʻlgan."
     },
     {
@@ -294,12 +294,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "Quyidagi texnologik kashfiyotlardan qaysilari <b>1965–1990-yillar oraligʻida</b> yaratilgan?<br><i>1) AQSHda ARPANET kompyuter tarmogʻining ishga tushirilishi (1969);<br>2) S. Kohen va H. Boyer tomonidan gen muhandisligiga asos solinishi (1973);<br>3) V. Rentgen tomonidan X-nurlarining kashf etilishi;<br>4) Obninsk atom elektr stansiyasining ishga tushirilishi (1954);<br>5) A. Fleming tomonidan penitsillinning kashf etilishi.</i>",
       "o": [
-        "1, 2",
-        "1, 4",
         "2, 3",
-        "3, 5"
+        "3, 5",
+        "1, 4",
+        "1, 2"
       ],
-      "a": 0,
+      "a": 3,
       "e": "1969-yil ARPANET (1) va 1973-yil gen muhandisligi (2) 1965–1990-yillar oraligʻiga toʻgʻri keladi."
     },
     {
@@ -307,12 +307,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "Xalqaro tashkilotlar va ularning tashkil etilgan yili/vazifasi toʻgʻri moslashtirilgan javobni toping.<br><b>1) BMT; 2) YUNESKO; 3) NATO; 4) Yevropa Ittifoqi; 5) SHHT; 6) TDT.</b><br><i>a) 1945-yilda tinchlik va xavfsizlikni saqlash uchun tuzilgan universal tashkilot;<br>b) BMTning taʼlim, fan va madaniyat masalalari boʻyicha ixtisoslashgan tashkiloti;<br>c) 1949-yilda Shimoliy Atlantika shartnomasi asosida tuzilgan harbiy-siyosiy blok;<br>d) 1992/1993-yilgi Maastrixt shartnomasi bilan tuzilgan Yevropa integratsiya ittifoqi;<br>e) 2001-yil 15-iyunda 6 ta davlat tomonidan tuzilgan, 2025-yilda 10 aʼzoga yetgan tashkilot;<br>f) 2009-yil Naxichevan bitimi asosida tuzilib, 2021-yilda hozirgi nomini olgan turkiy davlatlar tashkiloti.</i>",
       "o": [
-        "1-a, 2-b, 3-c, 4-d, 5-e, 6-f",
+        "1-b, 2-a, 3-c, 4-d, 5-e, 6-f",
         "1-a, 2-c, 3-b, 4-d, 5-e, 6-f",
-        "1-a, 2-b, 3-c, 4-e, 5-d, 6-f",
-        "1-b, 2-a, 3-c, 4-d, 5-e, 6-f"
+        "1-a, 2-b, 3-c, 4-d, 5-e, 6-f",
+        "1-a, 2-b, 3-c, 4-e, 5-d, 6-f"
       ],
-      "a": 0,
+      "a": 2,
       "e": "Barcha 6 ta xalqaro tashkilot mos ravishda: 1-a, 2-b, 3-c, 4-d, 5-e, 6-f."
     },
     {
@@ -320,12 +320,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "Tarixiy-mantiqiy ketma-ketlik (davlat — muhim islohot/voqea — rahbar) <b>toʻgʻri</b> berilgan qatorni toping.",
       "o": [
-        "Xitoy — «Ochiq eshiklar» va bozor islohotlari (1978) — Den Syaopin davri",
+        "Germaniya — Berlin devorining qulashi va birlashuv (1989–1990) — Otto fon Bismark davri",
         "Buyuk Britaniya — «Temir xonim» iqtisodiy islohotlari (1979–1990) — Uinston Cherchill davri",
         "AQSH — «Marshall rejasi» (1947) — Avraam Linkoln davri",
-        "Germaniya — Berlin devorining qulashi va birlashuv (1989–1990) — Otto fon Bismark davri"
+        "Xitoy — «Ochiq eshiklar» va bozor islohotlari (1978) — Den Syaopin davri"
       ],
-      "a": 0,
+      "a": 3,
       "e": "1978-yildan Xitoyda «ochiq eshiklar» va iqtisodiy modernizatsiya islohotlarini Den Syaopin boshlab bergan. (Temir xonim — M. Tetcher; Marshall — G. Trumen; 1990 Germaniya — G. Kol)."
     },
     {
@@ -333,12 +333,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "<b>Quyida berilgan maʼlumotlarni oʻqing.</b><br><i>I. 1991-yil 31-avgustda Oʻzbekiston Respublikasi Davlat mustaqilligi eʼlon qilindi.<br>II. 1992-yil 2-martda Oʻzbekiston Birlashgan Millatlar Tashkiloti (BMT) aʼzoligiga qabul qilindi.<br>III. 1994-yil 1-iyulda Oʻzbekiston milliy valyutasi — soʻm muomalaga kiritildi.<br>IV. 2024-yilda Oʻzbekiston ODIN reytingida 83 ball bilan Markaziy Osiyoda 1-oʻrinni egalladi.<br>V. 1923-yilgi Lozanna shartnomasi bilan Turkiya Respublikasi hududi Yevropa davlatlariga boʻlib berildi.</i><br>Ushbu maʼlumotlarning yakuniy xulosasi (toʻgʻri/notoʻgʻri) keltirilgan javobni aniqlang.",
       "o": [
+        "I-notoʻgʻri; II-toʻgʻri; III-toʻgʻri; IV-toʻgʻri; V-notoʻgʻri",
         "I-toʻgʻri; II-toʻgʻri; III-toʻgʻri; IV-toʻgʻri; V-notoʻgʻri",
-        "I-toʻgʻri; II-notoʻgʻri; III-toʻgʻri; IV-toʻgʻri; V-notoʻgʻri",
         "I-toʻgʻri; II-toʻgʻri; III-notoʻgʻri; IV-toʻgʻri; V-toʻgʻri",
-        "I-notoʻgʻri; II-toʻgʻri; III-toʻgʻri; IV-toʻgʻri; V-notoʻgʻri"
+        "I-toʻgʻri; II-notoʻgʻri; III-toʻgʻri; IV-toʻgʻri; V-notoʻgʻri"
       ],
-      "a": 0,
+      "a": 1,
       "e": "I–IV bandlar toʻgʻri. V band notoʻgʻri: Lozanna shartnomasi (1923) Turkiyaning mustaqilligi va hududiy yaxlitligini tan olgan (boʻlib berish Sevr shartnomasida edi)."
     },
     {
@@ -347,8 +347,8 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "q": "8-sinf Jahon tarixi qoʻllanmasiga koʻra, <b>XIII asrda</b> qurilgan Osiyo meʼmorchiligi obidalari toʻgʻri jamlangan qatorni toping.",
       "o": [
         "Qutb minor, Sulton Xon karvonsaroyi, Al-Firdavs madrasasi, Oq pagoda",
-        "Goʻri Amir, Toʻpqopi saroyi, Kumush pavilyon, Xoʻja Ahmad Yassaviy maqbarasi",
         "Oltin pavilyon, Santa Mariya sobori, Dojlar saroyi, Kyonbokkun",
+        "Goʻri Amir, Toʻpqopi saroyi, Kumush pavilyon, Xoʻja Ahmad Yassaviy maqbarasi",
         "Toj Mahal, Registon ansambli, Bibixonim masjidi, Oqsaroy"
       ],
       "a": 0,
@@ -359,12 +359,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "1957-yil 25-martda Rim shartnomasini imzolab, <b>Yevropa iqtisodiy hamjamiyatiga (YIH)</b> asos solgan dastlabki 6 davlat qatoriga kirgan mamlakatlarni aniqlang.<br><i>1) Fransiya; 2) Buyuk Britaniya; 3) Belgiya; 4) Ispaniya; 5) Niderlandiya; 6) Shvetsiya; 7) Lyuksemburg; 8) Polsha.</i>",
       "o": [
-        "1, 3, 5, 7",
+        "2, 3, 5, 7",
         "1, 2, 3, 5",
-        "1, 4, 6, 8",
-        "2, 3, 5, 7"
+        "1, 3, 5, 7",
+        "1, 4, 6, 8"
       ],
-      "a": 0,
+      "a": 2,
       "e": "1957-yilgi Rim shartnomasining 6 ta asoschisi: Fransiya (1), GFR, Italiya, Belgiya (3), Niderlandiya (5) va Lyuksemburg (7)."
     },
     {
@@ -372,12 +372,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "XV asr oxiri – XVI asr boshlaridagi <b>Buyuk geografik kashfiyotlarning</b> Yevropa iqtisodiyoti uchun eng muhim oqibatlaridan biri nima boʻldi?",
       "o": [
-        "Jahon savdo yoʻllari Oʻrtayer dengizidan Atlantika okeaniga koʻchib, Italiya va Germaniya shaharlari oʻrniga Ispaniya, Portugaliya, Niderlandiya va Angliya yuksaldi",
-        "Yevropada feodal tarqoqlik kuchayib, dengiz savdosi toʻxtab qoldi",
         "Usmonli imperiyasi Amerika qitʼasini toʻliq egallab oldi",
-        "Yevropada sanoat inqilobi toʻxtatildi"
+        "Yevropada feodal tarqoqlik kuchayib, dengiz savdosi toʻxtab qoldi",
+        "Yevropada sanoat inqilobi toʻxtatildi",
+        "Jahon savdo yoʻllari Oʻrtayer dengizidan Atlantika okeaniga koʻchib, Italiya va Germaniya shaharlari oʻrniga Ispaniya, Portugaliya, Niderlandiya va Angliya yuksaldi"
       ],
-      "a": 0,
+      "a": 3,
       "e": "Buyuk geografik kashfiyotlar savdo yoʻllarini Atlantika okeaniga koʻchirdi, «narxlar inqilobi»ni keltirib chiqardi va mustamlakachilik tizimiga asos soldi."
     },
     {
@@ -385,12 +385,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "Jadid maʼrifatparvarlari va ular yaratgan mashhur asarlar toʻgʻri moslashtirilgan javobni toping.<br><b>1) «Padarkush»; 2) «Turkiy Guliston yoxud axloq»; 3) «Oʻtkan kunlar».</b><br><i>a) Abdulla Qodiriy;<br>b) Mahmudxoʻja Behbudiy;<br>c) Abdulla Avloniy;<br>d) Abdulhamid Choʻlpon;<br>e) Abdurauf Fitrat;<br>f) Munavvarqori Abdurashidxonov.</i>",
       "o": [
-        "1-b, 2-c, 3-a",
-        "1-b, 2-f, 3-a",
         "1-e, 2-c, 3-a",
+        "1-b, 2-f, 3-a",
+        "1-b, 2-c, 3-a",
         "1-b, 2-c, 3-d"
       ],
-      "a": 0,
+      "a": 2,
       "e": "«Padarkush» — M. Behbudiy (b); «Turkiy Guliston yoxud axloq» — A. Avloniy (c); ilk oʻzbek romani «Oʻtkan kunlar» — A. Qodiriy (a)."
     },
     {
@@ -398,12 +398,12 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "Chizmada nomi keltirilgan XX asr olimlari va ularning kashfiyotlari toʻgʻri moslashtirilgan javobni toping.<br><b>1) Albert Eynshteyn; 2) Aleksandr Fleming; 3) Maks Plank.</b><br><i>a) Nisbiylik nazariyasini yaratdi;<br>b) 1928-yilda birinchi antibiotik — penitsillinni kashf etdi;<br>c) Kvant nazariyasiga asos soldi;<br>d) Qon aylanish tizimini kashf etdi;<br>e) Bugʻ mashinasini takomillashtirdi;<br>f) Telefonga patent oldi.</i>",
       "o": [
-        "1-a, 2-b, 3-c",
+        "1-a, 2-b, 3-e",
         "1-c, 2-b, 3-a",
         "1-a, 2-d, 3-c",
-        "1-a, 2-b, 3-e"
+        "1-a, 2-b, 3-c"
       ],
-      "a": 0,
+      "a": 3,
       "e": "10-sinf Jahon tarixi: A. Eynshteyn — nisbiylik nazariyasi (a); A. Fleming — penitsillin (b); M. Plank — kvant nazariyasi (c)."
     },
     {
@@ -411,43 +411,43 @@ window.TARIX_MILLIY_SERTIFIKAT["v4"] = {
       "type": "mcq",
       "q": "2025-yil holatiga koʻra, <b>Shanxay hamkorlik tashkiloti (SHHT)</b> tarkibiga nechta toʻlaqonli davlat aʼzo boʻlib, ularning umumiy hududi Yevrosiyo qitʼasining necha foizini tashkil etadi?",
       "o": [
-        "10 ta davlat — 65%",
-        "8 ta davlat — 50%",
         "11 ta davlat — 70%",
-        "6 ta davlat — 60%"
+        "8 ta davlat — 50%",
+        "6 ta davlat — 60%",
+        "10 ta davlat — 65%"
       ],
-      "a": 0,
+      "a": 3,
       "e": "11-sinf Oʻzbekiston tarixi (2025): 2025-yil holatiga koʻra SHHTda 10 ta toʻlaqonli aʼzo davlat bor va ular Yevrosiyo hududining 65% ini egallaydi."
     },
     {
       "num": 33,
       "type": "match",
-      "groupIntro": "<b>33–35-test topshiriqlariga mos keluvchi javoblarni (A–F) variantlardan tanlang:</b>",
+      "groupIntro": "<b>33–35-test topshiriqlariga mos keluvchi javoblarni (A–F) javob variantlaridan toping:</b>",
       "sharedOptions": [
-        "A) 1943-yil noyabr–dekabrda SSSR, AQSH va Buyuk Britaniya rahbarlari ilk bor uchrashgan shahar",
-        "B) 1945-yil iyun oyida 50 ta davlat vakillari BMT Ustavini imzolagan shahar",
-        "C) 1919-yilda Germaniya bilan tinchlik shartnomasi imzolangan Parij yaqinidagi saroy",
-        "D) 1957-yil 25-martda Yevropa iqtisodiy hamjamiyatini tuzish shartnomasi imzolangan shahar",
-        "E) 1992-yilda Yevropa Ittifoqini taʼsis etish shartnomasi imzolangan shahar",
-        "F) 2025-yil aprelda ilk «Yevropa Ittifoqi — Markaziy Osiyo» sammiti oʻtkazilgan shahar"
+        "A) Amir Shohmurod",
+        "B) Umarxon",
+        "C) Abdullaxon II",
+        "D) Ismoil Somoniy",
+        "E) Muhammad Ali posho",
+        "F) Otto fon Bismark"
       ],
-      "q": "<b>San-Fransisko</b>",
-      "a": 1,
-      "e": "1945-yil 26-iyunda San-Fransisko konferensiyasida 50 davlat BMT Ustavini imzolagan (B)."
+      "q": "888-yilda butun Movarounnahrni birlashtirib, Buxoroni poytaxt qilgan va Somoniylar davlatini yuksaltirgan hukmdor kim?",
+      "a": 3,
+      "e": "Ismoil Somoniy (892–907) markazlashgan Somoniylar davlatini mustahkamlagan (D)."
     },
     {
       "num": 34,
       "type": "match",
-      "q": "<b>Tehron</b>",
+      "q": "1785–1800-yillarda Buxoro amirligida moliya, sud, maʼmuriy va harbiy islohotlar oʻtkazib, «Amiri maʼsum» nomini olgan hukmdor kim?",
       "a": 0,
-      "e": "1943-yil 28-noyabr – 1-dekabrda Tehronda Stalin, Ruzvelt va Cherchill ilk bor uchrashib, Ikkinchi front ochishga kelishgan (A)."
+      "e": "Amir Shohmurod 4 ta yirik islohot oʻtkazgan va «Amiri maʼsum» unvonini olgan (A)."
     },
     {
       "num": 35,
       "type": "match",
-      "q": "<b>Rim</b>",
-      "a": 3,
-      "e": "1957-yil 25-martda Rimda 6 davlat Yevropa iqtisodiy hamjamiyatini tuzish shartnomasini imzolagan (D)."
+      "q": "1871-yilda «temir va qon» siyosati orqali Germaniyani birlashtirib, imperiyaning birinchi reyxskansleri boʻlgan arbob kim?",
+      "a": 5,
+      "e": "Otto fon Bismark 1871-yilda Germaniya imperiyasining ilk reyxskansleri boʻlgan (F)."
     },
     {
       "num": 36,
