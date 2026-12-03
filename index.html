@@ -527,6 +527,22 @@ border-radius: 999px; margin-top: 4px;
 .adm-act-badge.warn { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
 .adm-act-badge.ok { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
 .adm-act-badge.mid { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.why-price-box {
+background: #ffffff; border: 1.5px solid #e9cf9d; border-radius: 13px;
+margin: 10px 0 12px; overflow: hidden;
+}
+.why-price-box summary {
+padding: 10px 12px; font-size: 13.5px; font-weight: 800; color: #182d49;
+cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+background: #fffbeb;
+}
+.why-price-box summary::-webkit-details-marker { display: none; }
+.why-price-body {
+padding: 10px 12px 12px; font-size: 13px; color: #1e2633; line-height: 1.5;
+border-top: 1px solid #f3e2bc;
+}
+.why-price-body p { margin-bottom: 8px; }
+.why-price-body p:last-child { margin-bottom: 0; }
 .page, .subpage { display: none; }
 .page.active, .subpage.active { display: block; }
 .bottom-nav {
@@ -595,7 +611,7 @@ Bugungi har bir to'g'ri javob — ertangi yuqori natija va g'alaba poydevoridir.
 <div class="icon-sq">💎</div>
 <div>
 <div class="row-title">Tariflar va To‘liq VIP obuna</div>
-<div class="row-sub">Alohida paketlar 30 000 so‘mdan • To‘liq VIP — 80 000 so‘m</div>
+<div class="row-sub">Alohida bo‘limlar 25 000 so‘mdan • To‘liq VIP — 100 000 so‘m</div>
 </div>
 </div>
 <span class="pill pill-vip">Tariflar</span>
@@ -754,7 +770,7 @@ Har bir sinf va bo'limning 1-mavzusi bepul namuna sifatida ochiq. Sifatni ko'rib
 <div class="box-title" id="secBoxTitle">🔒 Yopiq bo‘lim</div>
 <div class="info-box">
 <h4 id="vipLockHeadline">🔒 Ushbu mavzu obunachilar uchun ochiq</h4>
-<p id="vipLockDesc">Kerakli bo‘lim paketini alohida yoki barcha bo‘limlarni jamlagan <b>To‘liq VIP (80 000 so‘m)</b> tarifini faollashtirib darhol foydalanishingiz mumkin.</p>
+<p id="vipLockDesc">Kerakli bo‘limni alohida yoki barcha 4 bo‘limni jamlagan <b>To‘liq VIP (100 000 so‘m)</b> tarifini faollashtirib darhol foydalanishingiz mumkin.</p>
 <button class="banner-btn" style="margin-top:12px;" type="button" onclick="openPage('profile')">💎 Tariflarni ko‘rish va ochish</button>
 </div>
 </div>
@@ -800,7 +816,7 @@ Eng ko'p to'g'ri javob to'plagan Top-30 o'quvchilar reytingi:
 <section class="banner-card gold-theme">
 <h2 class="banner-title">O‘zingizga mos tarifni tanlang! 💎</h2>
 <p class="banner-desc">
-Kerakli bo‘limni alohida paket sifatida yoki barcha bo‘limlarni 30 000 so‘m foyda bilan To‘liq VIP orqali 30 kunga oching.
+Kerakli bo‘limni alohida yoki barcha 4 bo‘limni 30 000 so‘m foyda bilan To‘liq VIP orqali 30 kunga oching.
 </p>
 </section>
 <div class="box">
@@ -826,10 +842,17 @@ Kerakli bo‘limni alohida paket sifatida yoki barcha bo‘limlarni 30 000 so‘
 </div>
 <div class="tariff-item">
 <div>
-<div style="font-size:14.5px; font-weight:800; color:#182d49;">📝 Savol-javob + Testlar</div>
-<div style="font-size:12px; color:#576474;">12 867 ta savol-javob va 13 404 ta test</div>
+<div style="font-size:14.5px; font-weight:800; color:#182d49;">💬 Mavzulashtirilgan savol-javoblar</div>
+<div style="font-size:12px; color:#576474;">12 867 ta savol-javob + Aralash 30</div>
 </div>
-<span class="tariff-price">30 000 so‘m</span>
+<span class="tariff-price">25 000 so‘m</span>
+</div>
+<div class="tariff-item">
+<div>
+<div style="font-size:14.5px; font-weight:800; color:#182d49;">📝 Mavzulashtirilgan testlar</div>
+<div style="font-size:12px; color:#576474;">13 404 ta test + Aralash test 30</div>
+</div>
+<span class="tariff-price">25 000 so‘m</span>
 </div>
 <div class="tariff-item">
 <div>
@@ -840,12 +863,22 @@ Kerakli bo‘limni alohida paket sifatida yoki barcha bo‘limlarni 30 000 so‘
 </div>
 <div class="tariff-item vip-best">
 <div>
-<div style="font-size:15px; font-weight:800; color:#182d49;">💎 TO‘LIQ VIP (Barcha 3 paket)</div>
-<div style="font-size:12px; color:#8c5b14; font-weight:700;">110 000 so‘m o‘rniga — 30 000 so‘m tejaysiz!</div>
+<div style="font-size:15px; font-weight:800; color:#182d49;">💎 TO‘LIQ VIP (Barcha 4 bo‘lim)</div>
+<div style="font-size:12px; color:#8c5b14; font-weight:700;">130 000 so‘m o‘rniga — 30 000 so‘m tejaysiz!</div>
 </div>
-<span class="tariff-price">80 000 so‘m</span>
+<span class="tariff-price">100 000 so‘m</span>
 </div>
 </div>
+<details class="why-price-box">
+<summary><span>💡 Nima uchun aynan shu narxlar? (Batafsil)</span><span>▾</span></summary>
+<div class="why-price-body">
+<p><b>📘 Qo‘llanmalar (40 000 so‘m):</b> 6–11-sinflarning barcha 11 ta darsligi bo‘yicha <b>329 ta tayyor, rangli va jadvalli mavzu bloki</b>. Kuniga bor-yo‘g‘i <b>1 333 so‘m</b>.</p>
+<p><b>💬 Savol-javoblar (25 000 so‘m):</b> <b>12 867 ta</b> saralangan savol-javob, «🙈 Javobni yashirish» yodlash rejimi va har bir sinfda <b>30 talik aralash rejim</b>. Kuniga atigi <b>833 so‘m</b>.</p>
+<p><b>📝 Testlar (25 000 so‘m):</b> <b>13 404 ta</b> izohli interaktiv test, xato mavzular tahlili va har bir sinfda <b>30 talik aralash test</b>. Kuniga atigi <b>833 so‘m</b>.</p>
+<p><b>✅ Milliy sertifikat (40 000 so‘m):</b> BMBA standartidagi <b>45 talik, 90 daqiqalik</b> diagnostik imtihonlar (xarita va yozma 36–45 bilan). Yangi qo‘shiladigan variantlar ham obunangiz ichida bepul ochiladi.</p>
+<p><b>💎 To‘liq VIP (100 000 so‘m):</b> Alohida 130 000 so‘m bo‘ladigan barcha 4 bo‘lim birga — <b>30 000 so‘m foyda</b> (kuniga 3 333 so‘m). Har bir bo‘lim muddati alohida 30 kun hisoblanadi.</p>
+</div>
+</details>
 <p style="font-size:13.5px; color:#452a05;">
 Tanlangan paket summasini quyidagi karta raqamiga o‘tkazing:
 </p>
@@ -1085,8 +1118,8 @@ return new Date() > expDate;
 /* TARIX BO'LIMLARI — HAR BIRIGA ALOHIDA MUSTAQIL MUDDAT (DD.MM.YYYY) */
 var TARIX_SECTIONS = [
 { key: "qollanma", icon: "📘", title: "Qo‘llanmalar", shortTitle: "Qo‘llanma", price: "40 000 so‘m", sub: "6–11-sinf barcha 329 ta mavzu bloki" },
-{ key: "savol", icon: "💬", title: "Savol-javoblar", shortTitle: "Savol-javob", price: "30k paket", sub: "12 867 ta savol-javob + Aralash 30" },
-{ key: "test", icon: "📝", title: "Mavzulashtirilgan testlar", shortTitle: "Testlar", price: "30k paket", sub: "13 404 ta test + Aralash test 30" },
+{ key: "savol", icon: "💬", title: "Mavzulashtirilgan savol-javoblar", shortTitle: "Savol-javob", price: "25 000 so‘m", sub: "12 867 ta savol-javob + Aralash 30" },
+{ key: "test", icon: "📝", title: "Mavzulashtirilgan testlar", shortTitle: "Testlar", price: "25 000 so‘m", sub: "13 404 ta test + Aralash test 30" },
 { key: "milliy", icon: "✅", title: "Milliy sertifikat testlari", shortTitle: "Milliy sertifikat", price: "40 000 so‘m", sub: "45 talik diagnostik imtihonlar (90 daq)" }
 ];
 function parseUzDate(str) {
@@ -1514,11 +1547,6 @@ activeModalMap[k] = addDaysToExpiry(activeModalMap[k] || "", 30);
 });
 renderAdminVipModalBody();
 }
-function modalGrantTarixMashq30() {
-activeModalMap["tarix:savol"] = addDaysToExpiry(activeModalMap["tarix:savol"] || "", 30);
-activeModalMap["tarix:test"] = addDaysToExpiry(activeModalMap["tarix:test"] || "", 30);
-renderAdminVipModalBody();
-}
 function toggleModalOtherSubject(subjId) {
 if (activeModalMap[subjId]) delete activeModalMap[subjId];
 else activeModalMap[subjId] = addDaysToExpiry("", 30);
@@ -1529,8 +1557,7 @@ var tarixWrap = document.getElementById("admModalTarixPackages");
 var grid = document.getElementById("admModalSubjectsGrid");
 if (!tarixWrap || !grid || !activeModalTgId) return;
 var html = '<div class="admin-quick-combo">' +
-'<button type="button" class="admin-combo-btn dark" onclick="modalGrantTarixFull30()"><span>💎 TO‘LIQ VIP — Hammasiga +30 kun (80 000)</span><span>+30 kun</span></button>' +
-'<button type="button" class="admin-combo-btn" onclick="modalGrantTarixMashq30()"><span>📝 Savol-javob + Testlar paketiga +30 kun (30 000)</span><span>+30 kun</span></button>' +
+'<button type="button" class="admin-combo-btn dark" onclick="modalGrantTarixFull30()"><span>💎 TO‘LIQ VIP — Barcha 4 bo‘limga +30 kun (100 000)</span><span>+30 kun</span></button>' +
 '</div>';
 TARIX_SECTIONS.forEach(function(sec) {
 var k = "tarix:" + sec.key;
@@ -1803,7 +1830,7 @@ var sections = [
 {
 icon: "📘",
 title: "1. Qoʻllanmalar",
-sub: qollExp ? ("Faol: " + qollExp + " gacha • 6–11-sinflar (329 blok)") : "6–11-sinflar (329 blok) • 1-mavzu bepul • Paket: 40 000 so‘m",
+sub: qollExp ? ("Faol: " + qollExp + " gacha • 6–11-sinflar (329 blok)") : "6–11-sinflar (329 blok) • 1-mavzu bepul • 40 000 so‘m",
 ready: true,
 pill: qollExp ? "💎 Ochiq" : "40 000 so‘m",
 action: "openGuideGrades()"
@@ -1811,23 +1838,23 @@ action: "openGuideGrades()"
 {
 icon: "💬",
 title: "2. Mavzulashtirilgan savol-javoblar",
-sub: savolExp ? ("Faol: " + savolExp + " gacha • 12 867 savol-javob") : "6–11-sinflar (12 867 savol-javob) • Testlar bilan paket: 30 000 so‘m",
+sub: savolExp ? ("Faol: " + savolExp + " gacha • 12 867 savol-javob") : "6–11-sinflar (12 867 savol-javob) • 1-mavzu bepul • 25 000 so‘m",
 ready: true,
-pill: savolExp ? "💎 Ochiq" : "30 000 so‘m",
+pill: savolExp ? "💎 Ochiq" : "25 000 so‘m",
 action: "openQaGrades()"
 },
 {
 icon: "📝",
 title: "3. Mavzulashtirilgan testlar",
-sub: testExp ? ("Faol: " + testExp + " gacha • 13 404 test") : "6–11-sinflar (13 404 test) • Savol-javob bilan paket: 30 000 so‘m",
+sub: testExp ? ("Faol: " + testExp + " gacha • 13 404 test") : "6–11-sinflar (13 404 test) • 1-mavzu bepul • 25 000 so‘m",
 ready: true,
-pill: testExp ? "💎 Ochiq" : "30 000 so‘m",
+pill: testExp ? "💎 Ochiq" : "25 000 so‘m",
 action: "openTestGrades()"
 },
 {
 icon: "✅",
 title: "4. Milliy sertifikat namunasidagi testlar",
-sub: milliyExp ? ("Faol: " + milliyExp + " gacha • 1-qism (1–5-variantlar)") : "1-qism (1–5-variantlar) • 1-variant bepul • Paket: 40 000 so‘m",
+sub: milliyExp ? ("Faol: " + milliyExp + " gacha • 1-qism (1–5-variantlar)") : "1-qism (1–5-variantlar) • 1-variant bepul • 40 000 so‘m",
 ready: true,
 pill: milliyExp ? "💎 Ochiq" : "40 000 so‘m",
 action: "openMsParts()"
@@ -1975,7 +2002,7 @@ fillWatermark();
 markTodayActiveDay();
 openSub("sub-reader", "Qoʻllanma");
 }
-/* SAVOL-JAVOBLAR -> SINFLAR PAPKALARI (LAZY LOADING + mashq PAKETI) */
+/* SAVOL-JAVOBLAR -> SINFLAR PAPKALARI (LAZY LOADING + savol PAKETI) */
 var currentQaGradeKey = "6_sinf";
 var currentQaGradeTitle = "6-sinf. Qadimgi dunyo tarixi";
 var qaAnswersHidden = false;
@@ -2037,7 +2064,7 @@ html += '<div class="row-card featured" onclick="openQaReader(\'' + gradeKey + '
 '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
 '<span class="pill pill-free">' + badgeText + '</span></div>';
 } else {
-html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\',\'mashq\',\'sub-qa-topics\')">' +
+html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\',\'savol\',\'sub-qa-topics\')">' +
 '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
 '<span class="pill pill-vip">🔒 Paket</span></div>';
 }
@@ -2048,7 +2075,7 @@ var safeG = (gradeObj.gradeTitle + " — Aralash savol-javob (30 ta)").replace(/
 if (hasAccess) {
 barEl.innerHTML = '<button type="button" class="sticky-mix-btn" onclick="openRandomQa(\'' + gradeKey + '\')"><span>🎲 Aralash savol-javob (30 ta)</span><span>›</span></button>';
 } else {
-barEl.innerHTML = '<button type="button" class="sticky-mix-btn locked-bar" onclick="openVipLock(\'' + safeG + '\',\'mashq\',\'sub-qa-topics\')"><span>🔒 Aralash savol-javob (30 ta)</span><span>›</span></button>';
+barEl.innerHTML = '<button type="button" class="sticky-mix-btn locked-bar" onclick="openVipLock(\'' + safeG + '\',\'savol\',\'sub-qa-topics\')"><span>🔒 Aralash savol-javob (30 ta)</span><span>›</span></button>';
 }
 }
 }, function() {
@@ -2190,7 +2217,7 @@ html += '<div class="row-card featured" onclick="startQuiz(\'' + gradeKey + '\',
 '<div class="row-left"><div class="icon-sq">' + it.icon + '</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
 '<span class="pill pill-free">' + badgeText + '</span></div>';
 } else {
-html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\',\'mashq\',\'sub-test-topics\')">' +
+html += '<div class="row-card locked" onclick="openVipLock(\'' + safeTitle + '\',\'test\',\'sub-test-topics\')">' +
 '<div class="row-left"><div class="icon-sq">🔒</div><div><div class="row-title">' + it.title + '</div><div class="row-sub">' + it.sub + '</div></div></div>' +
 '<span class="pill pill-vip">🔒 Paket</span></div>';
 }
@@ -2201,7 +2228,7 @@ var safeG = (gradeObj.gradeTitle + " — Aralash test (30 ta)").replace(/'/g, "\
 if (hasAccess) {
 barEl.innerHTML = '<button type="button" class="sticky-mix-btn" onclick="startRandomQuiz(\'' + gradeKey + '\')"><span>🎲 Aralash test (30 ta)</span><span>›</span></button>';
 } else {
-barEl.innerHTML = '<button type="button" class="sticky-mix-btn locked-bar" onclick="openVipLock(\'' + safeG + '\',\'mashq\',\'sub-test-topics\')"><span>🔒 Aralash test (30 ta)</span><span>›</span></button>';
+barEl.innerHTML = '<button type="button" class="sticky-mix-btn locked-bar" onclick="openVipLock(\'' + safeG + '\',\'test\',\'sub-test-topics\')"><span>🔒 Aralash test (30 ta)</span><span>›</span></button>';
 }
 }
 }, function() {
@@ -2924,13 +2951,15 @@ document.getElementById("secBoxTitle").textContent = title;
 var descEl = document.getElementById("vipLockDesc");
 if (descEl) {
 if (pkgKey === "qollanma") {
-descEl.innerHTML = "Ushbu bo‘limni ochish uchun <b>📘 Qo‘llanmalar paketi (40 000 so‘m / 30 kun)</b> yoki barcha bo‘limlarni o‘z ichiga oluvchi <b>💎 To‘liq VIP (80 000 so‘m)</b> tarifini faollashtiring.";
-} else if (pkgKey === "mashq") {
-descEl.innerHTML = "Ushbu bo‘limni ochish uchun <b>📝 Savol-javob + Testlar paketi (30 000 so‘m / 30 kun)</b> yoki barcha bo‘limlarni o‘z ichiga oluvchi <b>💎 To‘liq VIP (80 000 so‘m)</b> tarifini faollashtiring.";
+descEl.innerHTML = "Ushbu bo‘limni ochish uchun <b>📘 Qo‘llanmalar (40 000 so‘m / 30 kun)</b> yoki barcha 4 bo‘limni o‘z ichiga oluvchi <b>💎 To‘liq VIP (100 000 so‘m)</b> tarifini faollashtiring.";
+} else if (pkgKey === "savol") {
+descEl.innerHTML = "Ushbu bo‘limni ochish uchun <b>💬 Mavzulashtirilgan savol-javoblar (25 000 so‘m / 30 kun)</b> yoki barcha 4 bo‘limni o‘z ichiga oluvchi <b>💎 To‘liq VIP (100 000 so‘m)</b> tarifini faollashtiring.";
+} else if (pkgKey === "test") {
+descEl.innerHTML = "Ushbu bo‘limni ochish uchun <b>📝 Mavzulashtirilgan testlar (25 000 so‘m / 30 kun)</b> yoki barcha 4 bo‘limni o‘z ichiga oluvchi <b>💎 To‘liq VIP (100 000 so‘m)</b> tarifini faollashtiring.";
 } else if (pkgKey === "milliy") {
-descEl.innerHTML = "Ushbu variantni ochish uchun <b>✅ Milliy sertifikat paketi (40 000 so‘m / 30 kun)</b> yoki barcha bo‘limlarni o‘z ichiga oluvchi <b>💎 To‘liq VIP (80 000 so‘m)</b> tarifini faollashtiring.";
+descEl.innerHTML = "Ushbu variantni ochish uchun <b>✅ Milliy sertifikat testlari (40 000 so‘m / 30 kun)</b> yoki barcha 4 bo‘limni o‘z ichiga oluvchi <b>💎 To‘liq VIP (100 000 so‘m)</b> tarifini faollashtiring.";
 } else {
-descEl.innerHTML = "Kerakli bo‘lim paketini alohida yoki barcha bo‘limlarni jamlagan <b>💎 To‘liq VIP (80 000 so‘m)</b> tarifini faollashtirib darhol foydalanishingiz mumkin.";
+descEl.innerHTML = "Kerakli bo‘limni alohida yoki barcha 4 bo‘limni jamlagan <b>💎 To‘liq VIP (100 000 so‘m)</b> tarifini faollashtirib darhol foydalanishingiz mumkin.";
 }
 }
 openSub("sub-section-box", "🔒 Obuna");
