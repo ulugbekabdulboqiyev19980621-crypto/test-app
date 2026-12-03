@@ -480,6 +480,53 @@ border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 800;
 cursor: pointer; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 .admin-combo-btn.dark { background: #182d49; border-color: #182d49; color: #fce8c5; }
+.goal-card {
+background: linear-gradient(135deg, #ffffff 0%, #fcf8f0 100%);
+border: 2px solid #e9cf9d; border-radius: 16px; padding: 14px; margin-bottom: 14px;
+box-shadow: 0 6px 18px rgba(24, 45, 73, 0.05);
+}
+.goal-card.done { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-color: #22c55e; }
+.goal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.goal-title { font-size: 15.5px; font-weight: 800; color: #182d49; }
+.goal-edit-btn {
+background: #f3eee6; color: #182d49; border: 1px solid #d6c8b6; border-radius: 9px;
+padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.goal-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.goal-chip {
+font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+background: #f3eee6; color: #182d49; border: 1px solid #e5dcd0;
+}
+.goal-chip.streak { background: #fff7ed; color: #c2410c; border-color: #fdba74; }
+.goal-chip.days { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.goal-prog-wrap { height: 9px; background: #e5dcd0; border-radius: 999px; overflow: hidden; margin: 6px 0; }
+.goal-prog-bar { height: 100%; background: #182d49; width: 0%; transition: width 0.3s ease; border-radius: 999px; }
+.goal-card.done .goal-prog-bar { background: #16a34a; }
+.goal-prog-meta { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: #475569; }
+.goal-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 6px 0 12px; }
+.goal-choice-btn {
+border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 9px 10px;
+font-size: 13px; font-weight: 700; text-align: left; cursor: pointer;
+background: #f8fafc; color: #1e2633;
+}
+.goal-choice-btn.selected { background: #182d49; border-color: #182d49; color: #fce8c5; }
+.goal-date-input {
+width: 100%; padding: 9px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1;
+font-size: 14px; font-weight: 700; color: #182d49; background: #ffffff; margin-bottom: 12px;
+}
+.promise-box {
+background: linear-gradient(135deg, #eef6ff 0%, #f0fdf4 100%);
+border: 1.5px solid #93c5fd; border-radius: 14px; padding: 13px 14px; margin: 12px 0;
+}
+.promise-box h4 { font-size: 15px; font-weight: 800; color: #182d49; margin-bottom: 4px; }
+.promise-box p { font-size: 13.5px; color: #1e2633; line-height: 1.5; }
+.adm-act-badge {
+display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 7px;
+border-radius: 999px; margin-top: 4px;
+}
+.adm-act-badge.warn { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+.adm-act-badge.ok { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+.adm-act-badge.mid { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
 .page, .subpage { display: none; }
 .page.active, .subpage.active { display: block; }
 .bottom-nav {
@@ -524,6 +571,7 @@ Bugungi har bir to'g'ri javob — ertangi yuqori natija va g'alaba poydevoridir.
 <div class="stat-card"><div class="stat-label">To'g'ri</div><div class="stat-val" id="homeRight" style="color:#166534;">0</div></div>
 <div class="stat-card"><div class="stat-label">Aniqlik</div><div class="stat-val" id="homeAcc">0%</div></div>
 </div>
+<div id="homeGoalCardWrap"></div>
 <div class="list">
 <div class="row-card featured" id="homeResumeCard" style="display:flex; background:#e7f7ed; border-color:#86efac;" onclick="resumeSavedQuiz()">
 <div class="row-left">
@@ -760,6 +808,11 @@ Kerakli bo‘limni alohida paket sifatida yoki barcha bo‘limlarni 30 000 so‘
 <div class="info-box"><h4>Foydalanuvchi</h4><p id="profName">Foydalanuvchi</p></div>
 <div class="info-box"><h4>Telegram ID raqamingiz</h4><p id="profOrderId">Aniqlanmoqda...</p></div>
 <div class="info-box"><h4>Joriy obuna holati</h4><p id="profTariff" style="color:#8c5b14; font-weight:700;">Bepul (Sinov tarifi)</p></div>
+<div class="info-box"><h4>Faolligingiz (oxirgi 30 kun)</h4><p id="profActivityText" style="color:#182d49; font-weight:700;">📅 Bugun birinchi kuningiz</p></div>
+<div class="promise-box">
+<h4>📌 O‘zingizga so‘z bering!</h4>
+<p>Obuna <b>30 kun</b> davom etadi — pul to‘lab qo‘yib tashlab qo‘ymang. Platforma sizning o‘rningizga imtihon topshirmaydi, lekin har kuni atigi <b>20–30 daqiqa</b> ajratib mashq qilsangiz, 1 oyda natijangiz sezilarli o‘sadi. 3 kun kirmay qolsangiz, botimiz sizga eslatma yuborib turadi.</p>
+</div>
 <div class="vip-box">
 <h4 style="font-size:17px; font-weight:800; color:#182d49; margin-bottom:4px;">💳 Tarix fani tariflari (30 kunlik)</h4>
 <p style="font-size:13.5px; color:#576474;">Istalgan paketni alohida yoki hammasini bitta To‘liq VIPda olishingiz mumkin:</p>
@@ -855,6 +908,31 @@ To‘lovdan so‘ng chek rasmini, ID raqamingizni va qaysi paketni olganingizni 
 </div>
 <div id="adminMembersList" style="max-height:380px; overflow-y:auto;"></div>
 </div>
+</div>
+</div>
+</div>
+<!-- MAQSAD SOZLASH OYNASI -->
+<div class="admin-modal-overlay" id="goalModal" onclick="if(event.target===this) closeGoalModal()">
+<div class="admin-modal-box">
+<div class="admin-modal-head">
+<div>
+<div style="font-size:16px; font-weight:800; color:#182d49;">🎯 Mening maqsadim</div>
+<div style="font-size:12px; color:#576474;">Yo‘nalish, muddat va kunlik normani belgilang</div>
+</div>
+<button type="button" class="admin-modal-close" onclick="closeGoalModal()">✕</button>
+</div>
+<div class="admin-modal-section-title">1. Asosiy yo‘nalishingiz</div>
+<div class="goal-choice-grid" id="goalTrackGrid"></div>
+<div class="admin-modal-section-title">2. Muddat (necha kunda erishmoqchisiz?)</div>
+<div class="goal-choice-grid" id="goalDurationGrid"></div>
+<div id="goalCustomDateWrap" style="display:none;">
+<input type="date" id="goalCustomDateInput" class="goal-date-input" />
+</div>
+<div class="admin-modal-section-title">3. Kunlik test me’yori</div>
+<div class="goal-choice-grid" id="goalDailyGrid"></div>
+<div class="admin-modal-actions" style="margin-top:6px;">
+<button type="button" class="banner-btn" style="margin-top:0; background:#166534;" onclick="saveUserGoal()">✅ Maqsadni saqlash</button>
+<button type="button" id="goalClearBtn" class="admin-vip-btn off" style="width:100%; padding:10px; display:none;" onclick="clearUserGoal()">🗑️ Maqsadni o‘chirish</button>
 </div>
 </div>
 </div>
@@ -1204,6 +1282,22 @@ return cnt !== null ? cnt : fallback;
 })
 .catch(function() { return fallback; });
 }
+function touchUserLastActive() {
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+if (String(userTgId).indexOf("guest_") === 0) return;
+try {
+var nowMs = Date.now();
+var lastPing = Number(localStorage.getItem("mizon_last_ping_ms") || 0);
+if (nowMs - lastPing < 600000) return;
+localStorage.setItem("mizon_last_ping_ms", String(nowMs));
+} catch (e) {}
+var pUrl = SUPABASE_URL + "/rest/v1/mizon_users?tg_id=eq." + encodeURIComponent(String(userTgId));
+fetch(pUrl, {
+method: "PATCH",
+headers: sbHeaders("return=minimal"),
+body: JSON.stringify({ last_active_at: new Date().toISOString() })
+}).catch(function() {});
+}
 function syncWithSupabase(showToast) {
 if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
 if (String(userTgId).indexOf("guest_") === 0) return;
@@ -1271,6 +1365,7 @@ refreshUserUiState();
 }
 })
 .then(function() {
+touchUserLastActive();
 if (isAdmin) {
 return refreshAdminPanel(showToast);
 }
@@ -1312,6 +1407,7 @@ name: row.first_name || "Foydalanuvchi",
 vip: Boolean(row.is_vip) || vSubjs.length > 0,
 vipSubjects: vSubjs,
 vipUntil: row.vip_until || "",
+lastActiveAt: row.last_active_at || "",
 subjects: row.allowed_subjects || ["tarix"]
 };
 }
@@ -1571,10 +1667,19 @@ var isVipRow = isAdmRow || Boolean(summaryTxt);
 var row = document.createElement("div");
 row.className = "admin-user-row";
 var left = document.createElement("div");
+var actBadgeHtml = "";
+if (!isAdmRow && isVipRow && u.lastActiveAt) {
+var diffDays = Math.floor((Date.now() - new Date(u.lastActiveAt).getTime()) / 86400000);
+if (!isNaN(diffDays)) {
+if (diffDays >= 3) actBadgeHtml = '<div class="adm-act-badge warn">⚠️ ' + diffDays + ' kun kirmagan</div>';
+else if (diffDays >= 1) actBadgeHtml = '<div class="adm-act-badge mid">🕒 ' + diffDays + ' kun oldin faol</div>';
+else actBadgeHtml = '<div class="adm-act-badge ok">🟢 Bugun faol</div>';
+}
+}
 left.innerHTML = '<div style="font-size:14px; font-weight:800; color:#182d49;">#' + u.seq + ' • ' + (u.name || "Foydalanuvchi") +
 (isAdmRow ? ' <span style="color:#8c5b14;">(Admin)</span>' : '') + '</div>' +
 '<div class="admin-user-meta">ID: ' + u.tg_id + '</div>' +
-'<div class="admin-subj-badges">' + (isVipRow ? ('💎 ' + summaryTxt) : 'Bepul tarif') + '</div>';
+'<div class="admin-subj-badges">' + (isVipRow ? ('💎 ' + summaryTxt) : 'Bepul tarif') + '</div>' + actBadgeHtml;
 row.appendChild(left);
 if (!isAdmRow) {
 var manageBtn = document.createElement("button");
@@ -1867,6 +1972,7 @@ var g = window.TARIX_QOLLANMALAR[gradeKey].content[topicKey];
 document.getElementById("readerTitle").textContent = g.title;
 document.getElementById("readerContent").innerHTML = g.html;
 fillWatermark();
+markTodayActiveDay();
 openSub("sub-reader", "Qoʻllanma");
 }
 /* SAVOL-JAVOBLAR -> SINFLAR PAPKALARI (LAZY LOADING + mashq PAKETI) */
@@ -1986,6 +2092,7 @@ for (var i = 0; i < 8; i++) {
 wmHtml += '<div class="watermark-text">' + wmText + '</div>';
 }
 document.getElementById("qaWatermark").innerHTML = wmHtml;
+markTodayActiveDay();
 openSub("sub-qa-reader", isRandomMode ? "Aralash (30 ta)" : "Savol-javob");
 }
 function openQaReader(gradeKey, topicKey) {
@@ -2195,6 +2302,7 @@ wrong: activeQuiz.wrong
 };
 saveStore(state);
 updateResumeCard();
+if (typeof renderGoalAndActivityUI === "function") renderGoalAndActivityUI();
 }
 function updateResumeCard() {
 var card = document.getElementById("homeResumeCard");
@@ -2303,6 +2411,7 @@ if (i === q.a) b.classList.add("correct");
 if (i === chosenIdx && chosenIdx !== q.a) b.classList.add("wrong");
 });
 state.totalSolved += 1;
+recordDailyStudyProgress(1);
 if (chosenIdx === q.a) {
 activeQuiz.right += 1;
 state.totalRight += 1;
@@ -2707,6 +2816,7 @@ items.push({ q: q, status: st, parts: partResults });
 }
 });
 var spentSec = msState.startedSec - msState.remainingSec;
+recordDailyStudyProgress(closedRight + closedWrong + Math.ceil((openPartsRight + openPartsWrong) / 2));
 var totalPoints = closedRight + openPartsRight;
 var maxPoints = 35 + 20;
 var pct = Math.round((totalPoints / maxPoints) * 100);
@@ -2955,6 +3065,240 @@ return function() { selectSubject(sid); };
 cont.appendChild(card);
 });
 }
+/* MENING MAQSADIM, KUNLIK NORMA VA 30 KUNLIK FAOLLIK TIZIMI */
+var GOAL_TRACKS = [
+{ id: "milliy", icon: "🏆", title: "Milliy sertifikat" },
+{ id: "attestatsiya", icon: "🏅", title: "Attestatsiya" },
+{ id: "otm", icon: "🎓", title: "OTMga kirish" },
+{ id: "maktab", icon: "📘", title: "6–11-sinfni tugatish" }
+];
+var GOAL_DURATIONS = [
+{ id: "30", label: "30 kunlik reja", days: 30 },
+{ id: "60", label: "60 kunlik reja", days: 60 },
+{ id: "90", label: "90 kunlik reja", days: 90 },
+{ id: "custom", label: "📅 Aniq sana", days: 0 }
+];
+var GOAL_DAILY_OPTS = [15, 30, 50, 80];
+var draftGoal = { track: "milliy", durId: "30", customDate: "", dailyTarget: 30 };
+
+function getTodayIsoKey() {
+var d = new Date();
+var mm = String(d.getMonth() + 1).padStart(2, "0");
+var dd = String(d.getDate()).padStart(2, "0");
+return d.getFullYear() + "-" + mm + "-" + dd;
+}
+function ensureActivityState() {
+if (!state.dailyCounts || typeof state.dailyCounts !== "object") state.dailyCounts = {};
+if (!Array.isArray(state.activeDays)) state.activeDays = [];
+}
+function markTodayActiveDay() {
+ensureActivityState();
+var tk = getTodayIsoKey();
+if (state.activeDays.indexOf(tk) === -1) {
+state.activeDays.push(tk);
+if (state.activeDays.length > 90) state.activeDays = state.activeDays.slice(-90);
+saveStore(state);
+}
+}
+function recordDailyStudyProgress(addCount) {
+ensureActivityState();
+var tk = getTodayIsoKey();
+state.dailyCounts[tk] = (Number(state.dailyCounts[tk]) || 0) + (Number(addCount) || 0);
+if (state.activeDays.indexOf(tk) === -1) state.activeDays.push(tk);
+if (state.activeDays.length > 90) state.activeDays = state.activeDays.slice(-90);
+saveStore(state);
+renderGoalAndActivityUI();
+}
+function calcCurrentStreak() {
+ensureActivityState();
+if (state.activeDays.length === 0) return 0;
+var daySet = {};
+state.activeDays.forEach(function(k) { daySet[k] = true; });
+var d = new Date();
+var todayKey = getTodayIsoKey();
+if (!daySet[todayKey]) {
+d.setDate(d.getDate() - 1);
+}
+var streak = 0;
+for (var i = 0; i < 90; i++) {
+var mm = String(d.getMonth() + 1).padStart(2, "0");
+var dd = String(d.getDate()).padStart(2, "0");
+var key = d.getFullYear() + "-" + mm + "-" + dd;
+if (daySet[key]) {
+streak += 1;
+d.setDate(d.getDate() - 1);
+} else {
+break;
+}
+}
+return streak;
+}
+function countActiveDaysLast30() {
+ensureActivityState();
+var cutoff = new Date();
+cutoff.setDate(cutoff.getDate() - 30);
+var cnt = 0;
+state.activeDays.forEach(function(k) {
+var parts = String(k).split("-");
+if (parts.length === 3) {
+var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+if (dt >= cutoff) cnt += 1;
+}
+});
+return cnt;
+}
+function calcDaysLeftToTarget(isoDateStr) {
+if (!isoDateStr) return null;
+var parts = String(isoDateStr).split("-");
+if (parts.length !== 3) return null;
+var target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+var now = new Date();
+var todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+return Math.ceil((target.getTime() - todayMid.getTime()) / 86400000);
+}
+function renderGoalAndActivityUI() {
+ensureActivityState();
+markTodayActiveDay();
+var tk = getTodayIsoKey();
+var solvedToday = Number(state.dailyCounts[tk]) || 0;
+var streak = calcCurrentStreak();
+var active30 = countActiveDaysLast30();
+
+var profActEl = document.getElementById("profActivityText");
+if (profActEl) {
+profActEl.innerHTML = "📅 Oxirgi 30 kunda faol kunlar: <b>" + active30 + " kun</b> • 🔥 Ketma-ket: <b>" + streak + " kun</b>";
+}
+
+var wrap = document.getElementById("homeGoalCardWrap");
+if (!wrap) return;
+var g = state.userGoal;
+if (!g || !g.track) {
+wrap.innerHTML = '<div class="goal-card">' +
+'<div class="goal-top"><div class="goal-title">🎯 O‘zingizga maqsad qo‘ying!</div><button type="button" class="goal-edit-btn" onclick="openGoalModal()">➕ Belgilash</button></div>' +
+'<div style="font-size:13.5px; color:#475569; line-height:1.45;">Imtihon yo‘nalishi, muddat va kunlik test normangizni tanlang — natijangizni har kuni shu yerda kuzatib borasiz.</div>' +
+'<div class="goal-badges" style="margin-top:8px; margin-bottom:0;"><span class="goal-chip streak">🔥 ' + streak + ' kun ketma-ket</span><span class="goal-chip">📝 Bugun: ' + solvedToday + ' ta test</span></div>' +
+'</div>';
+return;
+}
+
+var trackObj = GOAL_TRACKS.find(function(x) { return x.id === g.track; }) || GOAL_TRACKS[0];
+var targetNum = Number(g.dailyTarget) || 30;
+var pct = Math.min(100, Math.round((solvedToday / targetNum) * 100));
+var isDone = solvedToday >= targetNum;
+var daysLeft = calcDaysLeftToTarget(g.targetDate);
+var daysText = "";
+if (daysLeft !== null) {
+if (daysLeft > 0) daysText = "⏳ " + daysLeft + " kun qoldi";
+else if (daysLeft === 0) daysText = "🎯 Bugun maqsad kuni!";
+else daysText = "✅ Muddat yakunlandi";
+}
+
+wrap.innerHTML = '<div class="goal-card' + (isDone ? ' done' : '') + '">' +
+'<div class="goal-top">' +
+'<div class="goal-title">' + trackObj.icon + ' Maqsad: ' + trackObj.title + '</div>' +
+'<button type="button" class="goal-edit-btn" onclick="openGoalModal()">✏️ O‘zgartirish</button>' +
+'</div>' +
+'<div class="goal-badges">' +
+(daysText ? '<span class="goal-chip days">' + daysText + '</span>' : '') +
+'<span class="goal-chip streak">🔥 ' + streak + ' kun ketma-ket</span>' +
+'</div>' +
+'<div class="goal-prog-meta">' +
+'<span>' + (isDone ? '✅ Bugungi reja bajarildi!' : 'Bugungi kunlik reja') + '</span>' +
+'<span>' + solvedToday + ' / ' + targetNum + ' ta (' + pct + '%)</span>' +
+'</div>' +
+'<div class="goal-prog-wrap"><div class="goal-prog-bar" style="width:' + pct + '%;"></div></div>' +
+'</div>';
+}
+function openGoalModal() {
+var g = state.userGoal;
+if (g && g.track) {
+draftGoal = {
+track: g.track,
+durId: g.durId || "30",
+customDate: g.targetDate || "",
+dailyTarget: Number(g.dailyTarget) || 30
+};
+} else {
+var defD = new Date();
+defD.setDate(defD.getDate() + 30);
+var mm = String(defD.getMonth() + 1).padStart(2, "0");
+var dd = String(defD.getDate()).padStart(2, "0");
+draftGoal = { track: "milliy", durId: "30", customDate: defD.getFullYear() + "-" + mm + "-" + dd, dailyTarget: 30 };
+}
+var clrBtn = document.getElementById("goalClearBtn");
+if (clrBtn) clrBtn.style.display = (g && g.track) ? "block" : "none";
+renderGoalModalBody();
+var modal = document.getElementById("goalModal");
+if (modal) modal.classList.add("open");
+}
+function closeGoalModal() {
+var modal = document.getElementById("goalModal");
+if (modal) modal.classList.remove("open");
+}
+function pickGoalTrack(id) { draftGoal.track = id; renderGoalModalBody(); }
+function pickGoalDuration(id) { draftGoal.durId = id; renderGoalModalBody(); }
+function pickGoalDaily(n) { draftGoal.dailyTarget = n; renderGoalModalBody(); }
+function renderGoalModalBody() {
+var tGrid = document.getElementById("goalTrackGrid");
+var dGrid = document.getElementById("goalDurationGrid");
+var nGrid = document.getElementById("goalDailyGrid");
+var cWrap = document.getElementById("goalCustomDateWrap");
+var cInp = document.getElementById("goalCustomDateInput");
+if (tGrid) {
+tGrid.innerHTML = GOAL_TRACKS.map(function(t) {
+return '<button type="button" class="goal-choice-btn' + (draftGoal.track === t.id ? ' selected' : '') + '" onclick="pickGoalTrack(\'' + t.id + '\')">' + t.icon + ' ' + t.title + '</button>';
+}).join("");
+}
+if (dGrid) {
+dGrid.innerHTML = GOAL_DURATIONS.map(function(d) {
+return '<button type="button" class="goal-choice-btn' + (draftGoal.durId === d.id ? ' selected' : '') + '" onclick="pickGoalDuration(\'' + d.id + '\')">' + d.label + '</button>';
+}).join("");
+}
+if (cWrap) cWrap.style.display = (draftGoal.durId === "custom") ? "block" : "none";
+if (cInp && draftGoal.customDate) cInp.value = draftGoal.customDate;
+if (nGrid) {
+nGrid.innerHTML = GOAL_DAILY_OPTS.map(function(n) {
+return '<button type="button" class="goal-choice-btn' + (draftGoal.dailyTarget === n ? ' selected' : '') + '" onclick="pickGoalDaily(' + n + ')">📝 Kuniga ' + n + ' ta</button>';
+}).join("");
+}
+}
+function saveUserGoal() {
+var targetIso = "";
+if (draftGoal.durId === "custom") {
+var inp = document.getElementById("goalCustomDateInput");
+targetIso = inp ? inp.value : "";
+if (!targetIso) {
+alert("Iltimos, aniq imtihon sanasini tanlang.");
+return;
+}
+} else {
+var durObj = GOAL_DURATIONS.find(function(x) { return x.id === draftGoal.durId; });
+var days = durObj ? durObj.days : 30;
+var dt = new Date();
+dt.setDate(dt.getDate() + days);
+var mm = String(dt.getMonth() + 1).padStart(2, "0");
+var dd = String(dt.getDate()).padStart(2, "0");
+targetIso = dt.getFullYear() + "-" + mm + "-" + dd;
+}
+state.userGoal = {
+track: draftGoal.track,
+durId: draftGoal.durId,
+targetDate: targetIso,
+dailyTarget: draftGoal.dailyTarget,
+createdAt: getTodayIsoKey()
+};
+saveStore(state);
+renderGoalAndActivityUI();
+closeGoalModal();
+}
+function clearUserGoal() {
+if (!confirm("Belgilangan maqsadni o‘chirmoqchimisiz?")) return;
+state.userGoal = null;
+saveStore(state);
+renderGoalAndActivityUI();
+closeGoalModal();
+}
+
 renderSubjectsCatalog();
 updateStatsUI();
 updateHomeSubjectCard();
