@@ -195,7 +195,7 @@ color: transparent; background: #f3eee6; border-left-color: #c88a2e;
 cursor: pointer; user-select: none; position: relative;
 }
 .qa-a.hidden-ans::after {
-content: "👁️ Javobni ko'rish uchun bosing";
+content: "💡 Javobni ko‘rish uchun bosing";
 position: absolute; left: 11px; top: 8px; color: #8c5b14; font-weight: 700; font-size: 13.5px;
 }
 .qa-toggle-btn {
@@ -679,7 +679,7 @@ Har bir sinf va bo'limning 1-mavzusi bepul namuna sifatida ochiq. Sifatni ko'rib
 <div class="box subpage" id="sub-qa-reader">
 <div class="quiz-top-bar">
 <button class="back-btn" id="qaReaderBackTop" type="button" onclick="goBackFromQaReader()">⬅️ Orqaga qaytish</button>
-<button class="qa-toggle-btn" id="qaToggleBtn" type="button" onclick="toggleAllQaAnswers()">🙈 Yashirish</button>
+<button class="qa-toggle-btn" id="qaToggleBtn" type="button" onclick="toggleAllQaAnswers()">📕 Yashirish</button>
 </div>
 <div class="box-title" id="qaReaderTitle">Savol-javob</div>
 <div class="protected-area" id="qaProtectedBox" oncontextmenu="return false;" oncopy="return false;">
@@ -873,7 +873,7 @@ Kerakli bo‘limni alohida yoki barcha 4 bo‘limni 30 000 so‘m foyda bilan To
 <summary><span>💡 Nima uchun aynan shu narxlar? (Batafsil)</span><span>▾</span></summary>
 <div class="why-price-body">
 <p><b>📘 Qo‘llanmalar (40 000 so‘m):</b> 6–11-sinflarning barcha 11 ta darsligi bo‘yicha <b>329 ta tayyor, rangli va jadvalli mavzu bloki</b>. Kuniga bor-yo‘g‘i <b>1 333 so‘m</b>.</p>
-<p><b>💬 Savol-javoblar (25 000 so‘m):</b> <b>12 867 ta</b> saralangan savol-javob, «🙈 Javobni yashirish» yodlash rejimi va har bir sinfda <b>30 talik aralash rejim</b>. Kuniga atigi <b>833 so‘m</b>.</p>
+<p><b>💬 Savol-javoblar (25 000 so‘m):</b> <b>12 867 ta</b> saralangan savol-javob, «📕 Javobni yashirish» yodlash rejimi va har bir sinfda <b>30 talik aralash rejim</b>. Kuniga atigi <b>833 so‘m</b>.</p>
 <p><b>📝 Testlar (25 000 so‘m):</b> <b>13 404 ta</b> izohli interaktiv test, xato mavzular tahlili va har bir sinfda <b>30 talik aralash test</b>. Kuniga atigi <b>833 so‘m</b>.</p>
 <p><b>✅ Milliy sertifikat (40 000 so‘m):</b> BMBA standartidagi <b>45 talik, 90 daqiqalik</b> diagnostik imtihonlar (xarita va yozma 36–45 bilan). Yangi qo‘shiladigan variantlar ham obunangiz ichida bepul ochiladi.</p>
 <p><b>💎 To‘liq VIP (100 000 so‘m):</b> Alohida 130 000 so‘m bo‘ladigan barcha 4 bo‘lim birga — <b>30 000 so‘m foyda</b> (kuniga 3 333 so‘m). Har bir bo‘lim muddati alohida 30 kun hisoblanadi.</p>
@@ -2101,7 +2101,7 @@ openRandomQa(currentQaGradeKey);
 function renderQaCards(titleText, itemsList, isRandomMode) {
 document.getElementById("qaReaderTitle").textContent = titleText;
 qaAnswersHidden = false;
-document.getElementById("qaToggleBtn").textContent = "🙈 Yashirish";
+document.getElementById("qaToggleBtn").textContent = "📕 Yashirish";
 var reloadBtn = document.getElementById("qaRandomReloadBtn");
 if (reloadBtn) reloadBtn.style.display = isRandomMode ? "block" : "none";
 var html = "";
@@ -2151,7 +2151,7 @@ renderQaCards("🎲 " + gradeObj.gradeTitle + " — Aralash (30 ta)", picked, tr
 function toggleAllQaAnswers() {
 qaAnswersHidden = !qaAnswersHidden;
 var btn = document.getElementById("qaToggleBtn");
-btn.textContent = qaAnswersHidden ? "👁️ Ko'rsatish" : "🙈 Yashirish";
+btn.textContent = qaAnswersHidden ? "📖 Ko‘rsatish" : "📕 Yashirish";
 document.querySelectorAll("#qaReaderContent .qa-a").forEach(function(el) {
 if (qaAnswersHidden) el.classList.add("hidden-ans");
 else el.classList.remove("hidden-ans");
