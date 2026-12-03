@@ -3019,6 +3019,7 @@ misEl.textContent = "Hali xato qayd etilmadi.";
 recEl.textContent = "Test ishlaganingizda xato chiqqan mavzu shu yerda tavsiya qilinadi.";
 }
 updateResumeCard();
+if (typeof renderGoalAndActivityUI === "function") renderGoalAndActivityUI();
 }
 /* FANLAR RO'YXATI: BARCHA FANLAR OCHIQ, VIP OCHILGAN FAN(LAR) AVTOMATIK ENG YUQORIGA CHIQADI */
 function getActiveUserVipSubjectIds() {
@@ -3302,6 +3303,7 @@ closeGoalModal();
 renderSubjectsCatalog();
 updateStatsUI();
 updateHomeSubjectCard();
+renderGoalAndActivityUI();
 </script>
 </body>
 </html>
