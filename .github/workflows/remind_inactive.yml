@@ -1,0 +1,28 @@
+name: MIZON Avtomatik Eslatma (3 kun kirmaganlar)
+
+on:
+  schedule:
+    # Har kuni Toshkent vaqti bilan soat 19:00 da (UTC 14:00) ishga tushadi
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repozitoriyni yuklash
+        uses: actions/checkout@v4
+
+      - name: Python 3 ni tayyorlash
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 3 kun kirmagan obunachilarga eslatma yuborish
+        env:
+          SUPABASE_URL: https://thgbhvaolnbuncpcgakn.supabase.co
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          WEBAPP_URL: ${{ secrets.WEBAPP_URL }}
+        run: python3 scripts/remind_inactive.py
+        
